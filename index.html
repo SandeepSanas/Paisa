@@ -579,6 +579,7 @@ table.oi td.och:hover{color:var(--cyan)}
 .ar-b{flex:none;min-width:34px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:800 12px/1 var(--f-ui);cursor:pointer}
 #ariaX{border-color:rgba(255,80,110,.5);color:#ff8fa6}
 @media (prefers-reduced-motion:reduce){.aria-btn.live,.ariabar.listen .ar-av i,.ariabar.speak .ar-av img{animation:none}}
+.vollbl{position:absolute;left:8px;z-index:2;pointer-events:none;font:600 11px/1.3 var(--f-num);color:var(--text);background:color-mix(in srgb,var(--deep,#0b1122) 70%,transparent);padding:1px 6px;border-radius:6px}.vollbl span{color:var(--dim);font-weight:500}
 .macdlbl{position:absolute;left:8px;right:84px;top:calc((100% - 30px) * .74);z-index:2;pointer-events:none;font:600 11px/1.3 var(--f-num);color:var(--dim);border-top:1px solid var(--line);padding-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .macdlbl[hidden]{display:none}.macdlbl b{color:var(--text);margin-right:6px}.macdlbl span{margin-right:8px}
 .og .mpi{width:44px;padding:3px 4px;margin-left:4px;font:600 12px var(--f-num);border-radius:6px;border:1px solid var(--line);background:var(--well);color:var(--text)}
@@ -807,7 +808,7 @@ html.pane #dpBtn,html.pane #dpWin,html.pane #dpChip{display:none!important}
 .dpbody .label,.dpbar .label{text-transform:none;letter-spacing:0;font:500 12px/1.4 var(--f-ui);color:var(--dim)}
 .dpbody{overflow:auto;padding:8px 10px 12px;display:flex;flex-direction:column;gap:8px;font:500 13px var(--f-ui)}
 .dptabs{display:flex;gap:6px}.dptabs button{flex:1;padding:6px;border-radius:9px;border:1px solid var(--line);background:var(--raise);color:var(--dim);font:700 13px var(--f-ui)}
-.dptabs button.on{color:var(--text);border-color:var(--brand,#5b8cff);background:var(--deep)}
+.dpex button{font-size:11.5px;padding:4px}.dptabs button.on{color:var(--text);border-color:var(--brand,#5b8cff);background:var(--deep)}
 .dphd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.dphd .num{font:700 17px var(--f-num)}
 .dpnote{line-height:1.4}
 .dpev{padding:6px 8px;border-radius:8px;background:rgba(255,190,60,.12);border:1px solid rgba(255,190,60,.35);font:600 12px var(--f-ui)}
@@ -863,7 +864,7 @@ html.pane #anzX{display:none!important}
 .ecbig{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin:6px 0}.ecv{font:900 30px/1.1 var(--f-num);color:var(--cyan)}.ecv.fin{color:var(--t1)}.ecv2{font:800 20px/1.2 var(--f-num);color:var(--dim)}
 .ecsp{width:100%;height:54px;display:block}.ecleg{display:flex;gap:12px;flex-wrap:wrap;font:500 11px var(--f-ui);color:var(--dim);margin:2px 0 8px}.ecleg i{display:inline-block;width:10px;height:3px;margin-right:4px;vertical-align:middle}
 .ectab,.ecsc{width:100%;border-collapse:collapse;font:600 14px var(--f-num);text-align:center}.ectab th,.ecsc th{font:600 11px var(--f-ui);color:var(--dim);padding:4px}.ectab th small,.eck small{display:block;font:500 10px var(--f-ui);color:var(--dim)}
-.ectab td{padding:6px 4px;border-top:1px solid var(--line)}.ecc{cursor:pointer;border-radius:6px}.ecc.otm{color:var(--dim)}.ecc.itm{color:var(--text);font-weight:800}.ecc.cheap{background:#ffd84d22;color:var(--t1)}.ecc.on{outline:2px solid var(--cyan)}
+.ectab td{padding:6px 4px;border-top:1px solid var(--line)}.ecc{cursor:pointer;border-radius:6px}.ecc.otm{color:var(--dim)}.ecc.itm{color:var(--text);font-weight:800}.ecc.cheap{background:#ffd84d22;color:var(--t1)}.ecc.on{outline:2px solid var(--cyan)}.ecc small{display:block;font-size:9.5px;font-weight:500;color:var(--dim)}
 .ecnote{margin-top:6px;line-height:1.45}.ecy{color:var(--t1)}.eccalc{margin-top:10px;padding:10px;border-radius:10px;background:var(--well)}.ecch{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font:600 14px var(--f-ui)}
 .ecch input{width:90px;padding:4px 6px;border-radius:6px;border:1px solid var(--line-hi);background:var(--deep);color:var(--text);font:700 14px var(--f-num)}
 .ecqty{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0;font:500 13px var(--f-ui)}.ecqty b{font-weight:800}.ecsc td{padding:4px;border-top:1px solid var(--line)}.ecsc tr.mid td{background:#29e7ff14}.ecsc td small{color:var(--dim);font:500 10px var(--f-ui)}
@@ -1276,11 +1277,11 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.20</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.21</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
-    <button class="iconbtn" id="dpBtn" aria-label="Delta pair planner" title="Delta pair planner (BTC / XAUT options)">🔀</button>
+    <button class="iconbtn" id="dpBtn" aria-label="Pair planner" title="Pair planner (BTC / ETH / XAUT / NIFTY / SENSEX options)">🔀</button>
     <button class="iconbtn" id="bell" aria-label="Signal alerts on" title="Signal alerts on/off"></button>
     <button class="iconbtn" id="refreshAll" aria-label="Refresh all data" title="Refresh all data">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
@@ -1412,7 +1413,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.20 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.21 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div class="panel set">
@@ -1835,12 +1836,17 @@ const DEFAULT_WATCH=[
   {id:'u:NSE_INDEX|Nifty Bank',src:'upstox',key:'NSE_INDEX|Nifty Bank',name:'BANK NIFTY',grp:'india',nse:1},
   {id:'u:BSE_INDEX|SENSEX',src:'upstox',key:'BSE_INDEX|SENSEX',name:'SENSEX',grp:'india',nse:1},
   {id:'f:OANDA:US30_USD',src:'finnhub',sym:'OANDA:US30_USD',name:'US30 · Dow',grp:'us'},
-  {id:'d:SPYXUSD',src:'delta',sym:'SPYXUSD',name:'S&P 500 · SPY',grp:'us',usx:1},
-  {id:'d:QQQXUSD',src:'delta',sym:'QQQXUSD',name:'Nasdaq · QQQ',grp:'us',usx:1},
-  {id:'d:NVDAXUSD',src:'delta',sym:'NVDAXUSD',name:'NVIDIA',grp:'us',usx:1},
-  {id:'d:TSLAXUSD',src:'delta',sym:'TSLAXUSD',name:'Tesla',grp:'us',usx:1},
-  {id:'d:AAPLXUSD',src:'delta',sym:'AAPLXUSD',name:'Apple',grp:'us',usx:1},
+  {id:'d:SPYXUSD',src:'delta',sym:'SPYBUSD',name:'S&P 500 · SPY',grp:'us',usx:1},
+  {id:'d:QQQXUSD',src:'delta',sym:'QQQBUSD',name:'Nasdaq · QQQ',grp:'us',usx:1},
+  {id:'d:NVDAXUSD',src:'delta',sym:'NVDABUSD',name:'NVIDIA',grp:'us',usx:1},
+  {id:'d:TSLAXUSD',src:'delta',sym:'TSLABUSD',name:'Tesla',grp:'us',usx:1},
+  {id:'d:AAPLXUSD',src:'delta',sym:'AAPLBUSD',name:'Apple',grp:'us',usx:1},
+  {id:'d:SPCXBUSD',src:'delta',sym:'SPCXBUSD',name:'SpaceX · token',grp:'us',usx:1},
+  {id:'d:ANTBUSD',src:'delta',sym:'ANTBUSD',name:'Anthropic · token',grp:'us',usx:1},
+  {id:'d:ETHUSD',src:'delta',sym:'ETHUSD',name:'Ethereum',grp:'crypto'},
 ];
+// Delta replaced its US stock tokens (…XUSD, no prices since mid-Nov 2026) with bStocks (…BUSD). Ids stay the same so history and settings carry over.
+const DX_MIG={SPYXUSD:'SPYBUSD',QQQXUSD:'QQQBUSD',NVDAXUSD:'NVDABUSD',TSLAXUSD:'TSLABUSD',AAPLXUSD:'AAPLBUSD'};
 // NIFTY 50 constituents per the index factsheet dated 19 Aug 2026 (symbol, ISIN)
 const N50=[["ADANIENT","INE423A01024"],["ADANIPORTS","INE742F01042"],["APOLLOHOSP","INE437A01024"],["ASIANPAINT","INE021A01026"],["AXISBANK","INE238A01034"],["BAJAJ-AUTO","INE917I01010"],["BAJAJFINSV","INE918I01026"],["BAJFINANCE","INE296A01032"],["BEL","INE263A01024"],["BHARTIARTL","INE397D01024"],["CIPLA","INE059A01026"],["COALINDIA","INE522F01014"],["DRREDDY","INE089A01031"],["EICHERMOT","INE066A01021"],["ETERNAL","INE758T01015"],["GRASIM","INE047A01021"],["HCLTECH","INE860A01027"],["HDFCBANK","INE040A01034"],["HDFCLIFE","INE795G01014"],["HINDALCO","INE038A01020"],["HINDUNILVR","INE030A01027"],["ICICIBANK","INE090A01021"],["INDIGO","INE646L01027"],["INFY","INE009A01021"],["ITC","INE154A01025"],["JIOFIN","INE758E01017"],["JSWSTEEL","INE019A01038"],["KOTAKBANK","INE237A01036"],["LT","INE018A01030"],["M&M","INE101A01026"],["MARUTI","INE585B01010"],["MAXHEALTH","INE027H01010"],["NESTLEIND","INE239A01024"],["NTPC","INE733E01010"],["ONGC","INE213A01029"],["POWERGRID","INE752E01010"],["RELIANCE","INE002A01018"],["SBILIFE","INE123W01016"],["SBIN","INE062A01020"],["SHRIRAMFIN","INE721A01047"],["SUNPHARMA","INE044A01036"],["TATACONSUM","INE192A01025"],["TATASTEEL","INE081A01020"],["TCS","INE467B01029"],["TECHM","INE669C01036"],["TITAN","INE280A01028"],["TMPV","INE155A01022"],["TRENT","INE849A01020"],["ULTRACEMCO","INE481G01011"],["WIPRO","INE075A01022"]];
 const N50CFG=store.get('pt.n50cfg',{});const saveN50=()=>store.set('pt.n50cfg',N50CFG);
@@ -1871,6 +1877,12 @@ const CFG=Object.assign({risk:{cap:100000,pct:1,daily:3,maxOpen:3,usdinr:88},n50
 const saveCfg=()=>store.set('pt.cfg',CFG);
 let WATCH=store.get('pt.watch',null)||DEFAULT_WATCH.slice();
 const saveWatch=()=>store.set('pt.watch',WATCH);
+(()=>{let ch=false;for(const d of WATCH)if(d.src==='delta'&&DX_MIG[d.sym]){d.sym=DX_MIG[d.sym];ch=true}
+  if(!CFG.bstk1){CFG.bstk1=1;store.set('pt.cfg',CFG);for(const id of ['d:ETHUSD','d:SPCXBUSD','d:ANTBUSD'])if(!WATCH.some(d=>d.id===id||d.sym===id.slice(2))){WATCH.push({...DEFAULT_WATCH.find(d=>d.id===id)});ch=true}}
+  if(ch)saveWatch()})();
+// Delta symbol → instrument (ids can differ from the symbol after the bStocks switch)
+const dInst=sym=>{const it=S.inst.get('d:'+sym);if(it&&it.def.sym===sym)return it;for(const x of S.inst.values())if(x.def.src==='delta'&&x.def.sym===sym)return x;return it||null};
+const dIdOf=sym=>{for(const d of WATCH)if(d.src==='delta'&&d.sym===sym)return d.id;return 'd:'+sym};
 let LOG=store.get('pt.log',[]);
 const tfOf=it=>srvCovers(it.def)?srvLive().cfg.tf:(it.def.tf||CFG.tf),strOf=it=>srvCovers(it.def)?srvLive().cfg.strict:(it.def.strict||CFG.strict);
 const todayKey=()=>Math.floor((Date.now()/1000+IST)/86400);
@@ -1997,7 +2009,14 @@ async function jgetDone(r,url,opt){if(!r.ok){const e=new Error('HTTP '+r.status)
   if(r.status===401&&url.startsWith(UAPI)&&opt.headers&&opt.headers.Authorization&&Date.now()-tokWarned>600000){tokWarned=Date.now();setFeed('upstox','err');setTimeout(()=>toast('stop','Upstox token expired','Paste today\'s token in Settings to restore live Indian prices and options.','',null,9000),0)}
   throw e}return r.json()}
 const ymdIST=ms=>new Date(ms+IST*1000).toISOString().slice(0,10);
-async function deltaCandles(sym,tf,n){const res=tf===60?'1h':tf+'m';const end=Math.floor(nowSec());const start=end-n*tf*60;
+const tfLbl=tf=>tf===43200?'1M':tf===10080?'1W':tf===1440?'1D':tf===60?'1H':tf+'m';
+// calendar months from daily candles (time = first day of the month, UTC)
+const monthAgg=r=>{const m=new Map();for(const x of r){const d=new Date(x.t*1000),k=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1)/1000,o=m.get(k);if(!o)m.set(k,{t:k,o:x.o,h:x.h,l:x.l,c:x.c,v:x.v});else{o.h=Math.max(o.h,x.h);o.l=Math.min(o.l,x.l);o.c=x.c;o.v+=x.v}}return [...m.values()].sort((a,b)=>a.t-b.t)};
+async function deltaCandles(sym,tf,n){
+  if(tf>=1440){const res=tf===10080?'1w':'1d',span=tf===10080?7*86400:86400,cnt=tf===43200?2000:tf===10080?520:1000,end=Math.floor(nowSec());
+    const j=await jget(`${DAPI}/v2/history/candles?resolution=${res}&symbol=${encodeURIComponent(sym)}&start=${end-cnt*span}&end=${end}`);
+    const r=(j.result||[]).map(x=>({t:+x.time,o:+x.open,h:+x.high,l:+x.low,c:+x.close,v:+x.volume||0})).sort((a,b)=>a.t-b.t);return tf===43200?monthAgg(r):r}
+  const res=tf===60?'1h':tf+'m';const end=Math.floor(nowSec());const start=end-n*tf*60;
   const j=await jget(`${DAPI}/v2/history/candles?resolution=${res}&symbol=${encodeURIComponent(sym)}&start=${start}&end=${end}`);
   return (j.result||[]).map(x=>({t:+x.time,o:+x.open,h:+x.high,l:+x.low,c:+x.close,v:+x.volume||0})).sort((a,b)=>a.t-b.t)}
 function upRows(j){return (j&&j.data&&j.data.candles||[]).map(r=>({t:Math.floor(Date.parse(r[0])/1000),o:+r[1],h:+r[2],l:+r[3],c:+r[4],v:+r[5]||0}))}
@@ -2005,8 +2024,11 @@ function upRows(j){return (j&&j.data&&j.data.candles||[]).map(r=>({t:Math.floor(
 async function upGet(url){const plain={headers:{Accept:'application/json'}};
   if(CFG.token){try{return await jget(url,{headers:{Accept:'application/json',Authorization:'Bearer '+CFG.token}})}catch(e){if(e.status!==401&&e.status!==403)throw e}}
   return await jget(url,plain)}
-async function upstoxCandles(key,tf,days,intradayOnly){const unit=tf===60?'hours':'minutes',iv=tf===60?1:tf;const k=encodeURIComponent(key);
-  const now=Date.now();const jobs=[upGet(`${UAPI}/v3/historical-candle/intraday/${k}/${unit}/${iv}`)];
+async function upstoxCandles(key,tf,days,intradayOnly){const k=encodeURIComponent(key),now=Date.now();
+  if(tf>=1440){const unit=tf===43200?'months':tf===10080?'weeks':'days',back=tf===43200?7300:tf===10080?3650:1800;
+    const jobs=[upGet(`${UAPI}/v3/historical-candle/${k}/${unit}/1/${ymdIST(now)}/${ymdIST(now-back*86400000)}`)];if(unit==='days')jobs.push(upGet(`${UAPI}/v3/historical-candle/intraday/${k}/days/1`));
+    const rs=await Promise.allSettled(jobs);if(rs.every(r=>r.status==='rejected'))throw rs[0].reason;const m=new Map();for(const r of rs)if(r.status==='fulfilled')for(const x of upRows(r.value))m.set(x.t,x);return [...m.values()].sort((a,b)=>a.t-b.t)}
+  const unit=tf===60?'hours':'minutes',iv=tf===60?1:tf;const jobs=[upGet(`${UAPI}/v3/historical-candle/intraday/${k}/${unit}/${iv}`)];
   if(!intradayOnly)jobs.push(upGet(`${UAPI}/v3/historical-candle/${k}/${unit}/${iv}/${ymdIST(now-86400000)}/${ymdIST(now-days*86400000)}`));
   const rs=await Promise.allSettled(jobs);if(rs.every(r=>r.status==='rejected'))throw rs[0].reason;
   const m=new Map();for(const r of rs)if(r.status==='fulfilled')for(const x of upRows(r.value))m.set(x.t,x);
@@ -2132,7 +2154,7 @@ function deltaLive(it,p){dFresh=Date.now();setFeed('delta','live');onPrice(it,p)
 function connectDelta(){try{if(dws)dws.close()}catch(e){}const syms=deltaSyms();if(!syms.length)return;
   try{dws=new WebSocket('wss://socket.india.delta.exchange')}catch(e){return}
   dws.onopen=()=>{dwsTry=0;dws.send(JSON.stringify({type:'subscribe',payload:{channels:[{name:'v2/ticker',symbols:syms},{name:'all_trades',symbols:syms}]}}))};
-  dws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}if(!m.symbol)return;const it=S.inst.get('d:'+m.symbol);if(!it)return;
+  dws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}if(!m.symbol)return;const it=dInst(m.symbol);if(!it)return;
     if(m.type==='all_trades'){if(tsFresh(m.timestamp)&&+m.price>0){dwsLast=Date.now();deltaLive(it,+m.price)}return}
     if(m.type==='v2/ticker'){const ts=m.timestamp??m.time;if(tsFresh(ts)&&+(m.close||m.mark_price)>0){dwsLast=Date.now();deltaLive(it,+m.close||+m.mark_price)}}};
   dws.onclose=()=>{dws=null;setTimeout(connectDelta,Math.min(30000,2000*(++dwsTry)))};
@@ -2447,12 +2469,13 @@ function initChart(){
   const vol=chart.addHistogramSeries({priceScaleId:'vol',priceFormat:{type:'volume'},lastValueVisible:false,priceLineVisible:false});
   chart.priceScale('vol').applyOptions({scaleMargins:{top:.84,bottom:0}});
   const line=(k,title,style)=>chart.addLineSeries({color:indCol(k),title,lineWidth:style==='st'?2:1.4,lineStyle:style==='dash'?2:0,priceLineVisible:false,lastValueVisible:true,crosshairMarkerVisible:false});
-  if(chart.timeScale().subscribeVisibleLogicalRangeChange)chart.timeScale().subscribeVisibleLogicalRangeChange(r=>{updTimer();if(!CH||CH.applying||!r)return;S.chart.range=r;clearTimeout(CH.zt);CH.zt=setTimeout(()=>{const cnt=Math.round(r.to-r.from);if(cnt>=10)store.set('pt.zoom',{cnt})},500)});
+  if(chart.timeScale().subscribeVisibleLogicalRangeChange)chart.timeScale().subscribeVisibleLogicalRangeChange(r=>{updTimer();if(!CH||CH.applying||!r)return;S.chart.range=r;clearTimeout(CH.zt);CH.zt=setTimeout(()=>{const cnt=Math.round(r.to-r.from),n=S.chart.bars.length,key=S.chart.loaded;if(cnt>=10)store.set('pt.zoom',{cnt});
+    if(key&&n){const V=store.get('pt.views',{});V[key]={fe:+(n-r.from).toFixed(2),te:+(n-r.to).toFixed(2),at:Date.now()};const ks=Object.keys(V);if(ks.length>60)for(const k of ks.sort((a,b)=>V[a].at-V[b].at).slice(0,ks.length-60))delete V[k];store.set('pt.views',V)}},500)});
   const mH=chart.addHistogramSeries({priceScaleId:'macd',priceLineVisible:false,lastValueVisible:false,base:0});
   const mL=chart.addLineSeries({priceScaleId:'macd',color:indCol('mL'),lineWidth:1.4,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
   const mS=chart.addLineSeries({priceScaleId:'macd',color:indCol('mS'),lineWidth:1.2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
   CH={chart,candle,vol,mH,mL,mS,divS:[],divs:[],k:{up,dn,text:css('--text'),stop:css('--stop'),t1:css('--t1'),t2:css('--t2')},e9:line('e9','EMA9'),e21:line('e21','EMA21'),vw:line('vw','VWAP','dash'),stU:line('stU','ST','st'),stD:line('stD','ST','st'),lines:[],show:{e9:1,e21:1,vw:1,st:1,vol:1,macd:1,...store.get('pt.ovl',{})}};
-  chart.subscribeCrosshairMove(q=>{if(!CH)return;CH.xhair=!!(q&&q.point&&q.logical!=null);if(CH.mc)macdLabel(CH.xhair?Math.max(0,Math.min(CH.mc.m.length-1,Math.round(q.logical))):undefined)});
+  chart.subscribeCrosshairMove(q=>{if(!CH)return;CH.xhair=!!(q&&q.point&&q.logical!=null);volLabel(CH.xhair?Math.round(q.logical):undefined);if(CH.mc)macdLabel(CH.xhair?Math.max(0,Math.min(CH.mc.m.length-1,Math.round(q.logical))):undefined)});
   if(!$('#macdLbl')){const l=document.createElement('div');l.id='macdLbl';l.className='macdlbl';document.querySelector('.chartbox').appendChild(l)}
   macdPanes();
   return true}
@@ -2462,11 +2485,11 @@ function indCol(k){const c=store.get('pt.icol',{})[k];if(c)return c;return getCo
 function toHex(c){if(/^#[0-9a-f]{6}$/i.test(c))return c;const d=document.createElement('canvas').getContext('2d');d.fillStyle=c;return /^#/.test(d.fillStyle)?d.fillStyle:'#888888'}
 // candle countdown under the live price label, like standard charts
 function updTimer(){renderSigBox();const el=$('#chTimer');if(!el)return;const b=S.chart.bars;const it=chartInst();
-  if(S.view!=='chart'||!CH||!b.length||!it||!mktOpen(it.def)){el.hidden=true;return}
+  if(S.view!=='chart'||!CH||!b.length||!it||!mktOpen(it.def)||S.chart.tf>=1440){el.hidden=true;return}
   const S1=S.chart.tf*60,now=nowSec();const end=bucketOf(now,S1,offFor(isNse(it.def),S1))+S1;let rem=Math.max(0,Math.ceil(end-now));
   const hh=Math.floor(rem/3600),mm=Math.floor(rem%3600/60),ss=rem%60;const txt=(hh?hh+':'+String(mm).padStart(2,'0'):String(mm).padStart(2,'0'))+':'+String(ss).padStart(2,'0');
   const last=b[b.length-1];
-  el.hidden=false;const tfl=S.chart.tf===60?'1H':S.chart.tf+'m';el.innerHTML=`<i style="background:${last.c>=last.o?CH.k.up:CH.k.dn}"></i>${tfl} candle closes in <b>${txt}</b>`}
+  el.hidden=false;const tfl=tfLbl(S.chart.tf);el.innerHTML=`<i style="background:${last.c>=last.o?CH.k.up:CH.k.dn}"></i>${tfl} candle closes in <b>${txt}</b>`}
 function chartInst(){if(!S.chart.id||!S.inst.has(S.chart.id))S.chart.id=WATCH[0]&&WATCH[0].id;return S.inst.get(S.chart.id)}
 let chartReq=0;
 async function loadChart(soft){const it=chartInst();renderChartHead();if(!it||!ensureChart())return;const tf=S.chart.tf;const my=++chartReq;
@@ -2498,7 +2521,7 @@ function drawChart(it,fit){const b=S.chart.bars;if(!CH||!b.length)return;const s
   CH.candle.setMarkers([...mk.values()].sort((a,c)=>a.time-c.time));
   drawLines(it);drRender();drLoop();
   if(fit)applyView()
-  S.chart.ind=ind;renderReadout(it);updTimer()}
+  S.chart.ind=ind;renderReadout(it);updTimer();volLabel()}
 // trade level lines: after T1 the stop sits on the entry price, so that line is labelled "SL = ENTRY" and drawn thicker
 function drawLines(it){if(!CH)return;try{drawSwingLines()}catch(e){}try{swxChartLines()}catch(e){}for(const pl of CH.lines)try{CH.candle.removePriceLine(pl)}catch(e){}CH.lines=[];const tr=actOf(it);CH.lineSig=tr?tr.id+tr.status:'';
   for(const a of PA)if(a.inst===it.def.id&&!a.done)CH.lines.push(CH.candle.createPriceLine({price:a.price,color:'#c49bff',lineWidth:1,lineStyle:1,axisLabelVisible:true,title:'🔔 ALERT'}));
@@ -2559,7 +2582,7 @@ function renderSigBox(){let el=document.getElementById('sigBox');const it=chartI
   if(!el){el=document.createElement('div');el.id='sigBox';el.className='sigbox';document.querySelector('.chartbox').appendChild(el)}
   const setup=tr.status==='setup';const live=setup||['open','t1'].includes(tr.status);const up=tr.side>0;
   const word=setup?(up?'BUY SETUP':'SELL SETUP'):tr.opt?'BUY '+tr.type:(tr.strong?'STRONG ':'')+(up?'BUY':'SELL');const tag=live?(tr.status==='t1'?'T1 ✓':''):(STATES[tr.status]?STATES[tr.status][0].split(' · ')[0]:tr.status.toUpperCase());
-  const sc=up?'--sbuy':'--ssell';const strong=!!tr.strong&&!setup;const nm2=it.def.name.split(' · ')[0];const tfl=S.chart.tf===60?'1H':S.chart.tf+'m';
+  const sc=up?'--sbuy':'--ssell';const strong=!!tr.strong&&!setup;const nm2=it.def.name.split(' · ')[0];const tfl=tfLbl(S.chart.tf);
   const ent=setup?tr.lim:tr.entry,stp=tr.status==='t1'?tr.entry:tr.sl;const risk=Math.abs(ent-tr.sl),rwd=Math.abs(tr.t2-ent);
   const v=!setup&&live&&it.price!=null?(it.price-tr.entry)*tr.side:null;
   const top=`<div class="sb2-top"><span class="sb2-ic">${up?'▲':'▼'}</span><div class="sb2-t"><b class="sb2-w">${word}</b><small>${esc(nm2)} · ${tfl} · ${setup?'till '+istT(tr.until*1000):tag||'LIVE'}</small></div><span class="sb-x">${store.get('pt.sbmin',false)?'▸':'▾'}</span></div>`;
@@ -2598,17 +2621,28 @@ function placeSigBox(el,it,tr){const box=el.parentElement.getBoundingClientRect(
     if(c<bc-1){bc=c;best=[l,t]}}
   if(!best)best=[pad,pad];el.style.left=Math.round(best[0])+'px';el.style.top=Math.round(best[1])+'px'}
 // zoom memory: remembers how many candles you like on screen
+// view memory: each chart + timeframe comes back exactly as you left it (zoom and scroll, kept relative to the newest candle)
 function applyView(){if(!CH)return;const n=S.chart.bars.length;CH.applying=true;CH.chart.priceScale('right').applyOptions({autoScale:true});
-  const z=store.get('pt.zoom',null);const cnt=z&&z.cnt>=10&&z.cnt<=2000?z.cnt:120;
-  CH.chart.timeScale().setVisibleLogicalRange({from:Math.max(-5,n-cnt+3),to:n+3});setTimeout(()=>{if(CH)CH.applying=false},400)}
-function fitChart(){store.set('pt.zoom',null);applyView();toast('info','Chart view reset','Zoom is back to the default 120 candles.','',null)}
-function chartTick(p,vol){if(!CH||!S.chart.bars.length)return;const it=chartInst();const b=S.chart.bars;const S1=S.chart.tf*60;const bk=bucketOf(nowSec(),S1,offFor(isNse(it.def),S1));const last=b[b.length-1];
+  const v=(store.get('pt.views',{}))[S.chart.loaded];
+  if(v&&v.fe>v.te&&v.fe-v.te>=5)CH.chart.timeScale().setVisibleLogicalRange({from:n-v.fe,to:n-v.te});
+  else{const z=store.get('pt.zoom',null);const cnt=z&&z.cnt>=10&&z.cnt<=2000?z.cnt:120;CH.chart.timeScale().setVisibleLogicalRange({from:Math.max(-5,n-cnt+3),to:n+3})}
+  setTimeout(()=>{if(CH)CH.applying=false},400)}
+function fitChart(){store.set('pt.zoom',null);const V=store.get('pt.views',{});delete V[S.chart.loaded];store.set('pt.views',V);applyView();toast('info','Chart view reset','Zoom is back to the default 120 candles for this chart.','',null)}
+// live volume of the current (or touched) candle, with its size versus the last 20 candles
+function volLabel(i){let L=$('#volLbl');const box=document.querySelector('.chartbox');if(!CH||!box)return;if(!L){L=document.createElement('div');L.id='volLbl';L.className='vollbl';box.appendChild(L)}
+  const b=S.chart.bars;if(!CH.show.vol||!b.length){L.hidden=true;return}if(i==null||i<0||i>=b.length)i=b.length-1;const v=b[i].v||0;
+  if(!(v>0)&&!b.some(x=>x.v>0)){L.hidden=true;return}const prev=b.slice(Math.max(0,i-20),i).map(x=>x.v||0),avg=prev.length?prev.reduce((a,c)=>a+c,0)/prev.length:0;
+  const f=x=>x>=1e7?(x/1e7).toFixed(2)+' Cr':x>=1e5?(x/1e5).toFixed(2)+' L':x>=1e3?(x/1e3).toFixed(1)+'k':x>=10?Math.round(x).toString():x.toFixed(2);
+  L.hidden=false;L.style.top=`calc((100% - 30px) * ${CH.show.macd?0.6:0.84} - 18px)`;
+  L.innerHTML=`<b>Vol ${f(v)}</b>${avg>0?` <span style="color:var(${v>=avg*1.5?'--t1':'--dim'})">${(v/avg).toFixed(1)}× avg</span>`:''}${i<b.length-1?' <span>· touched candle</span>':' <span>· live</span>'}`}
+function chartTick(p,vol){if(!CH||!S.chart.bars.length)return;const it=chartInst();const b=S.chart.bars;
+  if(S.chart.tf>=1440){const x=b[b.length-1];x.h=Math.max(x.h,p);x.l=Math.min(x.l,p);x.c=p;x.v+=vol||0;try{CH.candle.update({time:x.t+IST,open:x.o,high:x.h,low:x.l,close:x.c})}catch(e){}volLabel();return}const S1=S.chart.tf*60;const bk=bucketOf(nowSec(),S1,offFor(isNse(it.def),S1));const last=b[b.length-1];
   if(bk>last.t){b.push({t:bk,o:p,h:p,l:p,c:p,v:vol||0})}else if(bk===last.t){last.h=Math.max(last.h,p);last.l=Math.min(last.l,p);last.c=p;last.v+=vol||0}else return;
-  const x=b[b.length-1];try{CH.candle.update({time:x.t+IST,open:x.o,high:x.h,low:x.l,close:x.c})}catch(e){}updTimer()}
+  const x=b[b.length-1];try{CH.candle.update({time:x.t+IST,open:x.o,high:x.h,low:x.l,close:x.c})}catch(e){}updTimer();volLabel()}
 function renderChartHead(){const it=chartInst();const sel=$('#chSym');
   const list=WATCH.slice();if(it&&!list.find(w=>w.id===it.def.id))list.unshift(it.def);for(const d of (S.tmp||[]))if(!list.find(w=>w.id===d.id))list.push(d);
   sel.innerHTML=list.map(w=>`<option value="${esc(w.id)}" ${w.id===S.chart.id?'selected':''}>${esc(w.name)}${w.n50?' · NSE':''}</option>`).join('');
-  $('#chTf').innerHTML=[1,3,5,15,60].map(t=>`<button class="${S.chart.tf===t?'on':''}" data-tf="${t}">${t===60?'1H':t+'m'}</button>`).join('');
+  $('#chTf').innerHTML=[1,3,5,15,60,1440,10080,43200].map(t=>`<button class="${S.chart.tf===t?'on':''}" data-tf="${t}">${tfLbl(t)}</button>`).join('');
   $('#chTf').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.chart.tf=+b.dataset.tf;S.chart.range=null;loadChart()});
   if(!it)return;updChartLive();
   const pick=k=>`<input type="color" class="cpick" data-c="${k}" value="${toHex(indCol(k))}" aria-label="Colour" title="Change colour">`;
@@ -3472,13 +3506,10 @@ function renderJackpot(){const el=$('#jpBody');if(!el)return;if(!CFG.token){el.i
   el.innerHTML=h}
 function jpMode(on){JP.on=on;store.set('pt.jpOn',on);document.querySelectorAll('#oMode button').forEach(b=>b.classList.toggle('on',(b.dataset.m==='jp')===on));
   $('#oBody').hidden=on;$('#jpBody').hidden=!on;for(const id of ['#oIdx','#oExp','#oCalc'])$(id).hidden=on;if(on){renderJackpot();jpLoad(true);jpEval()}}
-/* ---------- EXPIRY CLOSE: live market-implied closing price on NIFTY / SENSEX expiry days (read-only, paper — never trades) ----------
-   During the closing auction (3:15–3:30 pm) the index price in the feed stops moving, but the options keep trading. For any strike K,
-   K + call − put = the price the market expects the index to settle at. Median over the 5 strikes nearest = "expected close". */
+/* ---------- EXPIRY CLOSE: state shared by the expiry-day panel (engine below EC_W) ---------- */
 const EC_IX=[{n:'NIFTY',step:50},{n:'BANKNIFTY',step:100},{n:'SENSEX',step:100}];
 const EC={on:false,exp:{},lot:{},day:null,live:{},sel:null,risk:+store.get('pt.ecRisk',5000)||5000,busy:false,err:null,said:{},rT:0};
 function ecToday(){return ymdIST(Date.now())}
-function ecWin(){const m=jpHm(),d=istParts().dow;return d>0&&d<6&&m>=15*60+10&&m<=15*60+40}
 // real expiry today → those indices; otherwise PRACTICE on the nearest weekly expiry (same screen, no alerts, carry removed)
 function ecList(){const real=EC_IX.filter(x=>ecIsExp(x.n)).map(x=>({n:x.n,exp:ecToday(),practice:false}));if(real.length)return real;const d=istParts().dow;if(d===0||d===6)return [];
   return EC_IX.filter(x=>(EC.exp[x.n]||[])[0]).map(x=>({n:x.n,exp:EC.exp[x.n][0],practice:true}))}
@@ -3491,183 +3522,179 @@ async function ecExpiries(){const today=ecToday();if(EC.day===today||!CFG.token)
     EC.exp[x.n]=[...new Set(rows.map(r=>r.expiry))].filter(e=>e>=today).sort();EC.lot[x.n]=+(rows[0]||{}).lot_size||0}
   EC.day=today}
 function ecPx(o){const m=(o&&o.market_data)||{};const l=+m.ltp||0,b=+m.bid_price||0,a=+m.ask_price||0;return b>0&&a>0&&a-b<=Math.max(0.5,0.15*l)?(a+b)/2:l}
+const EC_W={"NIFTY":{"ex":"NSE_EQ","s":[["HDFCBANK","INE040A01034",0.10822],["ICICIBANK","INE090A01021",0.09983],["RELIANCE","INE002A01018",0.07666],["BHARTIARTL","INE397D01024",0.05611],["LT","INE018A01030",0.04151],["SBIN","INE062A01020",0.03675],["INFY","INE009A01021",0.03546],["AXISBANK","INE238A01034",0.03278],["KOTAKBANK","INE237A01036",0.03249],["BAJFINANCE","INE296A01032",0.02562],["M&M","INE101A01026",0.02504],["ITC","INE154A01025",0.02435],["TCS","INE467B01029",0.02172],["ETERNAL","INE758T01015",0.02125],["TITAN","INE280A01028",0.02038],["SUNPHARMA","INE044A01036",0.01607],["SHRIRAMFIN","INE721A01047",0.0155],["TATASTEEL","INE081A01020",0.01508],["MARUTI","INE585B01010",0.01486],["HINDUNILVR","INE030A01027",0.01355],["ADANIPORTS","INE742F01042",0.01347],["NTPC","INE733E01010",0.01308],["HCLTECH","INE860A01027",0.01262],["ULTRACEMCO","INE481G01011",0.01257],["HINDALCO","INE038A01020",0.01199],["BEL","INE263A01024",0.01187],["INDIGO","INE646L01027",0.0113],["BAJAJ-AUTO","INE917I01010",0.0105],["COALINDIA","INE522F01014",0.01049],["BAJAJFINSV","INE918I01026",0.01035],["GRASIM","INE047A01021",0.01007],["TECHM","INE669C01036",0.01007],["ADANIENT","INE423A01024",0.01006],["JSWSTEEL","INE019A01038",0.01001],["POWERGRID","INE752E01010",0.00967],["TRENT","INE849A01020",0.00947],["ASIANPAINT","INE021A01026",0.00908],["APOLLOHOSP","INE437A01024",0.00862],["EICHERMOT","INE066A01021",0.00856],["DRREDDY","INE089A01031",0.00811],["JIOFIN","INE758E01017",0.00807],["NESTLEIND","INE239A01024",0.00717],["ONGC","INE213A01029",0.00688],["MAXHEALTH","INE027H01010",0.00644],["CIPLA","INE059A01026",0.00625],["SBILIFE","INE123W01016",0.00609],["HDFCLIFE","INE795G01014",0.00508],["TATACONSUM","INE192A01025",0.00446],["TMPV","INE155A01022",0.00436]]},"SENSEX":{"ex":"BSE_EQ","s":[["HDFCBANK","INE040A01034",0.12417],["ICICIBANK","INE090A01021",0.11699],["RELIANCE","INE002A01018",0.08954],["BHARTIARTL","INE397D01024",0.07174],["LT","INE018A01030",0.05049],["SBIN","INE062A01020",0.04503],["INFY","INE009A01021",0.04145],["AXISBANK","INE238A01034",0.04009],["KOTAKBANK","INE237A01036",0.0382],["M&M","INE101A01026",0.03011],["BAJFINANCE","INE296A01032",0.02914],["ITC","INE154A01025",0.02742],["TCS","INE467B01029",0.02714],["ETERNAL","INE758T01015",0.02556],["SUNPHARMA","INE044A01036",0.02308],["TITAN","INE280A01028",0.02101],["MARUTI","INE585B01010",0.0181],["HINDUNILVR","INE030A01027",0.01807],["TATASTEEL","INE081A01020",0.01774],["ADANIPORTS","INE742F01042",0.01647],["NTPC","INE733E01010",0.01557],["BEL","INE263A01024",0.01473],["HCLTECH","INE860A01027",0.01456],["POWERGRID","INE752E01010",0.01398],["ULTRACEMCO","INE481G01011",0.01258],["INDIGO","INE646L01027",0.01227],["TRENT","INE849A01020",0.01185],["BAJAJFINSV","INE918I01026",0.01147],["TECHM","INE669C01036",0.01117],["ASIANPAINT","INE021A01026",0.01029]]},"BANKNIFTY":{"ex":"NSE_EQ","s":[["HDFCBANK","INE040A01034",0.18849],["ICICIBANK","INE090A01021",0.15187],["KOTAKBANK","INE237A01036",0.10758],["SBIN","INE062A01020",0.1003],["AXISBANK","INE238A01034",0.09796],["FEDERALBNK","INE171A01029",0.0632],["INDUSINDBK","INE095A01012",0.04759],["IDFCFIRSTB","INE092T01019",0.04064],["AUBANK","INE949L01017",0.03842],["BANKBARODA","INE028A01039",0.03727],["PNB","INE160A01022",0.03694],["CANBK","INE476A01022",0.0344],["UNIONBANK","INE692A01016",0.03258],["YESBANK","INE528G01035",0.02277]]}};   // index weights (fitted to 10 days of 1-minute data, Nov 2026; refresh monthly)
+/* ---------- EXPIRY CLOSE (from 7 Dec 2026): expiring NIFTY / SENSEX / BANK NIFTY contracts settle on the 3:00–3:30 pm VWAP of the index
+   stocks and stop trading at 3:30 pm. The app rebuilds that average live: each stock's own VWAP since 3:00 (Upstox day-average price and
+   volume, snapshot at 3:00) × index weights. As the window runs, more of the average is fixed, so the likely settlement narrows every minute.
+   Options priced off the live index can then be cheap or dear versus that settlement. Read-only, paper — never trades. */
+const ecSec=()=>{const p=istParts();return p.h*3600+p.m*60+p.s};
+const EC_T0=15*3600,EC_T1=15*3600+30*60;                                   // averaging window 3:00–3:30 pm
+function ecWin(){const s=ecSec(),d=istParts().dow;return d>0&&d<6&&s>=14*3600+55*60&&s<=15*3600+40*60}
+const ecN=x=>{const t=1/(1+0.2316419*Math.abs(x)),d=0.3989423*Math.exp(-x*x/2),p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p};
+// fair value of an expiring call/put if the settlement is roughly normal around F with spread sd
+const ecFair=(F,sd,K,up)=>{const x=up?F-K:K-F;if(!(sd>0))return Math.max(0,x);const d=x/sd;return Math.max(0,x*ecN(d)+sd*Math.exp(-d*d/2)/Math.sqrt(2*Math.PI))};
 async function ecPoll(n,exp,practice){const ix=optIx(n),today=ecToday();exp=exp||today;
   const j=await jget(`${UAPI}/v2/option/chain?instrument_key=${encodeURIComponent(ix.key)}&expiry_date=${exp}`,upHeaders());
   const rows=(j.data||[]).filter(r=>r.call_options&&r.put_options);if(!rows.length)return;const spot=+rows[0].underlying_spot_price||0;
   if(EC.live[n]&&EC.live[n].day!==today)delete EC.live[n];
-  const L=EC.live[n]||(EC.live[n]={day:today,hist:[],frozen:null,fin:null,imp928:null,bs:[],basis:null});L.practice=!!practice;L.exp=exp;const ref=L.raw||spot;
-  const st=rows.map(r=>{const c=r.call_options.market_data||{},p=r.put_options.market_data||{};return {k:+r.strike_price,c:ecPx(r.call_options),p:ecPx(r.put_options),cl:+c.ltp||0,pl:+p.ltp||0,cv:+c.volume||0,pv:+p.volume||0}}).sort((a,b)=>a.k-b.k);
-  const v=st.filter(s=>s.c>0&&s.p>0).sort((a,b)=>Math.abs(a.k-ref)-Math.abs(b.k-ref)).slice(0,5).map(s=>s.k+s.c-s.p).sort((a,b)=>a-b);
-  const raw=v.length?v[v.length>>1]:null,m=jpHm(),now=Date.now();L.raw=raw;
-  // practice: later-expiring options carry a little extra (the 'carry'); measure it 3:10–3:14 while the index still moves, then remove it
-  if(raw&&m<15*60+15&&spot){L.bs.push(raw-spot);const b=L.bs.slice().sort((a,c)=>a-c);L.basis=b[b.length>>1]}
-  const imp=raw==null?null:practice&&L.basis!=null?raw-L.basis:raw;
-  const fz=L.fin!=null;Object.assign(L,{spot,imp:fz?L.imp:imp,rows:st,at:now});if(imp&&!fz)L.hist.push({t:now,imp,spot});if(L.hist.length>700)L.hist.splice(0,L.hist.length-700);
-  if(m>=15*60+16&&m<15*60+28&&L.frozen==null)L.frozen=spot;                          // the index feed stops moving in the auction
-  if(m>=15*60+27&&m<15*60+29&&imp)L.imp928=imp;                                       // last "expected" value before the freeze
-  if(L.fin==null&&m>=15*60+28&&((L.frozen!=null&&Math.abs(spot-L.frozen)>0.01)||m>=15*60+33)){L.fin=spot;ecSay(n,'fin')}
-  try{await ecAuction(n,L)}catch(e){L.auErr=e.message||String(e)}if(L.au&&L.au.ind&&L.hist.length)L.hist[L.hist.length-1].ind=L.au.ind;
+  const L=EC.live[n]||(EC.live[n]={day:today,hist:[],fin:null,vw:null,tw:null});L.practice=!!practice;L.exp=exp;
+  const st=rows.map(r=>{const c=r.call_options.market_data||{},p=r.put_options.market_data||{},cg=r.call_options.option_greeks||{},pg=r.put_options.option_greeks||{};
+    return {k:+r.strike_price,c:ecPx(r.call_options),p:ecPx(r.put_options),cl:+c.ltp||0,pl:+p.ltp||0,ca:+c.ask_price||0,pa:+p.ask_price||0,cb:+c.bid_price||0,pb:+p.bid_price||0,civ:+cg.iv||0,piv:+pg.iv||0}}).sort((a,b)=>a.k-b.k);
+  const now=Date.now(),sec=ecSec();Object.assign(L,{spot,rows:st,at:now});
+  const atm=st.slice().sort((a,b)=>Math.abs(a.k-spot)-Math.abs(b.k-spot)).slice(0,2),ivs=atm.flatMap(s=>[s.civ,s.piv]).filter(v=>v>0);
+  L.iv=Math.min(0.45,Math.max(0.08,ivs.length?ivs.reduce((a,b)=>a+b,0)/ivs.length/100:0.13));
+  if(L.fin==null){if(sec<EC_T1+5)try{await ecVwap(n,L)}catch(e){L.vwErr=e.message||String(e)}try{await ecTwap(n,L)}catch(e){}ecProject(L)}   // stock VWAPs frozen at 3:30 (auction trades after that don't count)
+  if(L.F!=null&&L.fin==null){L.hist.push({t:now,F:L.F,A:L.A,spot});if(L.hist.length>900)L.hist.splice(0,L.hist.length-900)}
+  if(L.fin==null&&sec>=EC_T1+10&&L.A!=null){L.fin=L.A;L.finSrc=L.src;ecSay(n,'fin')}
   if(L.fin!=null)ecLog(n);
-  if(m>=15*60+20&&m<15*60+26)ecSay(n,'live');if(m>=15*60+27&&m<15*60+28){const d=ecDecide(n)||{};if(d.act==='BUY'||d.act==='PAIR')ecSay(n,'buy'+d.act+(d.k||'')+(d.t||''))}}
-const EC_W={"NIFTY":{"ex":"NSE_EQ","s":[["HDFCBANK","INE040A01034",0.10822],["ICICIBANK","INE090A01021",0.09983],["RELIANCE","INE002A01018",0.07666],["BHARTIARTL","INE397D01024",0.05611],["LT","INE018A01030",0.04151],["SBIN","INE062A01020",0.03675],["INFY","INE009A01021",0.03546],["AXISBANK","INE238A01034",0.03278],["KOTAKBANK","INE237A01036",0.03249],["BAJFINANCE","INE296A01032",0.02562],["M&M","INE101A01026",0.02504],["ITC","INE154A01025",0.02435],["TCS","INE467B01029",0.02172],["ETERNAL","INE758T01015",0.02125],["TITAN","INE280A01028",0.02038],["SUNPHARMA","INE044A01036",0.01607],["SHRIRAMFIN","INE721A01047",0.0155],["TATASTEEL","INE081A01020",0.01508],["MARUTI","INE585B01010",0.01486],["HINDUNILVR","INE030A01027",0.01355],["ADANIPORTS","INE742F01042",0.01347],["NTPC","INE733E01010",0.01308],["HCLTECH","INE860A01027",0.01262],["ULTRACEMCO","INE481G01011",0.01257],["HINDALCO","INE038A01020",0.01199],["BEL","INE263A01024",0.01187],["INDIGO","INE646L01027",0.0113],["BAJAJ-AUTO","INE917I01010",0.0105],["COALINDIA","INE522F01014",0.01049],["BAJAJFINSV","INE918I01026",0.01035],["GRASIM","INE047A01021",0.01007],["TECHM","INE669C01036",0.01007],["ADANIENT","INE423A01024",0.01006],["JSWSTEEL","INE019A01038",0.01001],["POWERGRID","INE752E01010",0.00967],["TRENT","INE849A01020",0.00947],["ASIANPAINT","INE021A01026",0.00908],["APOLLOHOSP","INE437A01024",0.00862],["EICHERMOT","INE066A01021",0.00856],["DRREDDY","INE089A01031",0.00811],["JIOFIN","INE758E01017",0.00807],["NESTLEIND","INE239A01024",0.00717],["ONGC","INE213A01029",0.00688],["MAXHEALTH","INE027H01010",0.00644],["CIPLA","INE059A01026",0.00625],["SBILIFE","INE123W01016",0.00609],["HDFCLIFE","INE795G01014",0.00508],["TATACONSUM","INE192A01025",0.00446],["TMPV","INE155A01022",0.00436]]},"SENSEX":{"ex":"BSE_EQ","s":[["HDFCBANK","INE040A01034",0.12417],["ICICIBANK","INE090A01021",0.11699],["RELIANCE","INE002A01018",0.08954],["BHARTIARTL","INE397D01024",0.07174],["LT","INE018A01030",0.05049],["SBIN","INE062A01020",0.04503],["INFY","INE009A01021",0.04145],["AXISBANK","INE238A01034",0.04009],["KOTAKBANK","INE237A01036",0.0382],["M&M","INE101A01026",0.03011],["BAJFINANCE","INE296A01032",0.02914],["ITC","INE154A01025",0.02742],["TCS","INE467B01029",0.02714],["ETERNAL","INE758T01015",0.02556],["SUNPHARMA","INE044A01036",0.02308],["TITAN","INE280A01028",0.02101],["MARUTI","INE585B01010",0.0181],["HINDUNILVR","INE030A01027",0.01807],["TATASTEEL","INE081A01020",0.01774],["ADANIPORTS","INE742F01042",0.01647],["NTPC","INE733E01010",0.01557],["BEL","INE263A01024",0.01473],["HCLTECH","INE860A01027",0.01456],["POWERGRID","INE752E01010",0.01398],["ULTRACEMCO","INE481G01011",0.01258],["INDIGO","INE646L01027",0.01227],["TRENT","INE849A01020",0.01185],["BAJAJFINSV","INE918I01026",0.01147],["TECHM","INE669C01036",0.01117],["ASIANPAINT","INE021A01026",0.01029]]},"BANKNIFTY":{"ex":"NSE_EQ","s":[["HDFCBANK","INE040A01034",0.18849],["ICICIBANK","INE090A01021",0.15187],["KOTAKBANK","INE237A01036",0.10758],["SBIN","INE062A01020",0.1003],["AXISBANK","INE238A01034",0.09796],["FEDERALBNK","INE171A01029",0.0632],["INDUSINDBK","INE095A01012",0.04759],["IDFCFIRSTB","INE092T01019",0.04064],["AUBANK","INE949L01017",0.03842],["BANKBARODA","INE028A01039",0.03727],["PNB","INE160A01022",0.03694],["CANBK","INE476A01022",0.0344],["UNIONBANK","INE692A01016",0.03258],["YESBANK","INE528G01035",0.02277]]}};   // index weights (fitted to 10 days of 1-minute data, Nov 2026; refresh monthly)
-/* AUCTION CLOSE: during the closing auction each index stock shows a live "indicative equilibrium price" (IEP) = the price it would close at
-   if the auction ended now (Upstox Full Market Quotes V3). Index close ≈ frozen index × Σ weight × IEP / price-at-3:15.
-   Checked on 11 days (5–19 Nov 2026) with real closing prices: within ±6 points while the auction moved the index up to 198 points. */
-async function ecAuction(n,L){const W=EC_W[n],m=jpHm();if(!W||m<15*60+15||m>15*60+31||L.fin!=null)return;
-  // SENSEX closes on BSE prices; NSE's auction for the same stocks is also read, as a second estimate to compare
-  const exs=W.ex==='BSE_EQ'?['BSE_EQ','NSE_EQ']:[W.ex];const keys=exs.flatMap(ex=>W.s.map(x=>ex+'|'+x[1]));
+  if(sec>=EC_T0+15*60&&sec<EC_T0+16*60)ecSay(n,'live');
+  if(sec>=EC_T0+15*60&&sec<EC_T1-30){const d=ecDecide(n)||{};if(d.act==='BUY')ecSay(n,'buy'+d.k+d.t)}}
+/* the exact way: each stock's VWAP since 3:00 = (day avg price × day volume − same at 3:00) ÷ volume since 3:00. Needs the app open by 3:00. */
+async function ecVwap(n,L){const W=EC_W[n],sec=ecSec();if(!W||sec<14*3600+58*60)return;
+  const keys=W.s.map(x=>W.ex+'|'+x[1]);
   const j=await jget(`${UAPI}/v3/market-quote/quotes?instrument_key=${keys.map(encodeURIComponent).join(',')}`,upHeaders());
   const q={};for(const v of Object.values((j&&j.data)||{}))if(v&&v.instrument_token)q[v.instrument_token]=v;
-  L.base=L.base||{};const If=L.frozen!=null?L.frozen:L.spot;if(!If)return;
-  const calc=ex=>{let r=0,wI=0,imb=0,wB=0;const mv=[];
-    for(const [s,isin,w] of W.s){const k=ex+'|'+isin,v=q[k];if(!v){r+=w;continue}const lp=+v.last_price||0;if(!L.base[k]&&lp>0)L.base[k]=lp;const b=L.base[k];
-      const iep=+v.indicative_equilibrium_price||0,ref=+v.reference_price||0,ieq=+v.indicative_equilibrium_quantity||0,iiq=+v.indicative_imbalance_quantity_total||0;
-      // no auction price yet → the exchange closes the stock at its reference price (average 3:00–3:15), not its last trade
-      const px=iep>0?iep:ref>0?ref:0;
-      if(b>0&&px>0){r+=w*px/b;wI+=w;const pts=If*w*(px/b-1);mv.push({s,pct:(px/b-1)*100,pts,ref:!(iep>0)})}else r+=w;
-      if(ieq+Math.abs(iiq)>0){imb+=w*iiq/(ieq+Math.abs(iiq));wB+=w}}
-    mv.sort((a,b)=>Math.abs(b.pts)-Math.abs(a.pts));return {ind:wI>=0.5?If*r:null,cov:wI,imb:wB?imb/wB:0,mv:mv.slice(0,5)}};
-  const A=calc(exs[0]);A.at=Date.now();if(exs[1]){const B=calc(exs[1]);A.alt=B.ind;A.altEx='NSE'}L.au=A}
-// best estimate of the close: official close → auction (IEP) close → options-implied close
-const ecC=L=>L?(L.fin!=null?L.fin:L.au&&L.au.ind?L.au.ind:L.imp):null;
-/* the panel's call, from the auction close C. A single option is suggested only when C is clearly past its strike (margin M) and the option
-   costs at most half of what it would pay if C holds. If C sits right on a strike: a cheap call+put at that strike, else no trade. Paper rules. */
-function ecDecide(n){const L=EC.live[n],step=EC_IX.find(e=>e.n===n).step,lot=EC.lot[n]||1,m=jpHm();if(!L||!L.rows)return null;
-  if(L.fin!=null||m>=15*60+28)return L.call27||{act:'LATE'};
-  if(!L.au||!L.au.ind)return {act:'WAIT'};
-  if(m<15*60+27)return {act:'WATCH',C:L.au.ind,imp:L.imp};
-  const C=L.au.ind,M=0.3*step,px=(s,t)=>t==='CE'?(s.cl||s.c):(s.pl||s.p);let best=null;
-  for(const s of L.rows){if(Math.abs(s.k-C)>2.5*step)continue;
-    for(const t of ['CE','PE']){const ev=t==='CE'?C-s.k:s.k-C,p=px(s,t);if(ev<M||!(p>0)||p>ev*0.5)continue;const x=ev/p;if(!best||x>best.x)best={act:'BUY',k:s.k,t,px:p,ev,x}}}
-  if(!best){const k0=Math.round(C/step)*step,s=L.rows.find(r=>r.k===k0);
-    if(s&&Math.abs(C-k0)<M){const cost=px(s,'CE')+px(s,'PE');if(cost>0&&cost<=M/2)best={act:'PAIR',k:k0,px:cost,ev:null}}}
-  // steadiness over the last minute: on 23 Nov the early auction close sat 150 pts below and crept up to the options' number
-  const tol=step>=100?25:10,now=Date.now(),win=L.hist.filter(h=>h.ind&&now-h.t<=60000);let why='';
-  if(best){if(!win.length||now-win[0].t<45000)why='not enough steady data yet';
-    else{const v=win.map(h=>h.ind),rg=Math.max(...v)-Math.min(...v),g0=Math.abs(win[0].ind-(win[0].imp||L.imp)),g1=Math.abs(C-L.imp);
-      if(rg>tol)why=`auction close moved ${rg.toFixed(0)} pts in the last minute`;else if(g1<g0-tol/2)why='auction close is moving toward the options\' price'}
-    if(why){best=null}}
-  const d=best||{act:'NONE',C,why};if(best){const q=Math.floor(EC.risk/best.px/lot)*lot;Object.assign(d,{qty:q,cost:q*best.px})}d.C=C;d.alt=L.au.alt||null;d.at=Date.now();
-  const key=d.act+(d.k||'')+(d.t||'');if(L.callKey!==key){L.callKey=key;L.callSince=Date.now()}d.since=L.callSince;   // how long the same call has held
-  if(m>=15*60+27){L.call27=d;if(d.act==='BUY'||d.act==='PAIR'){L.shown=L.shown||{};if(!L.shown[key])L.shown[key]={...d}}}return d}
-function ecSteady(d,L){if(L.fin!=null||jpHm()>=15*60+28)return '';const s=Math.round((Date.now()-(d.since||Date.now()))/1000),ok=s>=60;
+  const get=k=>{const v=q[k];return v?{ap:+v.average_price||0,vol:+v.volume||0,lp:+v.last_price||0}:null};
+  if(sec<EC_T0||!L.vw){                                                    // keep refreshing the 3:00 snapshot until 3:00
+    const b={};for(const k of keys){const x=get(k);if(x&&x.lp>0)b[k]=x}L.vw={b,I0:L.spot,late:sec>EC_T0+45,at:Date.now()};if(sec<EC_T0)return}
+  if(L.vw.late)return;
+  let r=0,wI=0,wAll=0;for(const [s,isin,w] of W.s){const k=W.ex+'|'+isin,b=L.vw.b[k],x=get(k);wAll+=w;if(!b||!x||!(b.lp>0)){r+=w;continue}
+    const dv=x.vol-b.vol;let px=x.lp;if(dv>0&&x.ap>0&&b.ap>0){const v=(x.ap*x.vol-b.ap*b.vol)/dv;if(v>0&&Math.abs(v/x.lp-1)<0.05)px=v}
+    r+=w*px/b.lp;wI+=w}
+  if(wAll>0&&wI/wAll>=0.6){L.vw.A=L.vw.I0*r/wAll;L.vw.cov=wI/wAll}}
+/* fallback when the app opened after 3:00: average of the index's 1-minute closes since 3:00 + the live index for the current minute */
+async function ecTwap(n,L){const sec=ecSec();if(sec<EC_T0+60)return;if(L.tw&&Date.now()-L.tw.at<25000)return;
+  const ix=optIx(n);const j=await jget(`${UAPI}/v3/historical-candle/intraday/${encodeURIComponent(ix.key)}/minutes/1`,upHeaders());
+  const day0=Date.parse(ecToday()+'T00:00:00+05:30')/1000;
+  const c=((j.data||{}).candles||[]).map(x=>({t:Math.floor(Date.parse(x[0])/1000)-day0,c:+x[4]})).filter(x=>x.t>=EC_T0&&x.t<Math.min(EC_T1,sec-60));
+  L.tw={at:Date.now(),sum:c.reduce((a,x)=>a+x.c,0),n:c.length}}
+function ecProject(L){const sec=ecSec(),spot=L.spot;if(!spot)return;const f=Math.max(0,Math.min(1,(sec-EC_T0)/1800));
+  let A=null,src=null;
+  if(L.vw&&!L.vw.late&&L.vw.A){A=L.vw.A;src='stocks'}
+  else if(L.tw&&L.tw.n){A=(L.tw.sum+spot)/(L.tw.n+1);src='index'}
+  const F=f>0&&A!=null?f*A+(1-f)*spot:spot,e0=(src==='stocks'?0.00012:0.0003)*spot;
+  const remY=f>0?(1-f)*30/525600:(Math.max(0,EC_T0-sec)/60+10)/525600,k=f>0?(1-f):1;
+  const sd=Math.sqrt((k*spot*L.iv)**2*(f>0?remY/3:remY)+e0*e0);
+  Object.assign(L,{f,A:f>0?A:null,src,F,sd})}
+const ecC=L=>L?(L.fin!=null?L.fin:L.F!=null?L.F:L.spot):null;
+/* the panel's call. From 3:15 an expiring option is suggested only if its ask is at most 60% of its fair value (fair ≥ ₹2) under the
+   projected settlement, and that projection held steady for the last minute. Paper rules — prove it first. */
+function ecDecide(n){const L=EC.live[n],step=EC_IX.find(e=>e.n===n).step,lot=EC.lot[n]||1,sec=ecSec();if(!L||!L.rows)return null;
+  if(L.fin!=null||sec>=EC_T1-30)return L.call27||{act:'LATE'};
+  if(L.practice)return {act:'PRACTICE',F:L.F,sd:L.sd};
+  if(L.F==null)return {act:'WAIT'};
+  if(sec<EC_T0+15*60)return {act:'WATCH',F:L.F,sd:L.sd};
+  let best=null;
+  for(const s of L.rows){if(Math.abs(s.k-L.F)>3*step)continue;
+    for(const t of ['CE','PE']){const ask=t==='CE'?(s.ca||s.cl):(s.pa||s.pl),fair=ecFair(L.F,L.sd,s.k,t==='CE');
+      if(!(ask>0)||fair<2||ask>0.6*fair)continue;const edge=fair-ask;if(!best||edge>best.edge)best={act:'BUY',k:s.k,t,px:ask,fair,edge,x:fair/ask}}}
+  const tol=step>=100?20:8,now=Date.now(),win=L.hist.filter(h=>now-h.t<=60000);let why='';
+  if(best){if(!win.length||now-win[0].t<45000)why='not enough steady data yet';else{const v=win.map(h=>h.F),rg=Math.max(...v)-Math.min(...v);if(rg>tol)why=`projected settlement moved ${rg.toFixed(0)} pts in the last minute`}
+    if(why)best=null}
+  const d=best||{act:'NONE',why};if(best){const q=Math.floor(EC.risk/best.px/lot)*lot;Object.assign(d,{qty:q,cost:q*best.px})}
+  Object.assign(d,{F:L.F,sd:L.sd,A:L.A,f:L.f,at:Date.now()});
+  const key=d.act+(d.k||'')+(d.t||'');if(L.callKey!==key){L.callKey=key;L.callSince=Date.now()}d.since=L.callSince;
+  L.call27=d;if(d.act==='BUY'){L.shown=L.shown||{};if(!L.shown[key])L.shown[key]={...d}}return d}
+function ecSteady(d,L){if(L.fin!=null||ecSec()>=EC_T1-30)return '';const s=Math.round((Date.now()-(d.since||Date.now()))/1000),ok=s>=60;
   return `<span class="ecst ${ok?'ok':''}">${ok?'✓':'⏳'} Same call for <b>${Math.floor(s/60)} min ${s%60} s</b>${ok?'':' — wait until it holds 1 min'}</span>`}
-// optional low limit orders: a third of the budget each at 50%, 30% and 10% of today's price — they fill only if someone panic-sells
-function ecLadder(d,lot){if(d.act!=='BUY'||!(d.px>0))return '';const r5=x=>Math.max(0.05,Math.round(x*20)/20);
-  const rows=[0.5,0.3,0.1].map(f=>{const p=r5(d.px*f),q=Math.floor(EC.risk/3/p/lot)*lot;return q>0?`<tr><td>₹${p.toFixed(2)}</td><td>${q.toLocaleString('en-IN')}</td><td>${q/lot}</td><td>${ecRs(q*p)}</td></tr>`:''}).join('');
-  return rows?`<details class="eclad"><summary>Low limit orders (optional)</summary><table class="ecsc"><thead><tr><th>Limit price</th><th>Qty</th><th>Lots</th><th>Max cost</th></tr></thead><tbody>${rows}</tbody></table>
-    <span>Instead of buying at ₹${d.px.toFixed(2)}, place these 3 limit BUY orders on the same option. Each uses a third of your budget and fills only if someone sells that cheap. Unfilled orders cost nothing; cancel them after 3:40. Never place low orders on other strikes — those fill mostly when they are about to expire worthless.</span></details>`:''}
-function ecCallHTML(n){const d=ecDecide(n),L=EC.live[n],lot=EC.lot[n]||1;if(!d)return '';const step=EC_IX.find(e=>e.n===n).step;
-  const IXN={NIFTY:'NIFTY',BANKNIFTY:'BANK NIFTY',SENSEX:'SENSEX'}[n]||n;
-  if(d.act==='WAIT')return `<div class="eccall wait"><b>Waiting for the auction</b><span>Stock auction prices start at 3:20 pm. The decision comes at 3:27.</span></div>`;
-  if(d.act==='WATCH'){const g=d.imp!=null?d.C-d.imp:null;return `<div class="eccall wait"><b>Watching — decision at 3:27</b><span>Auction close now ${ecFmt(d.C)}${g!=null?` · options expect ${ecFmt(d.imp)} (gap ${g>=0?'+':''}${g.toFixed(0)} pts)`:''}. Early auction prices jump around — don't trade yet.</span></div>`}
-  if(d.act==='LATE')return `<div class="eccall wait"><b>Too late to decide</b><span>The auction can close any second.</span></div>`;
-  const locked=L.fin!=null||jpHm()>=15*60+28?`<i>Locked at ${new Date(d.at+IST*1000).toISOString().slice(11,19)} · </i>`:'';
-  let res='';if(L.fin!=null&&d.act!=='NONE'){const pay=d.act==='PAIR'?Math.abs(L.fin-d.k):Math.max(0,d.t==='CE'?L.fin-d.k:d.k-L.fin),net=pay*d.qty*(1-0.00125)-d.cost-(d.act==='PAIR'?80:40);
-    res=`<span class="ecres">Result at close ${ecFmt(L.fin)}: worth ₹${pay.toFixed(2)} vs ₹${d.px.toFixed(2)} → <b class="${net>=0?'ecup':'ecdn'}">${net>=0?'+':''}${ecRs(net)}</b> after charges</span>`}
-  if(d.act==='NONE')return `<div class="eccall none"><b>NO TRADE</b><span>${locked}Auction close ${ecFmt(d.C)}: ${d.why?d.why+' — not safe':'no option near it is cheap enough for the risk'}${Math.abs(d.C-Math.round(d.C/step)*step)<0.3*step?` (too close to the ${Math.round(d.C/step)*step} strike — coin flip)`:''}.</span>${L.fin!=null?`<span class="ecres">Close ${ecFmt(L.fin)}</span>`:''}</div>`;
-  if(d.act==='PAIR')return `<div class="eccall pair"><b>BUY PAIR ${d.k} CALL + ${d.k} PUT</b><span>${locked}₹${d.px.toFixed(2)} per unit · ${d.qty.toLocaleString('en-IN')} qty each (${d.qty/lot} lots) = ${ecRs(d.cost)}</span><span>Auction close ${ecFmt(d.C)} sits on the ${d.k} strike and the pair is cheap: it pays if the close moves more than ₹${d.px.toFixed(2)} either way.</span>${res}</div>`;
-  const r5=x=>Math.round(x*20)/20,maxp=Math.max(d.px,Math.min(r5(d.px*1.2),r5(d.ev*0.5))),side=d.t==='CE'?'CALL':'PUT';
-  return `<div class="eccall ${d.t==='CE'?'buy':'sell'} trade"><b>${L.fin!=null?'Signal was':'✅ BUY NOW — before 3:28'}</b>
+function ecCallHTML(n){const d=ecDecide(n),L=EC.live[n],lot=EC.lot[n]||1;if(!d)return '';
+  const IXN={NIFTY:'NIFTY',BANKNIFTY:'BANK NIFTY',SENSEX:'SENSEX'}[n]||n,rng=x=>x.F!=null?`${ecFmt(x.F)} (likely ${ecFmt(x.F-x.sd)} – ${ecFmt(x.F+x.sd)})`:'—';
+  if(d.act==='PRACTICE')return `<div class="eccall wait"><b>Practice — not expiry day</b><span>Projected settlement ${rng(d)}. On expiry day the app checks for cheap options from 3:15 pm.</span></div>`;
+  if(d.act==='WAIT')return `<div class="eccall wait"><b>Waiting for prices</b><span>Loading the index stocks…</span></div>`;
+  if(d.act==='WATCH')return `<div class="eccall wait"><b>Watching — checks start at 3:15</b><span>Projected settlement ${rng(d)}. Before 3:15 too little of the average is fixed — don't trade yet.</span></div>`;
+  if(d.act==='LATE')return `<div class="eccall wait"><b>Expiring contracts stop at 3:30</b><span>Too late for a new order.</span></div>`;
+  const locked=L.fin!=null||ecSec()>=EC_T1-30?`<i>Last call at ${new Date(d.at+IST*1000).toISOString().slice(11,19)} · </i>`:'';
+  let res='';if(L.fin!=null&&d.act==='BUY'){const pay=Math.max(0,d.t==='CE'?L.fin-d.k:d.k-L.fin),net=pay*d.qty*(1-0.00125)-d.cost-40;
+    res=`<span class="ecres">Settlement ≈ ${ecFmt(L.fin)}: worth ₹${pay.toFixed(2)} vs ₹${d.px.toFixed(2)} → <b class="${net>=0?'ecup':'ecdn'}">${net>=0?'+':''}${ecRs(net)}</b> after charges</span>`}
+  if(d.act==='NONE')return `<div class="eccall none"><b>NO TRADE</b><span>${locked}Projected settlement ${rng(d)}: ${d.why?d.why+' — not safe':'no option near it is cheap enough versus its fair value'}.</span>${ecSteady(d,L)}${L.fin!=null?`<span class="ecres">Settlement ≈ ${ecFmt(L.fin)}</span>`:''}</div>`;
+  const r5=x=>Math.round(x*20)/20,maxp=Math.max(d.px,r5(d.fair*0.6)),side=d.t==='CE'?'CALL':'PUT';
+  return `<div class="eccall ${d.t==='CE'?'buy':'sell'} trade"><b>${L.fin!=null?'Signal was':'✅ BUY NOW — before 3:29'}</b>
     <div class="ectk"><span class="ectk1">${IXN} ${d.k} ${side}</span>
       <span>Limit price</span><b>₹${d.px.toFixed(2)}</b><small>don't pay more than ₹${maxp.toFixed(2)}</small>
       <span>Quantity</span><b>${d.qty>0?d.qty.toLocaleString('en-IN'):'—'}</b><small>${d.qty>0?`${d.qty/lot} lots × ${lot}`:`budget below 1 lot (${ecRs(lot*d.px)})`}</small>
       <span>Total cost</span><b>${d.qty>0?ecRs(d.cost):'—'}</b><small>this is the most you can lose</small></div>
-    <span>${locked}Why: ${IXN} is expected to close at <b>${ecFmt(d.C)}</b> (${Math.abs(d.ev).toFixed(0)} pts ${d.t==='CE'?'above':'below'} ${d.k}). If it does, each unit is worth ≈ ₹${d.ev.toFixed(2)}${d.qty>0?` → about <b>${ecRs(d.ev*d.qty)}</b>`:''}. Options still price ${ecFmt(L.imp)}. Last-minute orders can still change the close.</span>
-    ${L.fin==null?ecLadder(d,lot):''}${res}</div>`}
-function ecAuHTML(L){const a=L.au;if(!a||!a.ind)return '';const im=Math.round(50+50*(a.imb||0));
-  return `<div class="ecau"><div class="ecimb"><span>Buyers waiting <b>${im}%</b></span><div class="ecbar"><i style="width:${im}%"></i></div><span><b>${100-im}%</b> sellers</span></div>
-    <div class="ecmv">${(a.mv||[]).map(x=>`<span class="${x.pts>=0?'ecup':'ecdn'}">${esc(x.s)}${x.ref?'*':''} ${x.pct>=0?'+':''}${x.pct.toFixed(2)}% → ${x.pts>=0?'+':''}${x.pts.toFixed(0)} pts</span>`).join('')}</div>
-    <div class="label">Stocks moving the index most in the auction (* = no auction price yet, using its 3:00–3:15 average). Covers ${Math.round(a.cov*100)}% of the index.</div></div>`}
+    <span>${locked}Why: settlement is projected at <b>${rng(d)}</b>. At that, this option is worth about <b>₹${d.fair.toFixed(2)}</b> on average, but sells for ₹${d.px.toFixed(2)} (${d.x.toFixed(1)}× cheaper). It can still expire at zero — the last minutes of the average can move.</span>
+    ${ecSteady(d,L)}${res}</div>`}
+function ecVwHTML(L){if(L.f==null||L.f<=0)return `<div class="ecau"><div class="label">The settlement average starts at 3:00 pm. ${L.vw&&!L.vw.late?'✓ 3:00 snapshot of the index stocks is being taken.':'Keep this open before 3:00 for the exact stock-by-stock average.'}</div></div>`;
+  const pc=Math.round(L.f*100);
+  return `<div class="ecau"><div class="ecimb"><span>Average fixed <b>${pc}%</b></span><div class="ecbar"><i style="width:${pc}%"></i></div><span>${L.f>=1?'done':Math.round((1-L.f)*30)+' min left'}</span></div>
+    <div class="label">${L.src==='stocks'?`Exact method: each index stock's own VWAP since 3:00 (covers ${Math.round((L.vw.cov||0)*100)}% of the index).`:L.src==='index'?'Estimate: average of the index\'s 1-minute prices since 3:00 (the app opened after 3:00, so the stock-by-stock snapshot is missing). Usually within a few points.':'Average not available yet.'}</div></div>`}
 function ecLog(n){const L=EC.live[n];if(!L||L.fin==null||!L.call27||L.logged)return;L.logged=1;const d=L.call27;
-  const log=store.get('pt.ecLog',[]),row=x=>({date:ecToday(),n,pr:!!L.practice,au:x.C,alt:x.alt||null,imp:L.imp928,fin:L.fin,act:x.act,k:x.k,t:x.t,px:x.px,qty:x.qty,cost:x.cost});
-  const ck=d.act+(d.k||'')+(d.t||'');for(const [k,x] of Object.entries(L.shown||{}))if(k!==ck)log.unshift({...row(x),early:1});   // a BUY shown and later withdrawn still counts
+  const p20=(L.hist.find(h=>{const s=Math.floor((h.t+IST*1000)/1000)%86400;return s>=EC_T0+20*60})||{}).F||null;
+  const log=store.get('pt.ecLog',[]),row=x=>({v:3,date:ecToday(),n,pr:!!L.practice,F:x.F,p20,fin:L.fin,src:L.finSrc,act:x.act,k:x.k,t:x.t,px:x.px,fair:x.fair,qty:x.qty,cost:x.cost});
+  const ck=d.act+(d.k||'')+(d.t||'');for(const [k,x] of Object.entries(L.shown||{}))if(k!==ck)log.unshift({...row(x),early:1});
   log.unshift(row(d));store.set('pt.ecLog',log.slice(0,120))}
-function ecLogHTML(){const log=store.get('pt.ecLog',[]);if(!log.length)return '';let w=0,t=0,sum=0;
-  const rows=log.slice(0,30).map(x=>{let out='';if(x.act==='BUY'||x.act==='PAIR'){const pay=x.act==='PAIR'?Math.abs(x.fin-x.k):Math.max(0,x.t==='CE'?x.fin-x.k:x.k-x.fin),net=pay*(x.qty||0)-(x.cost||0);t++;if(net>0)w++;sum+=net;
-      out=`${x.act==='PAIR'?`PAIR ${x.k}`:`${x.k} ${x.t}`} ₹${(+x.px).toFixed(2)}→₹${pay.toFixed(2)} <b class="${net>=0?'ecup':'ecdn'}">${net>=0?'+':''}${ecRs(net)}</b>`}else out='no trade';
-    return `<div class="echr"><b>${ecDay(x.date)}</b> · ${x.n}${x.pr?' · practice':''}<div class="label">auction close ${ecFmt(x.au)} vs actual <b>${ecFmt(x.fin)}</b> (miss ${(x.fin-x.au).toFixed(1)}${x.alt?`; NSE-based miss ${(x.fin-x.alt).toFixed(1)}`:''}) · ${out}</div></div>`}).join('');
-  return `<div class="eccard"><div class="echd"><b>The panel's calls (this phone)</b><span class="label">${log.length}</span></div><div class="label">${t?`${w} of ${t} trades won · total <b class="${sum>=0?'ecup':'ecdn'}">${sum>=0?'+':''}${ecRs(sum)}</b> (practice days are not real expiries).`:'No trades suggested yet.'}</div>${rows}</div>`}
-function ecCheap(n){const L=EC.live[n];if(!L||!L.rows||!L.imp)return [];const step=EC_IX.find(e=>e.n===n).step;
-  return L.rows.filter(s=>Math.abs(s.k-L.imp)<=1.5*step).flatMap(s=>[{k:s.k,t:'CE',px:s.cl||s.c},{k:s.k,t:'PE',px:s.pl||s.p}]).filter(o=>o.px>0&&o.px<=5).sort((a,b)=>a.px-b.px)}
+function ecLogHTML(){const log=store.get('pt.ecLog',[]).filter(x=>x.v===3);if(!log.length)return '';let w=0,t=0,sum=0;
+  const rows=log.slice(0,30).map(x=>{let out='no trade';if(x.act==='BUY'){const pay=Math.max(0,x.t==='CE'?x.fin-x.k:x.k-x.fin),net=pay*(x.qty||0)-(x.cost||0);t++;if(net>0)w++;sum+=net;
+      out=`${x.k} ${x.t} ₹${(+x.px).toFixed(2)}→₹${pay.toFixed(2)} <b class="${net>=0?'ecup':'ecdn'}">${net>=0?'+':''}${ecRs(net)}</b>${x.early?' (shown, later withdrawn)':''}`}
+    return `<div class="echr"><b>${ecDay(x.date)}</b> · ${x.n}${x.pr?' · practice':''}<div class="label">projected at 3:20 ${ecFmt(x.p20)} vs settlement ≈ <b>${ecFmt(x.fin)}</b>${x.p20?` (miss ${(x.fin-x.p20).toFixed(1)})`:''} · ${out}</div></div>`}).join('');
+  return `<div class="eccard"><div class="echd"><b>The panel's calls (this phone)</b><span class="label">${log.length}</span></div><div class="label">${t?`${w} of ${t} trades won · total <b class="${sum>=0?'ecup':'ecdn'}">${sum>=0?'+':''}${ecRs(sum)}</b>.`:'No trades suggested yet.'}</div>${rows}</div>`}
 function ecSay(n,what){if((EC.live[n]||{}).practice)return;const key=ecToday()+n+what;if(EC.said[key])return;EC.said[key]=1;const L=EC.live[n]||{};
-  if(what==='live'){tone(SOUNDS.info);toast('info',`⏱ ${n} expiry — closing auction started`,`Expected close right now: ${ecFmt(L.imp)}. The index price in the feed is frozen until ~3:30. Open Options → ⏱ Expiry close.`,'',null,9000)}
-  if(what.startsWith('buy')){tone(SOUNDS.t1);const d=ecDecide(n)||{},say=d.act==='BUY'?`BUY ${d.k} ${d.t==='CE'?'CALL':'PUT'} @ ₹${d.px.toFixed(2)}`:d.act==='PAIR'?`BUY PAIR ${d.k} CALL + PUT`:'NO TRADE';
-    toast('info',`⏱ ${n} — ${say}`,`${d.qty?`${d.qty.toLocaleString('en-IN')} qty = ${ecRs(d.cost)}. `:''}Expected close ${ecFmt(ecC(L))} (options expect ${ecFmt(L.imp)}). Place it before 3:28. Paper first.`,'',null,15000)}
-  if(what==='fin'){tone(SOUNDS.t2);const s=L.imp928!=null?L.fin-L.imp928:null;
-    toast('info',`⏱ ${n} closed at ${ecFmt(L.fin)}`,s!=null?`Market expected ${ecFmt(L.imp928)} at 3:28 → surprise ${s>=0?'+':''}${s.toFixed(1)} points.`:'Official close is in.','',null,12000)}}
-function ecPhase(){const p=istParts(),m=p.h*60+p.m,sec=m*60+p.s;
-  const P=[[15*60+15,'Normal trading','The closing auction starts at 3:15 pm.'],[15*60+20,'Continuous trading has stopped','The index price in the feed is frozen now. Watch the expected close instead.'],
-    [15*60+28,'Closing auction — orders being collected','The app decides at 3:27. If it says BUY, place the order before 3:28.'],[15*60+30,'Auction can close any second','It freezes at a random moment between 3:28 and 3:30 pm.'],
-    [15*60+40,'Close being published','The final close usually shows by ~3:30–3:35. Expiring options trade till 3:40, then settle at that close.']];
-  for(const [end,t,d] of P)if(m<end){const left=end*60-sec;return {t,d,left,next:end}}return {t:'Expiry over',d:'Options settled at the official close.',left:null}}
-function ecSpark(L){const h=L.hist.slice(-240);if(h.length<2)return '';const vs=h.flatMap(x=>[x.imp,x.spot,x.ind]).filter(Boolean),lo=Math.min(...vs),hi=Math.max(...vs),r=hi-lo||1,W=300,H=54;
+  if(what==='live'){tone(SOUNDS.info);toast('info',`⏱ ${n} expiry — half the settlement average is fixed`,`Projected settlement ${ecFmt(L.F)}. The app now checks for cheap options. Expiring contracts stop at 3:30. Open Options → ⏱ Expiry close.`,'',null,9000)}
+  if(what.startsWith('buy')){tone(SOUNDS.t1);const d=ecDecide(n)||{};if(d.act!=='BUY')return;
+    toast('info',`⏱ ${n} — BUY ${d.k} ${d.t==='CE'?'CALL':'PUT'} @ ₹${d.px.toFixed(2)}`,`${d.qty?`${d.qty.toLocaleString('en-IN')} qty = ${ecRs(d.cost)}. `:''}Fair ≈ ₹${d.fair.toFixed(2)} at projected settlement ${ecFmt(d.F)}. Place it before 3:29. Paper first.`,'',null,15000)}
+  if(what==='fin'){tone(SOUNDS.t2);toast('info',`⏱ ${n} settlement ≈ ${ecFmt(L.fin)}`,`Average 3:00–3:30 (${L.finSrc==='stocks'?'stock-by-stock':'index estimate'}). The exchange publishes the official figure later.`,'',null,12000)}}
+function ecPhase(){const sec=ecSec();
+  const P=[[EC_T0,'Normal trading','Settlement averaging starts at 3:00 pm. Keep this open before 3:00 for the exact method.'],[EC_T0+15*60,'Averaging — first half','Settlement = average price 3:00–3:30. The app starts checking for cheap options at 3:15.'],
+    [EC_T1-30,'Decision time','More of the average is fixed every minute. If it says BUY, place the order before 3:29 — expiring contracts stop at 3:30.'],[EC_T1,'Last seconds','Expiring contracts stop trading at 3:30.'],
+    [15*3600+45*60,'Expiring contracts closed','Settlement ≈ the 3:00–3:30 average shown below. The cash closing auction (3:30–3:40) no longer affects expiry.']];
+  for(const [end,t,d] of P)if(sec<end)return {t,d,left:end-sec,next:end};return {t:'Expiry over',d:'Options settle at the 3:00–3:30 average.',left:null}}
+function ecSpark(L){const h=L.hist.slice(-300);if(h.length<2)return '';const vs=h.flatMap(x=>[x.F,x.spot,x.A]).filter(Boolean),lo=Math.min(...vs),hi=Math.max(...vs),r=hi-lo||1,W=300,H=54;
   const pts=f=>h.filter(x=>x[f]).map(x=>`${(h.indexOf(x)/(h.length-1)*W).toFixed(1)},${(H-3-(x[f]-lo)/r*(H-6)).toFixed(1)}`).join(' ');
-  return `<svg class="ecsp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Expected close over time"><polyline points="${pts('spot')}" fill="none" stroke="var(--dim)" stroke-width="1.2" stroke-dasharray="3 3"/><polyline points="${pts('imp')}" fill="none" stroke="var(--cyan)" stroke-width="2"/>${h.some(x=>x.ind)?`<polyline points="${pts('ind')}" fill="none" stroke="var(--t1)" stroke-width="2.4"/>`:''}</svg><div class="ecleg"><span><i style="background:var(--t1)"></i>auction close</span><span><i style="background:var(--cyan)"></i>options expect</span><span><i style="background:var(--dim)"></i>index feed</span><span>${ecFmt(lo)} – ${ecFmt(hi)}</span></div>`}
+  return `<svg class="ecsp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Projected settlement over time"><polyline points="${pts('spot')}" fill="none" stroke="var(--dim)" stroke-width="1.2" stroke-dasharray="3 3"/>${h.some(x=>x.A)?`<polyline points="${pts('A')}" fill="none" stroke="var(--cyan)" stroke-width="1.6"/>`:''}<polyline points="${pts('F')}" fill="none" stroke="var(--t1)" stroke-width="2.4"/></svg><div class="ecleg"><span><i style="background:var(--t1)"></i>projected settlement</span><span><i style="background:var(--cyan)"></i>average so far</span><span><i style="background:var(--dim)"></i>index now</span><span>${ecFmt(lo)} – ${ecFmt(hi)}</span></div>`}
 function ecTable(n){const L=EC.live[n],step=EC_IX.find(e=>e.n===n).step;if(!L||!L.rows)return '';const c=ecC(L)||L.spot,base=Math.round(c/step)*step,ks=[];for(let d=3;d>=-3;d--)ks.push(base+d*step);
-  const sel=EC.sel&&EC.sel.n===n?EC.sel:null;
-  const pr=L.pair||{},cell=(s,t)=>{const px=t==='CE'?(s.cl||s.c):(s.pl||s.p),itm=t==='CE'?c>s.k:c<s.k,on=sel&&sel.k===s.k&&sel.t===t;
-    return `<td class="ecc ${itm?'itm':'otm'}${px>0&&px<=5?' cheap':''}${on?' on':''}${(t==='CE'&&s.k===pr.hi)||(t==='PE'&&s.k===pr.lo)?' pair':''}" data-ec="${n}|${s.k}|${t}">${px>0?px.toFixed(2):'—'}</td>`};
+  const sel=EC.sel&&EC.sel.n===n?EC.sel:null,live=L.fin==null&&L.F!=null;
+  const cell=(s,t)=>{const px=t==='CE'?(s.ca||s.cl||s.c):(s.pa||s.pl||s.p),fair=live?ecFair(L.F,L.sd,s.k,t==='CE'):null,itm=t==='CE'?c>s.k:c<s.k,on=sel&&sel.k===s.k&&sel.t===t,cheap=fair!=null&&fair>=2&&px>0&&px<=0.6*fair;
+    return `<td class="ecc ${itm?'itm':'otm'}${cheap?' cheap':''}${on?' on':''}" data-ec="${n}|${s.k}|${t}">${px>0?px.toFixed(2):'—'}${fair!=null?`<small>fair ${fair.toFixed(1)}</small>`:''}</td>`};
   const rows=ks.map(k=>L.rows.find(s=>s.k===k)).filter(Boolean).map(s=>{const d=s.k-c;return `<tr>${cell(s,'CE')}<td class="eck">${s.k}<small>${d>=0?'+':''}${d.toFixed(0)}</small></td>${cell(s,'PE')}</tr>`}).join('');
-  return `<table class="ectab"><thead><tr><th>CALL ₹</th><th>Strike<small>vs expected</small></th><th>PUT ₹</th></tr></thead><tbody>${rows}</tbody></table>
-    <div class="label ecnote"><b class="ecpr">Outlined</b> = the call+put pair (box below). Tap any price to size it on its own. <b class="ecy">Yellow</b> = ₹5 or less. Strike column and bright/dim use the auction close (or the options' expected close before 3:20). Bright = in the money there; dim = would expire at zero.</div>`}
+  return `<table class="ectab"><thead><tr><th>CALL ₹ (ask)</th><th>Strike<small>vs projected</small></th><th>PUT ₹ (ask)</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="label ecnote">Price = what you'd pay now; <i>fair</i> = average worth at the projected settlement. <b class="ecy">Yellow</b> = price at most 60% of fair (cheap). Bright = in the money at the projection. Tap any price to size it.</div>`}
 function ecCalc(n){const sel=EC.sel;if(!sel||sel.n!==n)return '';const L=EC.live[n],step=EC_IX.find(e=>e.n===n).step,lot=EC.lot[n]||1;const s=(L.rows||[]).find(r=>r.k===sel.k);if(!s)return '';
-  const px=sel.t==='CE'?(s.cl||s.c):(s.pl||s.p);if(!(px>0))return `<div class="eccalc"><b>${sel.k} ${sel.t}</b>: no price right now.</div>`;
+  const px=sel.t==='CE'?(s.ca||s.cl||s.c):(s.pa||s.pl||s.p);if(!(px>0))return `<div class="eccalc"><b>${sel.k} ${sel.t}</b>: no price right now.</div>`;
   const qty=Math.floor(EC.risk/px/lot)*lot,lots=qty/lot,cost=qty*px,be=sel.t==='CE'?sel.k+px:sel.k-px,c0=ecC(L)||L.spot;
   const sc=[-1,-.5,-.25,0,.25,.5,1].map(f=>Math.round((c0+f*step)*100)/100);
   const rows=sc.map((x,i)=>{const val=Math.max(0,sel.t==='CE'?x-sel.k:sel.k-x)*qty,stt=val*0.00125,pnl=val-cost-stt-40;
-    return `<tr class="${i===3?'mid':''}"><td>${ecFmt(x)}${i===3?' <small>expected</small>':''}</td><td>${ecRs(val)}</td><td class="${pnl>=0?'ecup':'ecdn'}">${pnl>=0?'+':''}${ecRs(pnl)}</td></tr>`}).join('');
+    return `<tr class="${i===3?'mid':''}"><td>${ecFmt(x)}${i===3?' <small>projected</small>':''}</td><td>${ecRs(val)}</td><td class="${pnl>=0?'ecup':'ecdn'}">${pnl>=0?'+':''}${ecRs(pnl)}</td></tr>`}).join('');
   return `<div class="eccalc"><div class="ecch"><b>${n} ${sel.k} ${sel.t==='CE'?'CALL':'PUT'}</b> at ₹${px.toFixed(2)}
       <span class="label">budget ₹${EC.risk.toLocaleString('en-IN')}</span></div>
-    ${qty>0?`<div class="ecqty"><span><b>${qty.toLocaleString('en-IN')}</b> qty</span><span><b>${lots}</b> lots × ${lot}</span><span>cost <b>${ecRs(cost)}</b></span><span>pays only if close ${sel.t==='CE'?'above':'below'} <b>${ecFmt(be)}</b></span></div>
-    <table class="ecsc"><thead><tr><th>If ${n} closes at</th><th>Worth</th><th>Profit / loss*</th></tr></thead><tbody>${rows}</tbody></table>
-    <div class="label ecnote">*After ~₹40 brokerage and 0.125% STT on the payout. Worst case you lose the full ${ecRs(cost)}. Big quantities are split into several orders by Upstox (exchange limit per order); at ₹0.20 there may not be ${qty.toLocaleString('en-IN')} qty on offer — check the depth before buying.</div>`
-    :`<div class="label">₹${EC.risk} is less than 1 lot (${lot} × ₹${px.toFixed(2)} = ${ecRs(lot*px)}).</div>`}</div>`}
-function ecPair(n){const L=EC.live[n],step=EC_IX.find(e=>e.n===n).step,lot=EC.lot[n]||1;if(!L||!L.rows||!L.imp||L.fin!=null&&!L.pair)return '';const C0=ecC(L);
-  const lo=Math.floor(C0/step)*step,hi=lo+step,c=L.rows.find(r=>r.k===hi),p=L.rows.find(r=>r.k===lo);if(!c||!p)return '';
-  const cp=c.cl||c.c,pp=p.pl||p.p;if(!(cp>0&&pp>0))return '';if(L.fin==null&&jpHm()<15*60+28)L.pair={hi,lo,cp,pp,imp:C0};const P=L.fin!=null&&L.pair?L.pair:{hi,lo,cp,pp,imp:C0};
-  const cost1=P.cp+P.pp,qty=Math.floor(EC.risk/cost1/lot)*lot,cost=qty*cost1,val=x=>Math.max(0,x-P.hi)+Math.max(0,P.lo-x);
-  const sc=[P.lo-step,P.lo-step/2,P.lo,P.imp,P.hi,P.hi+step/2,P.hi+step].map(x=>Math.round(x*100)/100);
-  const rows=sc.map((x,i)=>{const v=val(x)*qty,pnl=v-cost-v*0.00125-80;return `<tr class="${i===3?'mid':''}"><td>${ecFmt(x)}${i===3?' <small>expected</small>':''}</td><td>${ecRs(v)}</td><td class="${pnl>=0?'ecup':'ecdn'}">${pnl>=0?'+':''}${ecRs(pnl)}</td></tr>`}).join('');
-  const res=L.fin!=null&&qty>0?(()=>{const pu=val(L.fin),net=pu*qty*(1-0.00125)-cost-80;return `<div class="ecres">Result at close ${ecFmt(L.fin)}: pair paid <b>₹${pu.toFixed(2)}</b> vs cost ₹${cost1.toFixed(2)} → <b class="${net>=0?'ecup':'ecdn'}">${net>=0?'+':''}${ecRs(net)}</b> on ${qty.toLocaleString('en-IN')} qty after charges</div>`})():'';
-  return `<div class="eccalc ecpair"><div class="ecch"><b>Pair around the expected close</b><label>Budget ₹ <input id="ecRisk" type="number" inputmode="numeric" min="100" step="100" value="${EC.risk}"></label></div>
-    <div class="ecqty"><span><b>${P.hi} CALL</b> ₹${P.cp.toFixed(2)}</span><span>+ <b>${P.lo} PUT</b> ₹${P.pp.toFixed(2)}</span><span>= <b>₹${cost1.toFixed(2)}</b> per unit</span></div>
-    ${qty>0?`<div class="ecqty"><span><b>${qty.toLocaleString('en-IN')}</b> qty each (${qty/lot} lots × ${lot})</span><span>total <b>${ecRs(cost)}</b></span><span>profit if close is above <b>${ecFmt(P.hi+cost1)}</b> or below <b>${ecFmt(P.lo-cost1)}</b></span></div>
-    <table class="ecsc"><thead><tr><th>If ${n} closes at</th><th>Pair worth</th><th>Profit / loss*</th></tr></thead><tbody>${rows}</tbody></table>`:`<div class="label">Budget is less than 1 lot of each (${ecRs(lot*cost1)}).</div>`}${res}
-    <div class="label ecnote">${L.fin!=null?'Pair prices are the last ones before 3:28. ':''}You lose the whole pair if the close lands between ${P.lo} and ${P.hi} — that is where the market expects it. It pays only when the auction surprises by more than the pair's cost. *After ~₹80 brokerage (2 buys) and 0.125% STT on the payout. Not advice — paper first; Past expiries shows how often it paid.</div></div>`}
+    ${qty>0?`<div class="ecqty"><span><b>${qty.toLocaleString('en-IN')}</b> qty</span><span><b>${lots}</b> lots × ${lot}</span><span>cost <b>${ecRs(cost)}</b></span><span>pays only if settlement ${sel.t==='CE'?'above':'below'} <b>${ecFmt(be)}</b></span></div>
+    <table class="ecsc"><thead><tr><th>If settlement is</th><th>Worth</th><th>Profit / loss*</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="label ecnote">*After ~₹40 brokerage and 0.125% STT on the payout. Worst case you lose the full ${ecRs(cost)}. Check the depth before buying big quantities.</div>`
+    :`<div class="label">₹${EC.risk} is less than 1 lot (${lot} × ₹${px.toFixed(2)} = ${ecRs(lot*px)}).</div>`}
+    <div class="ecch"><label>Budget ₹ <input id="ecRisk" type="number" inputmode="numeric" min="100" step="100" value="${EC.risk}"></label></div></div>`}
 function ecLiveCard(x){const n=x.n,L=EC.live[n]&&EC.live[n].day===ecToday()?EC.live[n]:null,ph=ecPhase(),lot=EC.lot[n];
   const tag=x.practice?`<span class="ecprac">PRACTICE · not expiry day</span>`:'';const sub=x.practice?`options expiring ${ecDay(x.exp)}`:'expiry today';
-  const pnote=x.practice?`<div class="label ecnote">Practice run: same screen as expiry day, no alerts or badge. ${L&&L.basis!=null?`Carry of ${L.basis>=0?'+':''}${L.basis.toFixed(1)} pts (measured 3:10–3:15) is removed from the expected close.`:'Open this before 3:15 so it can measure the carry; until then the expected close is a few points high.'} Sizing below shows the value <i>as if</i> these options expired today.</div>`:'';const mm=ph.left!=null?`${Math.floor(ph.left/60)}:${String(ph.left%60).padStart(2,'0')}`:'';
-  if(!L||!L.rows)return `<div class="eccard"><div class="echd"><b>${n}</b> · ${sub}${tag}</div><div class="label">${EC.err?esc(EC.err):ecWin()?'Loading option prices…':x.practice?'Practice goes live at 3:10 pm while this panel is open.':'Goes live at 3:10 pm. A blinking ⏱ badge will appear.'}</div><div class="ecph"><b>${ph.t}</b>${mm?` · <span class="num">${mm}</span> left`:''}<div class="label">${ph.d}</div></div></div>`;
-  const diff=L.imp!=null?L.imp-L.spot:null,ago=Math.round((Date.now()-L.at)/1000);
-  const surprise=L.fin!=null&&L.imp928!=null?L.fin-L.imp928:null;
+  const pnote=x.practice?`<div class="label ecnote">Practice run: the same 3:00–3:30 average is tracked every trading day, so you can watch how it narrows. No alerts or trade calls; option prices here belong to a later expiry.</div>`:'';const mm=ph.left!=null?`${Math.floor(ph.left/60)}:${String(ph.left%60).padStart(2,'0')}`:'';
+  if(!L||!L.rows)return `<div class="eccard"><div class="echd"><b>${n}</b> · ${sub}${tag}</div><div class="label">${EC.err?esc(EC.err):ecWin()?'Loading option prices…':x.practice?'Practice goes live at 2:55 pm while this panel is open.':'Goes live at 2:55 pm. A blinking ⏱ badge will appear.'}</div><div class="ecph"><b>${ph.t}</b>${mm?` · <span class="num">${mm}</span> left`:''}<div class="label">${ph.d}</div></div></div>`;
+  const ago=Math.round((Date.now()-L.at)/1000);
   return `<div class="eccard live${x.practice?' prac':''}"><div class="echd"><b>${n}</b> · ${sub} · lot ${lot||'—'}${tag}<span class="label">updated ${ago}s ago</span></div>
     <div class="ecph"><b>${ph.t}</b>${mm?` · <span class="num">${mm}</span> left`:''}<div class="label">${ph.d}</div></div>
     ${ecCallHTML(n)}
-    <div class="ecbig">${L.fin!=null?`<div><div class="label">FINAL CLOSE</div><div class="num ecv fin">${ecFmt(L.fin)}</div><div class="label">${L.call27&&L.call27.C?`auction close at ${new Date(L.call27.at+IST*1000).toISOString().slice(11,16)} was ${ecFmt(L.call27.C)} (miss <b>${(L.fin-L.call27.C).toFixed(1)}</b>)${L.call27.alt?`, NSE-based ${ecFmt(L.call27.alt)} (miss <b>${(L.fin-L.call27.alt).toFixed(1)}</b>)`:''} · `:''}${surprise!=null?`options expected ${ecFmt(L.imp928)} (miss <b>${surprise.toFixed(1)}</b>)`:''}</div></div>`
-      :`<div><div class="label">AUCTION CLOSE (from stock auction prices)</div><div class="num ecv au">${L.au&&L.au.ind?ecFmt(L.au.ind):'from 3:20'}</div>${L.au&&L.au.alt?`<div class="label">same stocks on NSE: <b>${ecFmt(L.au.alt)}</b></div>`:''}${L.auErr?`<div class="label">${esc(L.auErr)}</div>`:''}</div>`}
-      <div><div class="label">OPTIONS EXPECT${L.fin!=null?' · at the close':''}</div><div class="num ecv2">${ecFmt(L.imp)}</div><div class="label">INDEX FEED${L.frozen!=null&&L.fin==null?' · frozen':''} ${ecFmt(L.spot)}</div></div></div>
-    ${L.fin==null?ecAuHTML(L):''}
-    ${ecSpark(L)}${pnote}${ecTable(n)}${ecCalc(n)}${ecPair(n)}</div>`}
+    <div class="ecbig">${L.fin!=null?`<div><div class="label">SETTLEMENT ≈ (average 3:00–3:30)</div><div class="num ecv fin">${ecFmt(L.fin)}</div><div class="label">${L.finSrc==='stocks'?'stock-by-stock VWAP':'index-average estimate'} · official figure comes from the exchange later</div></div>`
+      :`<div><div class="label">PROJECTED SETTLEMENT</div><div class="num ecv au">${ecFmt(L.F)}</div><div class="label">likely ${ecFmt(L.F-L.sd)} – ${ecFmt(L.F+L.sd)} (2 in 3 chance)</div></div>`}
+      <div><div class="label">AVERAGE SO FAR</div><div class="num ecv2">${L.A!=null?ecFmt(L.A):'from 3:00'}</div><div class="label">INDEX NOW ${ecFmt(L.spot)} · IV ${(L.iv*100).toFixed(0)}%</div></div></div>
+    ${L.fin==null?ecVwHTML(L):''}
+    ${ecSpark(L)}${pnote}${ecTable(n)}${ecCalc(n)}</div>`}
 function ecHistory(){const it=(((window.FEED||{}).expclose||{}).items||[]).filter(x=>x.v>=2);
   if(!it.length)return `<div class="eccard"><div class="echd"><b>Past expiries</b></div><div class="label">Recorded automatically after each NIFTY / SENSEX expiry. Nothing yet.</div></div>`;
-  let won=0,tot=0,sum=0,rs=0;const sur=[];
-  const rows=it.map(x=>{const e=x.exp27,s=e?x.fin-e:null;if(s!=null)sur.push(Math.abs(s));const P=x.str;
-    if(P){tot++;if(P.pnl>0)won++;sum+=P.pnl;const q=Math.floor(EC.risk/P.cost/(x.lot||1))*(x.lot||1);rs+=q*P.pnl-(q?80:0)}
-    const nb=(x.near||[]).filter(o=>e&&Math.abs(o.k-e)<=x.step&&o.p27<=25).map(o=>`<span class="${o.end>o.p27?'ecup':'ecdn'}">${o.k} ${o.t} ₹${o.p27}→₹${o.end}</span>`).join(' ');
-    return `<div class="echr"><div><b>${ecDay(x.date)}</b> · ${x.n}</div><div class="label">expected ${ecFmt(e)} at 3:27 · closed <b>${ecFmt(x.fin)}</b>${s!=null?` · surprise <b class="${s>=0?'ecup':'ecdn'}">${s>=0?'+':''}${s.toFixed(1)}</b>`:''}</div>
-      ${P?`<div class="label">Pair ${P.ce} CE + ${P.pe} PE at 3:27: cost ₹${P.cost} → paid ₹${P.pay} · <b class="${P.pnl>0?'ecup':'ecdn'}">${P.pnl>0?'+':''}${P.pnl.toFixed(2)}/unit</b></div>`:''}${nb?`<div class="ecch2">${nb}</div>`:''}</div>`}).join('');
-  const avg=sur.length?sur.reduce((a,b)=>a+b,0)/sur.length:null;
+  const v3=it.filter(x=>x.v===3),old=it.filter(x=>x.v===2);let won=0,tot=0,rs=0;const miss=[];
+  const rows3=v3.map(x=>{const p=(x.proj||{})[920],m=p?x.set-p.F:null;if(m!=null)miss.push(Math.abs(m));const P=x.pick;
+    if(P){tot++;if(P.pnl>0)won++;const q=Math.floor(EC.risk/P.px/(x.lot||1))*(x.lot||1);rs+=q*P.pnl-(q?40:0)}
+    return `<div class="echr"><div><b>${ecDay(x.date)}</b> · ${x.n}</div><div class="label">projected at 3:20 ${ecFmt(p&&p.F)} · settlement ≈ <b>${ecFmt(x.set)}</b>${m!=null?` (miss <b>${m>=0?'+':''}${m.toFixed(1)}</b>)`:''}${x.close330?` · 3:30 index ${ecFmt(x.close330)}`:''}</div>
+      ${P?`<div class="label">Cheap-option rule: ${P.k} ${P.t} at 3:${String(P.m-900).padStart(2,'0')} for ₹${P.px} (fair ₹${P.fair}) → paid ₹${P.pay} · <b class="${P.pnl>0?'ecup':'ecdn'}">${P.pnl>0?'+':''}${P.pnl.toFixed(2)}/unit</b></div>`:'<div class="label">Cheap-option rule: nothing qualified.</div>'}</div>`}).join('');
+  const avg=miss.length?miss.reduce((a,b)=>a+b,0)/miss.length:null;
   return `<div class="eccard"><div class="echd"><b>Past expiries</b><span class="label">${it.length} recorded</span></div>
-    <div class="label">${avg!=null?`Average miss of the 3:27 expected close: <b>${avg.toFixed(1)} pts</b>. `:''}${tot?`Pair bought at 3:27: <b>${won} of ${tot}</b> made money, total <b class="${rs>=0?'ecup':'ecdn'}">${rs>=0?'+':''}${ecRs(rs)}</b> at your ₹${EC.risk.toLocaleString('en-IN')} budget (after brokerage).`:''} Prices are 3:27 last trades — real fills may be a little worse.</div>${rows}</div>`}
+    <div class="label">${v3.length?`New rule (from 7 Dec): ${avg!=null?`average miss of the 3:20 projection <b>${avg.toFixed(1)} pts</b>. `:''}${tot?`Cheap-option rule: <b>${won} of ${tot}</b> made money, total <b class="${rs>=0?'ecup':'ecdn'}">${rs>=0?'+':''}${ecRs(rs)}</b> at your ₹${EC.risk.toLocaleString('en-IN')} budget.`:''}`:'New-rule expiries will appear here from 8 Dec.'} Uses minute last-trade prices — real fills may be a little worse. Settlement here is the index-average stand-in.</div>${rows3}
+    ${old.length?`<details><summary class="label">${old.length} expiries under the old auction rule (before 7 Dec)</summary>${old.map(x=>`<div class="echr"><b>${ecDay(x.date)}</b> · ${x.n}<div class="label">expected ${ecFmt(x.exp27)} at 3:27 · closed ${ecFmt(x.fin)}</div></div>`).join('')}</details>`:''}</div>`}
 function ecRender(){const b=$('#ecBody');if(!b||b.hidden)return;
   if(!CFG.token){b.innerHTML=`<div class="empty">Needs today's Upstox access token.<br><br><button class="btn pri" onclick="show('set')">Add token in Settings</button></div>`;return}
-  const act=document.activeElement&&document.activeElement.id==='ecRisk';if(act)return;            // don't redraw while typing the risk
+  const act=document.activeElement&&document.activeElement.id==='ecRisk';if(act)return;
   const live=ecList();
   const next=EC_IX.map(x=>`${x.n} <b>${(EC.exp[x.n]||[])[0]?ecDay(EC.exp[x.n][0]):'—'}</b>`).join(' · ');
-  b.innerHTML=(live.length&&!live[0].practice?'':`<div class="eccard"><div class="echd"><b>No NIFTY / BANK NIFTY / SENSEX expiry today</b></div><div class="label">Next expiry: ${EC.day?next:'loading…'}<br>On expiry day this goes live at 3:10 pm, a blinking ⏱ badge appears, and you get alerts at 3:20, 3:26 and the final close.${live.length?' Meanwhile a practice run below works every trading day, 3:10–3:40.':''}</div></div>`)+live.map(ecLiveCard).join('')
-    +`<details class="eccard"><summary><b>How this works</b></summary><div class="label ecnote">From 3:15 pm the exchange runs a closing auction; the official close (the expiry settlement price) comes out at a random moment between 3:28 and 3:30. During the auction the index price in the feed stops moving. But every index stock shows a live auction price (IEP) — the price it would close at if the auction ended now. Rebuilding the index from those gives the <b>auction close</b>; tested on 11 days it matched the real close within ±6 points once the auction was over. Options keep trading too. For any strike, <b>strike + call price − put price</b> = the close the market expects. We take the middle of the 5 nearest strikes and refresh it every 3 seconds.<br><br>
-      The expected close is the market's best guess, not the answer. On 19 Nov at 3:28 it said 82,955 (so the 83000 call looked worthless at ₹4.60), then the auction closed at 83,021.75 and that call paid ₹21.75. The ₹0.20 prints in the last minute were panic seconds or came after the close was known — you can't plan on them. Prices also fall fast: the 83000 CE + 82900 PE pair cost ₹20.65 at 3:27 but only ₹7.70 at 3:28. The history below records every expiry so we can see if any of this pays before real money goes in.</div></details>`
+  b.innerHTML=(live.length&&!live[0].practice?'':`<div class="eccard"><div class="echd"><b>No NIFTY / BANK NIFTY / SENSEX expiry today</b></div><div class="label">Next expiry: ${EC.day?next:'loading…'}<br>On expiry day this goes live at 2:55 pm, a blinking ⏱ badge appears, and you get alerts at 3:15, on any BUY, and when the settlement is known.${live.length?' Meanwhile a practice run below works every trading day, 2:55–3:40.':''}</div></div>`)+live.map(ecLiveCard).join('')
+    +`<details class="eccard"><summary><b>How this works (new rule from 7 Dec 2026)</b></summary><div class="label ecnote">Expiring index options now settle on the <b>average price of the index stocks from 3:00 to 3:30 pm</b> (each stock's VWAP), not on the closing auction. Expiring contracts stop trading at 3:30.<br><br>
+      The app takes a snapshot of all index stocks at 3:00, then every 3 seconds works out each stock's own average since 3:00 and rebuilds the index from them: the <b>average so far</b>. The rest of the window is unknown, so the <b>projected settlement</b> = (share of the window passed × average so far) + (share left × index now). By 3:20 two thirds is fixed, so a late jump in the index moves the settlement only a third as much.<br><br>
+      That is where a cheap option can appear: if NIFTY jumps in the last minutes, a call looks in the money on the live price but may settle below its strike — and the put on the other side can be under-priced. The app flags an option only if it sells for at most 60% of its fair value at the projected settlement. Big traders know this rule too, so expect such chances to be rare. Paper first; the history below records every expiry.</div></details>`
     +ecLogHTML()+ecHistory()}
 function ecMode(on){EC.on=on;$('#ecBody').hidden=!on;if(!on)return;
   document.querySelectorAll('#oMode button').forEach(b=>b.classList.toggle('on',b.dataset.m==='ec'));
@@ -3677,7 +3704,7 @@ function ecFab(){const live=EC_IX.filter(x=>ecIsExp(x.n)&&ecWin()).map(x=>x.n),t
   if(!live.length||dis===today||(S.view==='opt'&&EC.on)){if(el)el.hidden=true;return}
   if(!el){el=document.createElement('div');el.id='ecFab';el.className='jpfab ecfab';el.setAttribute('role','button');el.tabIndex=0;el.innerHTML='<span class="t">⏱ EXPIRY CLOSE</span><span class="s"></span><button class="x" aria-label="Close expiry alert">×</button>';document.body.appendChild(el);
     el.addEventListener('click',e=>{if(e.target.closest('.x')){store.set('pt.ecDis',ecToday());el.hidden=true;return}show('opt');initOpt(true);jpMode(false);ecMode(true)})}
-  el.querySelector('.s').textContent=live.map(n=>{const L=EC.live[n]||{};return `${n} · ${L.fin!=null?'closed '+ecFmt(L.fin):'expected '+ecFmt(L.imp)}`}).join(' · ')+' · tap';el.hidden=false}
+  el.querySelector('.s').textContent=live.map(n=>{const L=EC.live[n]||{};return `${n} · ${L.fin!=null?'settled ≈ '+ecFmt(L.fin):'projected '+ecFmt(L.F)}`}).join(' · ')+' · tap';el.hidden=false}
 async function ecTick(){if(!CFG.token||EC.busy)return;EC.busy=true;try{
     const m=jpHm();if(EC.day!==ecToday()&&(m>=9*60||EC.on))await ecExpiries();
     if(ecWin())for(const x of ecList())if(!x.practice||(S.view==='opt'&&EC.on))try{await ecPoll(x.n,x.exp,x.practice);EC.err=null}catch(e){EC.err=e.status===401?'Upstox token expired — paste today\'s token in Settings.':'Could not load option prices ('+(e.message||e)+').'}
@@ -3942,7 +3969,7 @@ $('#welcomeX').onclick=()=>{CFG.welcomed=true;saveCfg();$('#welcome').hidden=tru
 /* ---------- search ---------- */
 let DPROD=null,UPI=null,upLoading=null;
 const DCV={};
-async function loadDeltaProducts(){if(DPROD)return DPROD;try{const j=await jget(`${DAPI}/v2/products?contract_types=perpetual_futures&states=live`);for(const p of j.result||[])DCV[p.symbol]=+p.contract_value||0;DPROD=(j.result||[]).map(p=>({src:'delta',sym:p.symbol,name:(p.description||p.symbol).replace(/ perpetual future.*$/i,''),kind:'Perp'}))}catch(e){DPROD=[]}return DPROD}
+async function loadDeltaProducts(){if(DPROD)return DPROD;try{const j=await jget(`${DAPI}/v2/products?contract_types=perpetual_futures&states=live&page_size=500`);for(const p of j.result||[])DCV[p.symbol]=+p.contract_value||0;DPROD=(j.result||[]).map(p=>({src:'delta',sym:p.symbol,name:(p.description||p.symbol).replace(/ perpetual future.*$/i,''),kind:'Perp'}))}catch(e){DPROD=[]}return DPROD}
 async function gunzipJSON(buf){const u=new Uint8Array(buf);if(u[0]===0x1f&&u[1]===0x8b){const ds=new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));return JSON.parse(await new Response(ds).text())}return JSON.parse(new TextDecoder().decode(u))}
 function loadUpstoxList(){if(UPI)return Promise.resolve(UPI);if(upLoading)return upLoading;
   upLoading=(async()=>{try{const r=await fetch('https://assets.upstox.com/market-quote/instruments/exchange/NSE.json.gz');const d=await gunzipJSON(await r.arrayBuffer());const today=ymdIST(Date.now());
@@ -3965,14 +3992,14 @@ async function runSearch(){const q=$('#sq').value.trim().toUpperCase();const box
   if($('#sq').value.trim().toUpperCase()!==q)return;
   const dres=dp.filter(p=>hit((p.sym+' '+p.name).toUpperCase())).slice(0,12);
   const res=[...dres,...(ures||[])];if(!res.length){box.innerHTML=upErr?'<div class="shint">Could not load the NSE symbol list (network). Check the internet and try again.</div>':'<div class="shint">No matches. Try the trading symbol, e.g. RELIANCE, BTC, XAUT, NIFTY 25000 CE.</div>';return}
-  const rid=r=>r.src==='delta'?'d:'+r.sym:'u:'+r.key;
+  const rid=r=>r.src==='delta'?dIdOf(r.sym):'u:'+r.key;
   box.innerHTML=res.map((r,i)=>`<button data-i="${i}"><span class="sfav${isFav(rid(r))?' on':''}" data-star="${i}" role="button" aria-label="Add to favourites" title="Add to favourites">${isFav(rid(r))?'★':'☆'}</span><span class="src">${r.src==='delta'?'DELTA':/^BSE/.test(r.key||'')?'BSE':/^MCX/.test(r.key||'')?'MCX':'NSE'}</span><b>${esc(r.sym)}</b><small>${esc(r.name)}${r.kind?' · '+r.kind:''}${r.exp?' · '+r.exp:''}</small></button>`).join('');
   box.querySelectorAll('button').forEach(b=>b.onclick=e=>{const r=res[+b.dataset.i];const st=e.target.closest('[data-star]');
     if(st){e.stopPropagation();const id=rid(r);const on=!isFav(id);if(on)addWatch(r,false);toggleFav(id,on);st.textContent=on?'★':'☆';st.classList.toggle('on',on);toast('info',on?'Added to favourites':'Removed from favourites',r.sym,'',null,2500);return}
     addWatch(r)})}
 function addWatch(r,open=true){let def;
-  if(r.src==='delta'){const stock=/(X|B)USD$/.test(r.sym)&&/inc|corp|ltd|xstock|backed|etf|holdings|group|platforms|technolog/i.test(r.name);
-    def={id:'d:'+r.sym,src:'delta',sym:r.sym,name:r.name.length>22?r.sym:r.name,grp:/XAU|PAXG|OIL|SLV/.test(r.sym)?'commodity':stock?'us':'crypto',usx:stock?1:0}}
+  if(r.src==='delta'){const stock=/(X|B)USD$/.test(r.sym)&&/inc|corp|ltd|xstock|bstock|backed|etf|holdings|group|platforms|technolog/i.test(r.name);
+    def={id:dIdOf(r.sym),src:'delta',sym:r.sym,name:r.name.length>22?r.sym:r.name,grp:/XAU|PAXG|OIL|SLV/.test(r.sym)?'commodity':stock?'us':'crypto',usx:stock?1:0}}
   else def=/^MCX_/.test(r.key)?{id:'u:'+r.key,src:'upstox',key:r.key,name:r.sym,tsym:r.sym,grp:'commodity',mcx:1,fut:r.kind==='FUT'?1:0,lot:r.lot}:{id:'u:'+r.key,src:'upstox',key:r.key,name:r.sym,tsym:r.sym,grp:'india',nse:1};
   if(!WATCH.find(w=>w.id===def.id)){WATCH.push(def);saveWatch();syncInstruments();if(def.src==='delta')connectDelta()}
   if(open){$('#search').hidden=true;openChart(def.id)}}
@@ -5507,19 +5534,24 @@ addEventListener('paisa-feed',e=>{if(e.detail!=='admin')return;admRender();try{f
 /* ===================== DELTA PAIR PLANNER (BTC 5:30 pm · XAUT 9:30 pm daily options, Delta Exchange India) =====================
    A call above + a put below the price. Public Delta data only; nothing is ordered. Settlement on Delta = average of the index over the
    last 30 minutes before expiry, so the maths uses that average (late spikes count only partly). Paper tracker records the results. */
-const DPX={BTC:{sym:'BTC',perp:'BTCUSD',hh:12,name:'Bitcoin',tag:['crypto','us']},XAUT:{sym:'XAUT',perp:'XAUTUSD',hh:16,name:'Gold (XAUT)',tag:['gold','us']}};
+const DPX={BTC:{sym:'BTC',perp:'BTCUSD',hh:12,name:'Bitcoin',tag:['crypto','us']},ETH:{sym:'ETH',perp:'ETHUSD',hh:12,name:'Ethereum',tag:['crypto','us']},XAUT:{sym:'XAUT',perp:'XAUTUSD',hh:16,name:'Gold (XAUT)',tag:['gold','us']},
+  NIFTY:{up:'NIFTY',name:'NIFTY 50',tag:['india']},SENSEX:{up:'SENSEX',name:'SENSEX',tag:['india']}};   // NIFTY / SENSEX: Upstox option chain (your token), settle on the 3:00–3:30 pm average
 const DPL=0.5;   // settlement window, hours
-const DP={ui:Object.assign({open:false,min:false,asset:'BTC',sel:1,x:null,y:null,cx:null,cy:null},store.get('pt.dpUI',{})),rows:{},cv:{},at:{},err:null,busy:false,
+const DP={ui:Object.assign({open:false,min:false,asset:'BTC',sel:1,x:null,y:null,cx:null,cy:null},store.get('pt.dpUI',{})),rows:{},cv:{},lot:{},exp:{},at:{},err:null,busy:false,
   risk:+store.get('pt.dpRisk',5000)||5000,track:store.get('pt.dpTrack',null),log:store.get('pt.dpLog',[]),twap:{}};
 const dpSave=()=>store.set('pt.dpUI',DP.ui);
-const dpINR=()=>{try{return RK().usdinr||88}catch(e){return 88}};
+const dpUp=a=>!!(DPX[a]&&DPX[a].up);
+const dpINR=a=>{if(dpUp(a))return 1;try{return RK().usdinr||88}catch(e){return 88}};
+const dpM=(a,v)=>dpUp(a)?(v<0?'−':'')+'₹'+Math.abs(v).toLocaleString('en-IN',{maximumFractionDigits:Math.abs(v)<100?2:0}):dpUSD(v);
+// how many units the budget buys: Delta in contracts of contract_value; India in whole lots
+const dpUnits=(a,tot)=>{if(dpUp(a)){const lot=DP.lot[a]||1;return Math.floor(DP.risk/(tot*lot))*lot}return Math.floor(DP.risk/(tot*(DP.cv[a]||0.001)*dpINR(a)))};
 const dpUSD=v=>(v<0?'−':'')+'$'+Math.abs(v).toLocaleString('en-US',{maximumFractionDigits:Math.abs(v)<10?2:0});
 const dpRs=v=>(v<0?'−':'')+'₹'+Math.round(Math.abs(v)).toLocaleString('en-IN');
 const dpP=v=>v==null||isNaN(v)?'—':(+v).toLocaleString('en-US',{maximumFractionDigits:Math.abs(v)<10?2:Math.abs(v)<100?1:0});
 const dpTm=ms=>new Date(ms).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'});
 const dpDay=ms=>{const f=t=>new Date(t).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata'}),n=Date.now();return f(ms)===f(n)?'today ':f(ms)===f(n+864e5)?'tomorrow ':new Date(ms).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',timeZone:'Asia/Kolkata'})+' '};
 function dpSettleMs(code,a){const d=+code.slice(0,2),m=+code.slice(2,4),y=2000+ +code.slice(4,6);return Date.UTC(y,m-1,d,DPX[a].hh,0,0)}
-async function dpLoad(a){const j=await jget(`https://api.india.delta.exchange/v2/tickers?contract_types=call_options,put_options&underlying_asset_symbols=${a}`);
+async function dpLoad(a){if(dpUp(a))return dpLoadUp(a);const j=await jget(`https://api.india.delta.exchange/v2/tickers?contract_types=call_options,put_options&underlying_asset_symbols=${a}`);
   const now=Date.now(),rows=(j.result||[]).map(x=>{const q=x.quotes||{};const code=x.symbol.split('-').pop();return {s:x.symbol,t:x.contract_type==='call_options'?'C':'P',k:+x.strike_price,code,settle:dpSettleMs(code,a),
     bid:+q.best_bid||0,ask:+q.best_ask||0,mark:+x.mark_price||0,iv:+(q.mark_iv||x.mark_vol)||0,spot:+x.spot_price||+(x.greeks||{}).spot||0,oi:+x.oi||0,th:+((x.greeks||{}).theta)||0}}).filter(r=>r.settle>now+60e3);
   if(!rows.length)throw new Error('no live '+a+' options');const settle=Math.min(...rows.map(r=>r.settle));DP.rows[a]=rows.filter(r=>r.settle===settle);DP.at[a]=now;
@@ -5527,17 +5559,31 @@ async function dpLoad(a){const j=await jget(`https://api.india.delta.exchange/v2
   // inside the settlement window: running average of the price so far (perpetual futures, 1-minute candles)
   const start=settle-DPL*3600e3;if(now>start){try{const c=await jget(`https://api.india.delta.exchange/v2/history/candles?resolution=1m&symbol=${DPX[a].perp}&start=${Math.floor(start/1000)}&end=${Math.floor(now/1000)}`);
     const v=(c.result||[]).map(x=>+x.close).filter(Boolean);DP.twap[a]=v.length?{avg:v.reduce((s,x)=>s+x,0)/v.length,n:v.length}:null}catch(e){}}else DP.twap[a]=null}
+async function dpLoadUp(a){if(!CFG.token)throw new Error("needs today's Upstox token (Settings)");const n=DPX[a].up;
+  if(EC.day!==ecToday())await ecExpiries();const ex=EC.exp[n]||[];if(!ex.length)throw new Error('no expiries found');
+  const e=ex[DP.ui.upNext&&ex[1]?1:0];DP.lot[a]=EC.lot[n]||1;DP.exp[a]=e;const ix=optIx(n);
+  const j=await jget(`${UAPI}/v2/option/chain?instrument_key=${encodeURIComponent(ix.key)}&expiry_date=${e}`,upHeaders());
+  const settle=Date.parse(e+'T15:30:00+05:30'),now=Date.now(),rows=[];let stale=false;
+  for(const r of j.data||[]){const spot=+r.underlying_spot_price||0;for(const [t,o] of [['C',r.call_options],['P',r.put_options]]){if(!o)continue;const m=o.market_data||{},g=o.option_greeks||{};
+    let ask=+m.ask_price||0,bid=+m.bid_price||0;if(!(ask>0)&&+m.ltp>0){ask=+m.ltp;bid=+m.ltp;stale=true}
+    rows.push({s:o.instrument_key,t,k:+r.strike_price,settle,bid,ask,mark:+m.ltp||0,iv:(+g.iv||0)/100,spot,oi:+m.oi||0})}}
+  if(!rows.length)throw new Error('no option prices');DP.rows[a]=rows;DP.at[a]=now;DP.cv[a]=1;DP.stale=DP.stale||{};DP.stale[a]=stale;
+  const start=settle-DPL*3600e3;if(now>start&&now<settle+3600e3){const L=EC.live[n];DP.twap[a]=L&&L.day===ecToday()&&L.A!=null?{avg:L.A,n:Math.round((L.f||0)*30)}:await dpUpTwap(a,start,Math.min(now,settle))}else DP.twap[a]=null}
+async function dpUpTwap(a,start,end){try{const ix=optIx(DPX[a].up);const j=await jget(`${UAPI}/v3/historical-candle/intraday/${encodeURIComponent(ix.key)}/minutes/1`,upHeaders());
+  const v=((j.data||{}).candles||[]).map(x=>({t:Date.parse(x[0]),c:+x[4]})).filter(x=>x.t>=start&&x.t<end).map(x=>x.c);return v.length?{avg:v.reduce((s,x)=>s+x,0)/v.length,n:v.length}:null}catch(e){return null}}
 // settlement distribution: lognormal around F with volatility sig over tau years (adjusted for the 30-minute average)
 function dpDist(S,iv,hoursLeft,known){const L=DPL;if(hoursLeft<=0)return {F:S,sig:0,tau:0};
   if(hoursLeft>L){const h=hoursLeft-2*L/3;return {F:S,sig:iv,tau:h/8760}}
   const f=(L-hoursLeft)/L,A=known!=null?known:S,F=f*A+(1-f)*S;return {F,sig:iv*(1-f)*S/F,tau:(hoursLeft/3)/8760}}
 const dpVal=(D,K,call)=>bsPrice(D.F,K,D.tau,D.sig,call);
 function dpProbBeyond(D,K,up){if(!(D.sig>0)||!(D.tau>0))return up?(D.F>K?1:0):(D.F<K?1:0);const s=D.sig*Math.sqrt(D.tau),d2=(Math.log(D.F/K)-s*s/2)/s;return up?nCdf(d2):nCdf(-d2)}
-const dpFee=(S,px)=>Math.min(0.0001*S,0.035*px)*1.18;     // Delta options: 0.01% of the underlying, capped at 3.5% of the premium, + 18% GST (per unit, per side)
+// per unit, per side. Delta options: 0.01% of the underlying, capped at 3.5% of the premium, + 18% GST.
+// NSE/BSE options: ₹20 brokerage + GST per order spread over the lot, plus ~0.11% of premium (STT on the sale, exchange and SEBI charges)
+const dpFee=(S,px,a)=>dpUp(a)?0.0011*px+23.6/(DP.lot[a]||1):Math.min(0.0001*S,0.035*px)*1.18;
 function dpPairs(a){const R=DP.rows[a];if(!R||!R.length)return [];const S=R[0].spot,ks=[...new Set(R.map(r=>r.k))].sort((x,y)=>x-y);
   const calls=ks.filter(k=>k>S),puts=ks.filter(k=>k<S).reverse(),get=(k,t)=>R.find(r=>r.k===k&&r.t===t),settle=R[0].settle,h=(settle-Date.now())/3600e3,known=(DP.twap[a]||{}).avg;
   const out=[];for(let i=0;i<3;i++){const kc=calls[i],kp=puts[i];if(kc==null||kp==null)continue;const c=get(kc,'C'),p=get(kp,'P');if(!c||!p||!(c.ask>0)||!(p.ask>0))continue;
-    const iv=((c.iv||0)+(p.iv||0))/2||c.iv||p.iv,D=dpDist(S,iv,h,known),cost=c.ask+p.ask,fee=dpFee(S,c.ask)+dpFee(S,p.ask),tot=cost+fee;
+    const iv=((c.iv||0)+(p.iv||0))/2||c.iv||p.iv,D=dpDist(S,iv,h,known),cost=c.ask+p.ask,fee=dpFee(S,c.ask,a)+dpFee(S,p.ask,a),tot=cost+fee;
     const fair=dpVal(dpDist(S,c.iv||iv,h,known),kc,true)+dpVal(dpDist(S,p.iv||iv,h,known),kp,false);
     const D1=dpDist(S,iv,h-1,known),decay=h>1?(fair-(dpVal(D1,kc,true)+dpVal(D1,kp,false))):fair;
     const beU=kc+tot,beD=kp-tot,prob=dpProbBeyond(D,beU,true)+dpProbBeyond(D,beD,false),move=D.F*D.sig*Math.sqrt(D.tau);
@@ -5545,55 +5591,57 @@ function dpPairs(a){const R=DP.rows[a];if(!R||!R.length)return [];const S=R[0].s
   const best=out.filter(x=>x.ratio>=0.88).sort((x,y)=>y.ratio-x.ratio)[0];out.forEach(x=>x.best=best===x);return out}
 function dpEvent(a,h){try{const now=Date.now(),end=now+h*3600e3,it=(((window.FEED||{}).calendar||{}).items||[]).filter(e=>e.t>now&&e.t<end&&e.imp>=2&&(e.mk||[]).some(m=>DPX[a].tag.includes(m)));
   return it.length?`⚡ ${esc(it[0].name)} at ${dpTm(it[0].t)} — before expiry. News days are when pairs most often pay.`:''}catch(e){return ''}}
-function dpTable(x,n,cv,inr){const step=Math.max(x.move*0.5,(x.kc-x.kp)/4),S=x.S,grid=[-2,-1.5,-1,-0.5,0,0.5,1,1.5,2].map(k=>S+k*step);
+function dpTable(x,n,cv,inr){const a=DP.ui.asset,M=v=>dpM(a,v);const step=Math.max(x.move*0.5,(x.kc-x.kp)/4),S=x.S,grid=[-2,-1.5,-1,-0.5,0,0.5,1,1.5,2].map(k=>S+k*step);
   const cols=[[0,'Now'],[1,'+1 hour'],[3,'+3 hours'],[x.h,'At expiry']].filter(([hh],i)=>i===3||hh<x.h-0.05),known=(DP.twap[DP.ui.asset]||{}).avg;
   const val=(P,hh)=>{const left=x.h-hh;if(left<=0.001)return Math.max(0,P-x.kc)+Math.max(0,x.kp-P);const Dc=dpDist(P,x.c.iv||x.iv,left,known),Dp=dpDist(P,x.p.iv||x.iv,left,known);return dpVal(Dc,x.kc,true)+dpVal(Dp,x.kp,false)};
   const head=`<tr><th>If ${DP.ui.asset} is at</th>${cols.map(c=>`<th>${c[1]}<small>${dpTm(Date.now()+c[0]*3600e3)}</small></th>`).join('')}</tr>`;
-  const body=grid.map((P,i)=>`<tr class="${i===4?'mid':''}"><td>${dpP(P)}${i===4?' <small>now</small>':''}</td>${cols.map(([hh])=>{const v=val(P,hh),pl=(v-x.tot-dpFee(S,v))*n*cv*inr;return `<td class="${pl>=0?'ecup':'ecdn'}">${n?(pl>=0?'+':'')+dpRs(pl):dpUSD(v)}</td>`}).join('')}</tr>`).join('');
+  const body=grid.map((P,i)=>`<tr class="${i===4?'mid':''}"><td>${dpP(P)}${i===4?' <small>now</small>':''}</td>${cols.map(([hh])=>{const v=val(P,hh),pl=(v-x.tot-dpFee(S,v,a))*n*cv*inr;return `<td class="${pl>=0?'ecup':'ecdn'}">${n?(pl>=0?'+':'')+dpRs(pl):M(v)}</td>`}).join('')}</tr>`).join('');
   return `<table class="ecsc dptab"><thead>${head}</thead><tbody>${body}</tbody></table><div class="label ecnote">${n?'Profit / loss for your whole position after fees':'Pair value per 1 '+DP.ui.asset}. Model: each option's own IV, the 30-minute settlement average, no change in IV (a sudden news move usually lifts IV, which helps the pair).</div>`}
-function dpBody(){const a=DP.ui.asset,R=DP.rows[a];
+function dpBody(){const a=DP.ui.asset,R=DP.rows[a],M=v=>dpM(a,v),up=dpUp(a);
   const tabs=`<div class="dptabs">${Object.keys(DPX).map(k=>`<button type="button" data-dpa="${k}" class="${k===a?'on':''}">${k}</button>`).join('')}</div>`;
-  if(!R)return tabs+`<div class="label" style="padding:12px">${DP.err?esc(DP.err):'Loading Delta options…'}</div>`;
-  const S=R[0].spot,settle=R[0].settle,h=(settle-Date.now())/3600e3,win=settle-DPL*3600e3,P=dpPairs(a),inr=dpINR(),cv=DP.cv[a]||0.001,tw=DP.twap[a];
+  const exTog=up&&(EC.exp[DPX[a].up]||[]).length>1?`<div class="dptabs dpex">${[0,1].map(i=>`<button type="button" data-dpex="${i}" class="${(!!DP.ui.upNext)===(i===1)?'on':''}">${i?'Next':'This'} expiry · ${ecDay(EC.exp[DPX[a].up][i])}</button>`).join('')}</div>`:'';
+  if(!R)return tabs+exTog+`<div class="label" style="padding:12px">${DP.err?esc(DP.err):up?'Loading Upstox option chain…':'Loading Delta options…'}</div>`;
+  const S=R[0].spot,settle=R[0].settle,h=(settle-Date.now())/3600e3,win=settle-DPL*3600e3,P=dpPairs(a),inr=dpINR(a),cv=DP.cv[a]||0.001,tw=DP.twap[a];
   const exp=P[0]?P[0].move:0,ev=dpEvent(a,h);
-  let html=tabs+`<div class="dphd"><div><b>${DPX[a].name}</b> <span class="num">${dpP(S)}</span></div><div class="label">expires ${dpDay(settle)}${dpTm(settle)} · ${h>=1?Math.floor(h)+' h '+Math.round((h%1)*60)+' min':Math.round(h*60)+' min'} left</div></div>
-    <div class="label dpnote">Settles on the <b>average price ${dpTm(win)}–${dpTm(settle)}</b>${tw?` · average so far ${dpP(tw.avg)} (${tw.n} min)`:''}. Expected move by then: <b>±${dpP(exp)}</b> (from the options' own IV, 1 in 3 days it moves more).</div>${ev?`<div class="dpev">${ev}</div>`:''}`;
+  let html=tabs+exTog+`<div class="dphd"><div><b>${DPX[a].name}</b> <span class="num">${dpP(S)}</span></div><div class="label">expires ${dpDay(settle)}${dpTm(settle)} · ${h>=1?Math.floor(h)+' h '+Math.round((h%1)*60)+' min':Math.round(h*60)+' min'} left</div></div>
+    <div class="label dpnote">Settles on the <b>average price ${dpTm(win)}–${dpTm(settle)}</b>${tw?` · average so far ${dpP(tw.avg)} (${tw.n} min)`:''}. Expected move by then: <b>±${dpP(exp)}</b> (from the options' own IV, 1 in 3 days it moves more).</div>${ev?`<div class="dpev">${ev}</div>`:''}${up&&DP.stale&&DP.stale[a]?`<div class="dpev warn">Market closed — these are last traded prices, not live buy prices. Check again after 9:15 am.</div>`:''}`;
   if(!P.length)return html+`<div class="label" style="padding:10px">No pair with prices on both sides right now.</div>`;
   if(DP.ui.sel>=P.length)DP.ui.sel=0;
-  html+=`<div class="dppairs">${P.map((x,i)=>`<button type="button" class="dpp${i===DP.ui.sel?' on':''}${x.best?' best':''}" data-dps="${i}"><b>${x.name}${x.best?' ★':''}</b><span>${x.kc} C + ${x.kp} P</span><span>${dpUSD(x.tot)}</span><small>pays ${Math.round(x.prob*100)}% · ${x.ratio>=0.95?'fair':x.ratio>=0.88?'a bit dear':'expensive'}</small></button>`).join('')}</div>`;
+  html+=`<div class="dppairs">${P.map((x,i)=>`<button type="button" class="dpp${i===DP.ui.sel?' on':''}${x.best?' best':''}" data-dps="${i}"><b>${x.name}${x.best?' ★':''}</b><span>${x.kc} C + ${x.kp} P</span><span>${M(x.tot)}</span><small>pays ${Math.round(x.prob*100)}% · ${x.ratio>=0.95?'fair':x.ratio>=0.88?'a bit dear':'expensive'}</small></button>`).join('')}</div>`;
   if(!P.some(x=>x.best))html+=`<div class="dpev warn">All three pairs cost well over their fair value right now (spread + fees). Skip, or wait for a better price.</div>`;
-  const x=P[DP.ui.sel],unitInr=x.tot*cv*inr,n=Math.floor(DP.risk/unitInr),spend=n*unitInr,rn=n*cv;
-  html+=`<div class="dpsel"><div class="dprow"><span class="dpk">${a} ${x.kc} CALL</span><span>buy at <b>${dpUSD(x.c.ask)}</b></span><span class="label">bid ${dpUSD(x.c.bid)} · IV ${(x.c.iv*100).toFixed(0)}%</span></div>
-      <div class="dprow"><span class="dpk">${a} ${x.kp} PUT</span><span>buy at <b>${dpUSD(x.p.ask)}</b></span><span class="label">bid ${dpUSD(x.p.bid)} · IV ${(x.p.iv*100).toFixed(0)}%</span></div>
-    <div class="dpgrid"><span>Cost per 1 ${a}</span><b>${dpUSD(x.cost)} + fees ${dpUSD(x.fee)}</b><span>Fair value (model)</span><b>${dpUSD(x.fair)} <small>${x.ratio>=1?'✓ fair':'you pay '+Math.round((1/x.ratio-1)*100)+'% more'}</small></b>
+  const x=P[DP.ui.sel],unitInr=x.tot*cv*inr,n=dpUnits(a,x.tot),spend=n*unitInr,rn=n*cv,lot=DP.lot[a]||1,lotInr=up?x.tot*lot:unitInr;
+  html+=`<div class="dpsel"><div class="dprow"><span class="dpk">${a} ${x.kc} CALL</span><span>buy at <b>${M(x.c.ask)}</b></span><span class="label">bid ${M(x.c.bid)} · IV ${(x.c.iv*100).toFixed(0)}%</span></div>
+      <div class="dprow"><span class="dpk">${a} ${x.kp} PUT</span><span>buy at <b>${M(x.p.ask)}</b></span><span class="label">bid ${M(x.p.bid)} · IV ${(x.p.iv*100).toFixed(0)}%</span></div>
+    <div class="dpgrid"><span>Cost per ${up?'unit':'1 '+a}</span><b>${M(x.cost)} + fees ${M(x.fee)}</b><span>Fair value (model)</span><b>${M(x.fair)} <small>${x.ratio>=1?'✓ fair':'you pay '+Math.round((1/x.ratio-1)*100)+'% more'}</small></b>
       <span>Profit at expiry if ${a}</span><b>above ${dpP(x.beU)} or below ${dpP(x.beD)}</b><span>Needs a move of</span><b>+${dpP(x.beU-x.S)} / −${dpP(x.S-x.beD)} <small>(expected ±${dpP(x.move)})</small></b>
-      <span>Chance it pays</span><b>${Math.round(x.prob*100)}%</b><span>If price stays still</span><b>loses ≈ ${dpUSD(x.decay)} per 1 ${a} in the next hour</b></div>
+      <span>Chance it pays</span><b>${Math.round(x.prob*100)}%</b><span>If price stays still</span><b>loses ≈ ${M(x.decay)} per ${up?'unit':'1 '+a} in the next hour</b></div>
     <div class="ecch"><label>Budget ₹ <input id="dpRisk" type="number" inputmode="numeric" min="100" step="100" value="${DP.risk}"></label>
-      <span>${n>0?`<b>${n}</b> contracts of each (${dpP(rn)} ${a}) = <b>${dpRs(spend)}</b>`:`budget below 1 contract (${dpRs(unitInr)})`}</span></div>
+      <span>${n>0?(up?`<b>${n/lot}</b> lot${n/lot>1?'s':''} of each (${n} qty) = <b>${dpRs(spend)}</b>`:`<b>${n}</b> contracts of each (${dpP(rn)} ${a}) = <b>${dpRs(spend)}</b>`):`budget below 1 ${up?'lot':'contract'} (${dpRs(lotInr)})`}</span></div>
     ${dpTable(x,n,cv,inr)}
-    <div class="dpplan"><b>Plan before you buy</b><ul><li>Take profit when the pair is worth <b>${dpUSD(2*x.tot)}</b> (2×) — sell the winning leg, the other is usually near zero.</li>
+    <div class="dpplan"><b>Plan before you buy</b><ul><li>Take profit when the pair is worth <b>${M(2*x.tot)}</b> (2×) — sell the winning leg, the other is usually near zero.</li>
       <li>Time-stop: if the pair is still below cost at <b>${dpTm(win-3600e3)}</b> (1 h before the averaging starts), sell both and keep what is left.</li>
       <li>Never add to the losing side (the 62000 → 61000 → 60000 trap). One pair, one size, that's it.</li></ul>
       <button type="button" class="btn pri" data-dptrack="1">📌 Track this pair (paper)</button></div></div>`;
   return html+dpTrackHTML()+dpLogHTML()}
 function dpTrackLive(){const T=DP.track;if(!T)return null;const R=DP.rows[T.a];if(!R||R[0].settle!==T.settle)return null;const c=R.find(r=>r.s===T.sc),p=R.find(r=>r.s===T.sp);if(!c||!p)return null;
-  const val=(c.bid||0)+(p.bid||0),pl=(val-T.tot-dpFee(R[0].spot,val))*T.n*T.cv*T.inr;return {val,pl,S:R[0].spot}}
-function dpTrackHTML(){const T=DP.track;if(!T)return '';const L=dpTrackLive();
-  return `<div class="dptrk"><b>📌 Tracking: ${T.a} ${T.kc} C + ${T.kp} P</b><span class="label">bought ${dpUSD(T.tot)} at ${dpTm(T.at)} · ${T.n} contracts · expires ${dpTm(T.settle)}</span>
-    ${L?`<span>Worth now <b>${dpUSD(L.val)}</b> (sell price) → <b class="${L.pl>=0?'ecup':'ecdn'}">${L.pl>=0?'+':''}${dpRs(L.pl)}</b>${L.val>=2*T.tot?' · 🎯 2× reached — take profit':''}</span>`:'<span class="label">waiting for prices…</span>'}
+  const val=(c.bid||0)+(p.bid||0),pl=(val-T.tot-dpFee(R[0].spot,val,T.a))*T.n*T.cv*T.inr;return {val,pl,S:R[0].spot}}
+function dpTrackHTML(){const T=DP.track;if(!T)return '';const L=dpTrackLive(),M=v=>dpM(T.a,v);
+  return `<div class="dptrk"><b>📌 Tracking: ${T.a} ${T.kc} C + ${T.kp} P</b><span class="label">bought ${M(T.tot)} at ${dpTm(T.at)} · ${dpUp(T.a)?T.n+' qty':T.n+' contracts'} · expires ${dpDay(T.settle)}${dpTm(T.settle)}</span>
+    ${L?`<span>Worth now <b>${M(L.val)}</b> (sell price) → <b class="${L.pl>=0?'ecup':'ecdn'}">${L.pl>=0?'+':''}${dpRs(L.pl)}</b>${L.val>=2*T.tot?' · 🎯 2× reached — take profit':''}</span>`:'<span class="label">waiting for prices…</span>'}
     <button type="button" class="btn" data-dpstop="1">Stop tracking</button></div>`}
 function dpLogHTML(){const L=DP.log;if(!L.length)return '';let w=0,s=0;for(const x of L){if(x.pl>0)w++;s+=x.pl}
-  return `<div class="dplog"><b>Tracked pairs</b><span class="label">${w} of ${L.length} made money · total <b class="${s>=0?'ecup':'ecdn'}">${s>=0?'+':''}${dpRs(s)}</b></span>${L.slice(0,8).map(x=>`<div class="label">${new Date(x.settle).toLocaleDateString('en-IN',{day:'numeric',month:'short'})} ${x.a} ${x.kc}C+${x.kp}P · cost ${dpUSD(x.tot)} → ${dpUSD(x.pay)} (${x.how}) · <b class="${x.pl>=0?'ecup':'ecdn'}">${x.pl>=0?'+':''}${dpRs(x.pl)}</b></div>`).join('')}</div>`}
+  return `<div class="dplog"><b>Tracked pairs</b><span class="label">${w} of ${L.length} made money · total <b class="${s>=0?'ecup':'ecdn'}">${s>=0?'+':''}${dpRs(s)}</b></span>${L.slice(0,8).map(x=>`<div class="label">${new Date(x.settle).toLocaleDateString('en-IN',{day:'numeric',month:'short'})} ${x.a} ${x.kc}C+${x.kp}P · cost ${dpM(x.a,x.tot)} → ${dpM(x.a,x.pay)} (${x.how}) · <b class="${x.pl>=0?'ecup':'ecdn'}">${x.pl>=0?'+':''}${dpRs(x.pl)}</b></div>`).join('')}</div>`}
 /* window: draggable, minimise to a draggable chip, full screen */
-function dpEls(){let w=$('#dpWin');if(w)return w;w=document.createElement('div');w.id='dpWin';w.hidden=true;w.setAttribute('role','dialog');w.setAttribute('aria-label','Delta pair planner');
-  w.innerHTML=`<div class="dpbar"><b>🔀 Delta pair planner</b><span class="dpupd label"></span><button type="button" data-dpw="min" aria-label="Minimise">–</button><button type="button" data-dpw="full" aria-label="Full screen">⤢</button><button type="button" data-dpw="x" aria-label="Close">✕</button></div><div class="dpbody"></div>`;
+function dpEls(){let w=$('#dpWin');if(w)return w;w=document.createElement('div');w.id='dpWin';w.hidden=true;w.setAttribute('role','dialog');w.setAttribute('aria-label','Pair planner');
+  w.innerHTML=`<div class="dpbar"><b>🔀 Pair planner</b><span class="dpupd label"></span><button type="button" data-dpw="min" aria-label="Minimise">–</button><button type="button" data-dpw="full" aria-label="Full screen">⤢</button><button type="button" data-dpw="x" aria-label="Close">✕</button></div><div class="dpbody"></div>`;
   document.body.appendChild(w);const c=document.createElement('div');c.id='dpChip';c.hidden=true;c.setAttribute('role','button');c.tabIndex=0;document.body.appendChild(c);
   dpDrag(w.querySelector('.dpbar'),w,'x','y');dpDrag(c,c,'cx','cy',()=>{DP.ui.min=false;DP.ui.open=true;dpSave();dpShow()});
-  w.addEventListener('click',e=>{const b=e.target.closest('[data-dpw],[data-dpa],[data-dps],[data-dptrack],[data-dpstop]');if(!b)return;
+  w.addEventListener('click',e=>{const b=e.target.closest('[data-dpw],[data-dpa],[data-dps],[data-dptrack],[data-dpstop],[data-dpex]');if(!b)return;
+    if(b.dataset.dpex){DP.ui.upNext=b.dataset.dpex==='1';dpSave();delete DP.rows[DP.ui.asset];dpRender();dpTick(true);return}
     if(b.dataset.dpw==='min'){DP.ui.min=true;dpSave();dpShow()}else if(b.dataset.dpw==='x'){DP.ui.open=false;DP.ui.min=false;dpSave();dpShow()}else if(b.dataset.dpw==='full'){w.classList.toggle('full')}
     else if(b.dataset.dpa){DP.ui.asset=b.dataset.dpa;DP.ui.sel=1;dpSave();dpRender();dpTick(true)}else if(b.dataset.dps){DP.ui.sel=+b.dataset.dps;dpSave();dpRender()}
-    else if(b.dataset.dptrack){const x=dpPairs(DP.ui.asset)[DP.ui.sel];if(!x)return;const inr=dpINR(),cv=DP.cv[DP.ui.asset]||0.001,n=Math.max(1,Math.floor(DP.risk/(x.tot*cv*inr)));
-      DP.track={a:DP.ui.asset,kc:x.kc,kp:x.kp,sc:x.c.s,sp:x.p.s,tot:x.tot,n,cv,inr,at:Date.now(),settle:x.c.settle,said:{}};store.set('pt.dpTrack',DP.track);toast('info','Tracking the pair (paper)',`${DP.ui.asset} ${x.kc} C + ${x.kp} P at ${dpUSD(x.tot)}. You get a sound at 2× and at the time-stop.`,'',null,6000);dpRender()}
+    else if(b.dataset.dptrack){const A=DP.ui.asset,x=dpPairs(A)[DP.ui.sel];if(!x)return;const inr=dpINR(A),cv=DP.cv[A]||0.001,n=Math.max(dpUp(A)?(DP.lot[A]||1):1,dpUnits(A,x.tot));
+      DP.track={a:DP.ui.asset,kc:x.kc,kp:x.kp,sc:x.c.s,sp:x.p.s,tot:x.tot,n,cv,inr,at:Date.now(),settle:x.c.settle,said:{}};store.set('pt.dpTrack',DP.track);toast('info','Tracking the pair (paper)',`${DP.ui.asset} ${x.kc} C + ${x.kp} P at ${dpM(DP.ui.asset,x.tot)}. You get a sound at 2× and at the time-stop.`,'',null,6000);dpRender()}
     else if(b.dataset.dpstop){DP.track=null;store.set('pt.dpTrack',null);dpRender()}});
   w.addEventListener('change',e=>{if(e.target.id==='dpRisk'){DP.risk=Math.max(100,+e.target.value||5000);store.set('pt.dpRisk',DP.risk);dpRender()}});return w}
 function dpDrag(handle,el,kx,ky,onTap){let sx,sy,ox,oy,moved=false,id=null;
@@ -5608,14 +5656,14 @@ function dpChip(){const c=$('#dpChip');if(!c||c.hidden)return;const L=dpTrackLiv
 function dpRender(){const w=$('#dpWin');if(!w||w.hidden)return;if(document.activeElement&&document.activeElement.id==='dpRisk')return;const st=w.querySelector('.dpbody').scrollTop;w.querySelector('.dpbody').innerHTML=dpBody();w.querySelector('.dpbody').scrollTop=st;
   const at=DP.at[DP.ui.asset];w.querySelector('.dpupd').textContent=at?'updated '+Math.round((Date.now()-at)/1000)+'s ago':''}
 async function dpTick(force){if(DP.busy)return;const open=DP.ui.open&&!DP.ui.min,T=DP.track;if(!open&&!T)return;const want=new Set();if(open)want.add(DP.ui.asset);if(T)want.add(T.a);
-  DP.busy=true;try{for(const a of want){if(force||Date.now()-(DP.at[a]||0)>(open?9000:19000)){try{await dpLoad(a);DP.err=null}catch(e){DP.err='Could not load Delta options: '+(e.message||e)}}}
+  DP.busy=true;try{for(const a of want){if(force||Date.now()-(DP.at[a]||0)>(open?9000:19000)){try{await dpLoad(a);DP.err=null}catch(e){DP.err='Could not load options: '+(e.message||e)}}}
     if(T)await dpTrackCheck();dpRender();dpChip()}finally{DP.busy=false}}
 async function dpTrackCheck(){const T=DP.track;if(!T)return;const now=Date.now(),L=dpTrackLive();T.said=T.said||{};
-  if(L&&L.val>=2*T.tot&&!T.said.x2){T.said.x2=1;tone(SOUNDS.t2);toast('info',`🎯 ${T.a} pair reached 2×`,`Worth ${dpUSD(L.val)} vs ${dpUSD(T.tot)} paid → ${dpRs(L.pl)}. Plan: sell the winning leg.`,'',null,12000)}
-  const ts=T.settle-DPL*3600e3-3600e3;if(L&&now>=ts&&now<ts+20*60e3&&L.val<T.tot&&!T.said.ts){T.said.ts=1;tone(SOUNDS.info);toast('info',`⏰ ${T.a} pair time-stop`,`Still below cost (${dpUSD(L.val)} vs ${dpUSD(T.tot)}). Plan: sell both and keep what is left.`,'',null,12000)}
-  if(now>T.settle+3*60e3){let S=null;try{const c=await jget(`https://api.india.delta.exchange/v2/history/candles?resolution=1m&symbol=${DPX[T.a].perp}&start=${Math.floor((T.settle-DPL*3600e3)/1000)}&end=${Math.floor(T.settle/1000)}`);const v=(c.result||[]).map(x=>+x.close).filter(Boolean);if(v.length)S=v.reduce((s,x)=>s+x,0)/v.length}catch(e){}
-    if(S!=null){const pay=Math.max(0,S-T.kc)+Math.max(0,T.kp-S),pl=(pay-T.tot-(pay>0?dpFee(S,pay):0))*T.n*T.cv*T.inr;DP.log.unshift({a:T.a,kc:T.kc,kp:T.kp,tot:T.tot,pay:+pay.toFixed(2),pl:Math.round(pl),settle:T.settle,how:'settled ≈'+dpP(S)});store.set('pt.dpLog',DP.log.slice(0,100));
-      toast('info',`${T.a} pair settled`,`Average ≈ ${dpP(S)} → pair worth ${dpUSD(pay)} vs ${dpUSD(T.tot)} → ${pl>=0?'+':''}${dpRs(pl)}`,'',null,12000);DP.track=null}}
+  const M=v=>dpM(T.a,v);if(L&&L.val>=2*T.tot&&!T.said.x2){T.said.x2=1;tone(SOUNDS.t2);toast('info',`🎯 ${T.a} pair reached 2×`,`Worth ${M(L.val)} vs ${M(T.tot)} paid → ${dpRs(L.pl)}. Plan: sell the winning leg.`,'',null,12000)}
+  const ts=T.settle-DPL*3600e3-3600e3;if(L&&now>=ts&&now<ts+20*60e3&&L.val<T.tot&&!T.said.ts){T.said.ts=1;tone(SOUNDS.info);toast('info',`⏰ ${T.a} pair time-stop`,`Still below cost (${M(L.val)} vs ${M(T.tot)}). Plan: sell both and keep what is left.`,'',null,12000)}
+  if(now>T.settle+3*60e3){let S=null;if(dpUp(T.a)){const tw=await dpUpTwap(T.a,T.settle-DPL*3600e3,T.settle);if(tw&&tw.n>=20)S=tw.avg}else try{const c=await jget(`https://api.india.delta.exchange/v2/history/candles?resolution=1m&symbol=${DPX[T.a].perp}&start=${Math.floor((T.settle-DPL*3600e3)/1000)}&end=${Math.floor(T.settle/1000)}`);const v=(c.result||[]).map(x=>+x.close).filter(Boolean);if(v.length)S=v.reduce((s,x)=>s+x,0)/v.length}catch(e){}
+    if(S!=null){const pay=Math.max(0,S-T.kc)+Math.max(0,T.kp-S),pl=(pay-T.tot-(pay>0?dpFee(S,pay,T.a):0))*T.n*T.cv*T.inr;DP.log.unshift({a:T.a,kc:T.kc,kp:T.kp,tot:T.tot,pay:+pay.toFixed(2),pl:Math.round(pl),settle:T.settle,how:'settled ≈'+dpP(S)});store.set('pt.dpLog',DP.log.slice(0,100));
+      toast('info',`${T.a} pair settled`,`Average ≈ ${dpP(S)} → pair worth ${M(pay)} vs ${M(T.tot)} → ${pl>=0?'+':''}${dpRs(pl)}`,'',null,12000);DP.track=null}}
   store.set('pt.dpTrack',DP.track)}
 setInterval(()=>{if(!document.hidden)dpTick(false)},5000);
 document.addEventListener('click',e=>{if(e.target.closest('#dpBtn')){if(DP.ui.open&&!DP.ui.min){DP.ui.min=true}else{DP.ui.open=true;DP.ui.min=false}dpSave();dpShow()}});
@@ -5626,7 +5674,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#anzExp');if(b)e
 let booted=false;window.startApp=()=>{if(booted)return;booted=true;document.body.classList.remove('locked');boot();paneStart();setTimeout(backInit,1500)};
 window.appToast=(t,b,ms)=>{try{toast('info',t,b,'',null,ms||5000)}catch(e){}};
 </script>
-<script type="module" src="auth.js?v=21.19"></script>
+<script type="module" src="auth.js?v=21.21"></script>
 <script>
 // login background: drifting neural network with signal pulses, and a boot line. Stops as soon as you're signed in.
 (()=>{const cv=document.getElementById('lgNet');if(!cv)return;const g=cv.getContext('2d');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
