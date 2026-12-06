@@ -579,7 +579,9 @@ table.oi td.och:hover{color:var(--cyan)}
 .ar-b{flex:none;min-width:34px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:800 12px/1 var(--f-ui);cursor:pointer}
 #ariaX{border-color:rgba(255,80,110,.5);color:#ff8fa6}
 @media (prefers-reduced-motion:reduce){.aria-btn.live,.ariabar.listen .ar-av i,.ariabar.speak .ar-av img{animation:none}}
-.vollbl{position:absolute;left:8px;z-index:2;pointer-events:none;font:600 11px/1.3 var(--f-num);color:var(--text);background:color-mix(in srgb,var(--deep,#0b1122) 70%,transparent);padding:1px 6px;border-radius:6px}.vollbl span{color:var(--dim);font-weight:500}
+.vollbl{position:absolute;left:8px;z-index:2;pointer-events:none;font:500 11px/1.35 var(--f-ui);color:var(--text);background:color-mix(in srgb,var(--deep,#0b1122) 82%,transparent);border:1px solid var(--line);padding:3px 8px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.vollbl .vl1{display:flex;align-items:baseline;gap:7px;white-space:nowrap}.vollbl .vlk{font-weight:700;letter-spacing:.08em;font-size:9.5px;color:var(--dim)}.vollbl .vlt{font-size:10px;color:var(--dim)}
+.vollbl b{font:700 13px var(--f-num)}.vollbl .vlr{font-size:10px;font-weight:600;border:1px solid;border-radius:6px;padding:0 5px}.vollbl .vl2{font-size:10px;color:var(--dim);white-space:nowrap}
 .macdlbl{position:absolute;left:8px;right:84px;top:calc((100% - 30px) * .74);z-index:2;pointer-events:none;font:600 11px/1.3 var(--f-num);color:var(--dim);border-top:1px solid var(--line);padding-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .macdlbl[hidden]{display:none}.macdlbl b{color:var(--text);margin-right:6px}.macdlbl span{margin-right:8px}
 .og .mpi{width:44px;padding:3px 4px;margin-left:4px;font:600 12px var(--f-num);border-radius:6px;border:1px solid var(--line);background:var(--well);color:var(--text)}
@@ -1277,7 +1279,7 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.21</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.22</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1413,7 +1415,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.21 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.22 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div class="panel set">
@@ -2475,7 +2477,7 @@ function initChart(){
   const mL=chart.addLineSeries({priceScaleId:'macd',color:indCol('mL'),lineWidth:1.4,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
   const mS=chart.addLineSeries({priceScaleId:'macd',color:indCol('mS'),lineWidth:1.2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
   CH={chart,candle,vol,mH,mL,mS,divS:[],divs:[],k:{up,dn,text:css('--text'),stop:css('--stop'),t1:css('--t1'),t2:css('--t2')},e9:line('e9','EMA9'),e21:line('e21','EMA21'),vw:line('vw','VWAP','dash'),stU:line('stU','ST','st'),stD:line('stD','ST','st'),lines:[],show:{e9:1,e21:1,vw:1,st:1,vol:1,macd:1,...store.get('pt.ovl',{})}};
-  chart.subscribeCrosshairMove(q=>{if(!CH)return;CH.xhair=!!(q&&q.point&&q.logical!=null);volLabel(CH.xhair?Math.round(q.logical):undefined);if(CH.mc)macdLabel(CH.xhair?Math.max(0,Math.min(CH.mc.m.length-1,Math.round(q.logical))):undefined)});
+  chart.subscribeCrosshairMove(q=>{if(!CH)return;CH.xhair=!!(q&&q.point&&q.logical!=null);CH.volI=CH.xhair?Math.round(q.logical):null;volLabel(CH.volI);if(CH.mc)macdLabel(CH.xhair?Math.max(0,Math.min(CH.mc.m.length-1,Math.round(q.logical))):undefined)});
   if(!$('#macdLbl')){const l=document.createElement('div');l.id='macdLbl';l.className='macdlbl';document.querySelector('.chartbox').appendChild(l)}
   macdPanes();
   return true}
@@ -2521,7 +2523,7 @@ function drawChart(it,fit){const b=S.chart.bars;if(!CH||!b.length)return;const s
   CH.candle.setMarkers([...mk.values()].sort((a,c)=>a.time-c.time));
   drawLines(it);drRender();drLoop();
   if(fit)applyView()
-  S.chart.ind=ind;renderReadout(it);updTimer();volLabel()}
+  S.chart.ind=ind;renderReadout(it);updTimer();volLabel(CH&&CH.xhair?CH.volI:null)}
 // trade level lines: after T1 the stop sits on the entry price, so that line is labelled "SL = ENTRY" and drawn thicker
 function drawLines(it){if(!CH)return;try{drawSwingLines()}catch(e){}try{swxChartLines()}catch(e){}for(const pl of CH.lines)try{CH.candle.removePriceLine(pl)}catch(e){}CH.lines=[];const tr=actOf(it);CH.lineSig=tr?tr.id+tr.status:'';
   for(const a of PA)if(a.inst===it.def.id&&!a.done)CH.lines.push(CH.candle.createPriceLine({price:a.price,color:'#c49bff',lineWidth:1,lineStyle:1,axisLabelVisible:true,title:'🔔 ALERT'}));
@@ -2630,15 +2632,22 @@ function applyView(){if(!CH)return;const n=S.chart.bars.length;CH.applying=true;
 function fitChart(){store.set('pt.zoom',null);const V=store.get('pt.views',{});delete V[S.chart.loaded];store.set('pt.views',V);applyView();toast('info','Chart view reset','Zoom is back to the default 120 candles for this chart.','',null)}
 // live volume of the current (or touched) candle, with its size versus the last 20 candles
 function volLabel(i){let L=$('#volLbl');const box=document.querySelector('.chartbox');if(!CH||!box)return;if(!L){L=document.createElement('div');L.id='volLbl';L.className='vollbl';box.appendChild(L)}
-  const b=S.chart.bars;if(!CH.show.vol||!b.length){L.hidden=true;return}if(i==null||i<0||i>=b.length)i=b.length-1;const v=b[i].v||0;
-  if(!(v>0)&&!b.some(x=>x.v>0)){L.hidden=true;return}const prev=b.slice(Math.max(0,i-20),i).map(x=>x.v||0),avg=prev.length?prev.reduce((a,c)=>a+c,0)/prev.length:0;
-  const f=x=>x>=1e7?(x/1e7).toFixed(2)+' Cr':x>=1e5?(x/1e5).toFixed(2)+' L':x>=1e3?(x/1e3).toFixed(1)+'k':x>=10?Math.round(x).toString():x.toFixed(2);
-  L.hidden=false;L.style.top=`calc((100% - 30px) * ${CH.show.macd?0.6:0.84} - 18px)`;
-  L.innerHTML=`<b>Vol ${f(v)}</b>${avg>0?` <span style="color:var(${v>=avg*1.5?'--t1':'--dim'})">${(v/avg).toFixed(1)}× avg</span>`:''}${i<b.length-1?' <span>· touched candle</span>':' <span>· live</span>'}`}
+  const b=S.chart.bars;if(!CH.show.vol||!b.length||!b.some(x=>x.v>0)){L.hidden=true;return}
+  const hov=i!=null&&i>=0&&i<b.length;
+  // default = the last CLOSED candle (a new live candle starts at 0, which says nothing); touched candle while the finger/cursor is on the chart
+  if(!hov)i=b.length>1?b.length-2:0;
+  const x=b[i],v=x.v||0,prev=b.slice(Math.max(0,i-20),i).map(y=>y.v||0).filter(y=>y>0),avg=prev.length?prev.reduce((a,c)=>a+c,0)/prev.length:0,r=avg>0?v/avg:null;
+  const f=n=>n>=1e7?(n/1e7).toFixed(2)+' Cr':n>=1e5?(n/1e5).toFixed(2)+' L':n>=1e4?(n/1e3).toFixed(1)+'k':n>=100?Math.round(n).toLocaleString('en-IN'):n>=1?n.toFixed(1):n.toFixed(3);
+  const up=x.c>=x.o,lvl=r==null?'':r>=2?'Very high':r>=1.4?'High':r>=0.7?'Normal':'Low',lc=r==null?'':r>=1.4?'var(--t1)':r>=0.7?'var(--text)':'var(--dim)';
+  const tm=new Date((x.t+IST)*1000).toISOString().slice(S.chart.tf>=1440?0:11,S.chart.tf>=1440?10:16);
+  const live=b[b.length-1],lv=live.v||0;
+  L.hidden=false;L.style.top=`calc((100% - 30px) * ${CH.show.macd?0.6:0.84} - 38px)`;
+  L.innerHTML=`<div class="vl1"><span class="vlk">VOLUME</span><span class="vlt">${hov&&i===b.length-1?'live candle':tm+' candle'}</span><b style="color:var(${up?'--sbuy':'--ssell'})">${f(v)}</b>${r!=null?`<span class="vlr" style="color:${lc};border-color:${lc}">${r.toFixed(1)}× avg · ${lvl}</span>`:''}</div>
+    <div class="vl2">20-candle average ${avg>0?f(avg):'—'} · ${up?'buyers':'sellers'} won this candle${!hov?` · live so far ${f(lv)}`:''}</div>`}
 function chartTick(p,vol){if(!CH||!S.chart.bars.length)return;const it=chartInst();const b=S.chart.bars;
-  if(S.chart.tf>=1440){const x=b[b.length-1];x.h=Math.max(x.h,p);x.l=Math.min(x.l,p);x.c=p;x.v+=vol||0;try{CH.candle.update({time:x.t+IST,open:x.o,high:x.h,low:x.l,close:x.c})}catch(e){}volLabel();return}const S1=S.chart.tf*60;const bk=bucketOf(nowSec(),S1,offFor(isNse(it.def),S1));const last=b[b.length-1];
+  if(S.chart.tf>=1440){const x=b[b.length-1];x.h=Math.max(x.h,p);x.l=Math.min(x.l,p);x.c=p;x.v+=vol||0;try{CH.candle.update({time:x.t+IST,open:x.o,high:x.h,low:x.l,close:x.c})}catch(e){}volLabel(CH.xhair?CH.volI:null);return}const S1=S.chart.tf*60;const bk=bucketOf(nowSec(),S1,offFor(isNse(it.def),S1));const last=b[b.length-1];
   if(bk>last.t){b.push({t:bk,o:p,h:p,l:p,c:p,v:vol||0})}else if(bk===last.t){last.h=Math.max(last.h,p);last.l=Math.min(last.l,p);last.c=p;last.v+=vol||0}else return;
-  const x=b[b.length-1];try{CH.candle.update({time:x.t+IST,open:x.o,high:x.h,low:x.l,close:x.c})}catch(e){}updTimer();volLabel()}
+  const x=b[b.length-1];try{CH.candle.update({time:x.t+IST,open:x.o,high:x.h,low:x.l,close:x.c})}catch(e){}updTimer();volLabel(CH&&CH.xhair?CH.volI:null)}
 function renderChartHead(){const it=chartInst();const sel=$('#chSym');
   const list=WATCH.slice();if(it&&!list.find(w=>w.id===it.def.id))list.unshift(it.def);for(const d of (S.tmp||[]))if(!list.find(w=>w.id===d.id))list.push(d);
   sel.innerHTML=list.map(w=>`<option value="${esc(w.id)}" ${w.id===S.chart.id?'selected':''}>${esc(w.name)}${w.n50?' · NSE':''}</option>`).join('');
