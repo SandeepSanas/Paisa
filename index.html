@@ -579,6 +579,10 @@ table.oi td.och:hover{color:var(--cyan)}
 .ar-b{flex:none;min-width:34px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:800 12px/1 var(--f-ui);cursor:pointer}
 #ariaX{border-color:rgba(255,80,110,.5);color:#ff8fa6}
 @media (prefers-reduced-motion:reduce){.aria-btn.live,.ariabar.listen .ar-av i,.ariabar.speak .ar-av img{animation:none}}
+.fii{display:flex;flex-direction:column;gap:10px}.fii .label{text-transform:none;letter-spacing:0;font:500 12px/1.45 var(--f-ui);color:var(--dim)}.fiik .label{font-size:11px;font-weight:600}.fiik{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.fiik>div{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--raise)}
+.fiik b{font:700 17px var(--f-num)}.fiik small{color:var(--dim);font-size:11px}.fiir{padding:10px 12px;border-radius:10px;border:1px solid var(--line-hi);background:var(--raise)}.fiir.up{border-color:var(--sbuy)}.fiir.dn{border-color:var(--ssell)}
+.fiir>b{font:700 15px var(--f-ui)}.fiir ul{margin:6px 0;padding-left:18px;font-size:12.5px;line-height:1.45}.fiib{width:100%;height:70px}.fiit td,.fiit th{font-size:12px}
+.exg{margin:4px 0;padding:5px 8px;border-radius:8px;font:600 12px/1.35 var(--f-ui);background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.4)}.exg.ok{background:rgba(0,255,157,.08);border-color:rgba(0,255,157,.35)}.exg.dim{background:transparent;border-style:dashed;color:var(--dim);font-weight:500}
 .vollbl{position:absolute;left:8px;z-index:2;pointer-events:none;font:500 11px/1.35 var(--f-ui);color:var(--text);background:color-mix(in srgb,var(--deep,#0b1122) 82%,transparent);border:1px solid var(--line);padding:3px 8px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .vollbl .vl1{display:flex;align-items:baseline;gap:7px;white-space:nowrap}.vollbl .vlk{font-weight:700;letter-spacing:.08em;font-size:9.5px;color:var(--dim)}.vollbl .vlt{font-size:10px;color:var(--dim)}
 .vollbl b{font:700 13px var(--f-num)}.vollbl .vlr{font-size:10px;font-weight:600;border:1px solid;border-radius:6px;padding:0 5px}.vollbl .vl2{font-size:10px;color:var(--dim);white-space:nowrap}
@@ -1279,7 +1283,7 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.22</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.23</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1415,7 +1419,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.22 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.23 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div class="panel set">
@@ -2063,13 +2067,18 @@ function mergeBars(it,nb){const b=it.b1;if(!b.length){it.b1=nb;return}const idx=
 
 function trimBars(it){const cap=it.def.n50?1400:3000,b=it.b1;if(b.length>cap+200)b.splice(0,b.length-cap)}
 let PA=store.get('pt.palerts',[]);const savePA=()=>store.set('pt.palerts',PA);
+if(PA.some(a=>a.done)){PA=PA.filter(a=>!a.done);savePA()}
 function checkPA(it,prev,p){if(prev==null||!PA.length)return;for(const a of PA){if(a.inst!==it.def.id||a.done)continue;const crossed=a.dir>0?(prev<a.price&&p>=a.price):(prev>a.price&&p<=a.price);
-    if(crossed){a.done=Date.now();savePA();if(CFG.sound){unlockAudio();tone([[1175,.12],[1568,.12],[1175,.12],[1568,.22]])}vibe('t1');toast('warm',`Price alert · ${it.def.name}`,`Price ${a.dir>0?'rose above':'fell below'} ${fmtP(a.price)}`,`Now ${fmtP(p)}`,it.def.id,12000);
-      if(S.view==='chart'&&S.chart.id===it.def.id)drawLines(it);renderPA()}}}
+    if(crossed){a.done=Date.now();paFired(a,p);if(CFG.sound){unlockAudio();tone([[1175,.12],[1568,.12],[1175,.12],[1568,.22]])}vibe('t1');toast('warm',`Price alert · ${it.def.name}`,`Price ${a.dir>0?'rose above':'fell below'} ${fmtP(a.price)}`,`Now ${fmtP(p)}`,it.def.id,12000);
+      if(S.view==='chart'&&S.chart.id===it.def.id){drawLines(it);try{drRender()}catch(e){}}renderPA();renderPAall()}}}
+// a triggered alert removes itself at once (its line, the 🔔 on a drawn line, and the list entry) and goes to "Triggered today"
+function paFired(a,p){PA=PA.filter(x=>x.id!==a.id);savePA();const H=store.get('pt.paHist',[]).filter(x=>Date.now()-x.done<3*86400e3);H.unshift({...a,hit:p});store.set('pt.paHist',H.slice(0,50));
+  const all=DRAWS(),L=all[a.inst];if(L&&L.some(d=>d.al===a.id)){all[a.inst]=L.map(d=>d.al===a.id?{...d,al:null}:d);store.set('pt.draw',all)}}
+const paHistHTML=()=>{const H=store.get('pt.paHist',[]).filter(x=>Date.now()-x.done<86400e3);return H.length?`<div class="note" style="margin-top:6px"><b>Triggered today</b></div>`+H.map(a=>`<div><span>✓ ${esc(a.name)} ${a.dir>0?'rose above':'fell below'} <span class="num">${fmtP(a.price)}</span> at ${new Date(a.done+IST*1000).toISOString().slice(11,16)}</span></div>`).join(''):''};
 function renderPA(){const it=chartInst();const box=$('#paList');if(!box||!it)return;const mine=PA.filter(a=>a.inst===it.def.id);
-  box.innerHTML=mine.length?mine.map(a=>`<div><span>${a.dir>0?'▲ Above':'▼ Below'} <b class="num">${fmtP(a.price)}</b>${a.done?` · <span style="color:var(--t1)">triggered ${new Date(a.done+IST*1000).toISOString().slice(11,16)}</span>`:''}</span><button data-pa="${a.id}">Delete</button></div>`).join(''):'<span class="note">No alerts for this market yet.</span>';
+  box.innerHTML=(mine.length?mine.map(a=>`<div><span>${a.dir>0?'▲ Above':'▼ Below'} <b class="num">${fmtP(a.price)}</b></span><button data-pa="${a.id}">Delete</button></div>`).join(''):`<span class="note">No alerts for ${esc(it.def.name)} yet.</span>`);
   box.querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>{PA=PA.filter(x=>x.id!==b.dataset.pa);savePA();renderPA();if(CH)drawLines(it)})}
-function renderPAall(){const box=$('#paAll');if(!box)return;box.innerHTML=PA.length?PA.map(a=>`<div><span><b>${esc(a.name)}</b> ${a.dir>0?'▲ above':'▼ below'} <span class="num">${fmtP(a.price)}</span>${a.done?' · triggered':''}</span><button data-pa="${a.id}">Delete</button></div>`).join(''):'<span class="note">No price alerts yet.</span>';
+function renderPAall(){const box=$('#paAll');if(!box)return;box.innerHTML=(PA.length?PA.map(a=>`<div><span><b>${esc(a.name)}</b> ${a.dir>0?'▲ above':'▼ below'} <span class="num">${fmtP(a.price)}</span></span><button data-pa="${a.id}">Delete</button></div>`).join(''):'<span class="note">No price alerts waiting.</span>')+paHistHTML();
   box.querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>{PA=PA.filter(x=>x.id!==b.dataset.pa);savePA();renderPAall()})}
 function onPrice(it,p,vol,quiet){if(!(p>0))return;checkPA(it,it.price,p);const t=nowSec();const m=Math.floor(t/60)*60;const b=it.b1;const last=b[b.length-1];
   const sess=mktOpen(it.def);   // after 3:30 pm NSE publishes the official close: show it as the price, but don't paint it into a candle
@@ -2140,7 +2149,7 @@ function checkWicks(it,quiet){if(!it.active&&it.pend){const nowM=Math.floor(nowS
   for(const x of it.b1){if(x.t<from||x.t<=(tr.wickT||0)||x.t>=nowM)continue;tr.wickT=x.t;applyMove(it,x.h,x.l,quiet,x.o);if(!it.active)break}
   if(it.active)upsertLog(it.active)}
 function closeActive(it,status){const tr=it.active;if(!tr)return;tr.r=markR(tr,it.price);tr.status=status;tr.closedAt=nowSec();upsertLog(tr);it.lastClosed=tr;it.active=null}
-function upsertLog(tr){const row={okey:tr.okey||null,id:tr.id,src:tr.src,risk:tr.risk,odds:tr.odds,inst:tr.inst,name:tr.name,tf:tr.tf,strong:!!tr.strong,opt:tr.opt,ck:tr.ck||null,fillT:tr.fillT||null,lot:tr.lot||null,srv:!!tr.srv,side:tr.side,dist:tr.dist,closedAt:tr.closedAt,slCur:tr.slCur,entryT:tr.entryT,wickT:tr.wickT,bars:tr.bars,state:tr.state,score:tr.score,entry:tr.entry,sl:tr.sl,t1:tr.t1,t2:tr.t2,t:tr.t,status:tr.status,r:tr.r,bR:tr.bR,lk:tr.lk,recovered:!!tr.recovered};
+function upsertLog(tr){const row={okey:tr.okey||null,id:tr.id,src:tr.src,risk:tr.risk,odds:tr.odds,inst:tr.inst,name:tr.name,tf:tr.tf,strong:!!tr.strong,opt:tr.opt,ck:tr.ck||null,fillT:tr.fillT||null,lot:tr.lot||null,srv:!!tr.srv,side:tr.side,dist:tr.dist,closedAt:tr.closedAt,slCur:tr.slCur,entryT:tr.entryT,wickT:tr.wickT,bars:tr.bars,state:tr.state,score:tr.score,entry:tr.entry,sl:tr.sl,t1:tr.t1,t2:tr.t2,t:tr.t,status:tr.status,r:tr.r,bR:tr.bR,lk:tr.lk,recovered:!!tr.recovered,exAg:tr.exAg??null,exOpp:tr.exOpp||null,chop:tr.chop??null};
   const i=LOG.findIndex(x=>x.id===tr.id);if(i>=0)LOG[i]=row;else LOG.push(row);saveLog();if(S.view==='log')renderLog()}
 
 function rerunAll(){for(const it of S.inst.values()){it.active=null;it.lastClosed=null;engine(it,true);markDirty(it)}if(S.view==='chart')loadChart()}
@@ -2284,7 +2293,8 @@ function alertSignal(it,tr){if(S.view!=='scan'){S.unseen++;const d=$('#navDot');
   const rc=tr.risk;const sz=rc&&rc.qty!=null?` · ${rc.verdict} ${rc.qty} ${rc.unit}`:rc?` · ${rc.verdict}`:'';
   toast(st,`${STATES[st][0]} · ${it.def.name}`,`E ${fmtP(tr.entry)} · SL ${fmtP(tr.sl)}`,`T1 ${fmtP(tr.t1)}${sz}`,it.def.id,8000);if(!rc||rc.verdict==='PASS')mascot(tr.side,`${STATES[st][0]} · ${it.def.name}`)}
 function alertSetup(it,p){if(!CFG.alerts||sigOff(it.def))return;const up=p.side>0;tone(SOUNDS.info);ariaAlert(it,p,true);
-  toast(up?'setupb':'setups',`${up?'BUY':'SELL'} SETUP · ${it.def.name}`,`${up?'Buy':'Sell'} at ${fmtP(p.lim)} if price ${up?'dips':'bounces'} · until ${istT(p.until*1000)}`,`SL ${fmtP(p.sl)} · T1 ${fmtP(p.t1)} · T2 ${fmtP(p.t2)}`,it.def.id,9000)}
+  const g=exAgainst(it.def.id,p.side,p.t);
+  toast(up?'setupb':'setups',`${up?'BUY':'SELL'} SETUP · ${it.def.name}${g?' · ⚠ against exhaustion':''}`,`${up?'Buy':'Sell'} at ${fmtP(p.lim)} if price ${up?'dips':'bounces'} · until ${istT(p.until*1000)}${g?` · ${g.q.s>0?'accumulation':'distribution'} ${g.kind==='forming'?'forming':g.ago+' min ago'} — data says skip`:''}`,`SL ${fmtP(p.sl)} · T1 ${fmtP(p.t1)} · T2 ${fmtP(p.t2)}`,it.def.id,9000)}
 function alertOutcome(it,tr){const k=tr.status;const msg={t1:'Target 1 reached. Stop moved to entry.',t2:'Target 2 reached. Trade complete.',stop:'Stop loss hit.',be:'Back to entry after T1. Closed at breakeven.'}[k];if(!msg||!CFG.alerts||sigOff(it.def))return;
   if(k==='t1'||k==='t2'){celebrate(k,it.def.name,tr)}else tone(SOUNDS[k]||SOUNDS.info);
   vibe(k==='be'?'info':k);toast(k,`${STATES[k][0]} · ${it.def.name}`,msg,tr.r!=null?fmtR(tr.r):'',it.def.id)}
@@ -2384,7 +2394,7 @@ function renderCard(it){if(it.def.opt)return;const grid=$('#grid');let el=docume
   el.innerHTML=`<div class="row"><button class="favb${fv?' on':''}" data-fav="1" aria-pressed="${fv}" title="${fv?'Remove from':'Add to'} favourites">${fv?'★':'☆'}</button><span class="nm" title="${esc(it.def.name)}">${esc(it.def.name)}</span><span class="pill${['sbuy','ssell','buy','sell','setupb','setups'].includes(cs.k)?' fill':''}${(cs.tr&&it.active===cs.tr&&isFresh(cs.tr))||cs.pend?' blink':''}">${label}</span><button class="sigt ${sigOff(it.def)?'':'on'}" data-sig="1" aria-pressed="${!sigOff(it.def)}" title="Signals for this market on/off"><i></i>${sigOff(it.def)?'OFF':'ON'}</button></div>
    <div class="row"><span class="px num ${it.dir>0?'fu':it.dir<0?'fd':''}">${fmtP(it.price)}</span>${ch!=null?`<span class="chg ${ch>=0?'up':'dn'}">${ch>=0?'+':''}${ch.toFixed(2)}%</span>`:''}${ptsBadge(it,cs)}
    <span class="stars" title="Signal strength">${[0,1,2,3,4].map(i=>`<i class="${i<stars?'on':''}"></i>`).join('')}</span></div>
-   <canvas class="spark" height="36"></canvas>${lv}${typeof lvSetup!=='undefined'&&cs.pend?lvSetup:''}${prep}${checks}
+   <canvas class="spark" height="36"></canvas>${lv}${typeof lvSetup!=='undefined'&&cs.pend?lvSetup:''}${exGuardHTML(it,cs)}${prep}${checks}
    <div class="foot"><span class="src">${it.def.src==='delta'?'DELTA':it.def.src==='upstox'?'UPSTOX':'FINNHUB'}</span>${srvCovers(it.def)?'<span class="src shr" title="Signals from the shared TradeBot server: the same trade on every device">SHARED</span>':''}${bt}${weak}${ush}${evTagHTML(it)}<span class="ago">${ago==null?'':ago<3?'live':ago+'s ago'}</span></div>`;
   it.dir=0;drawSpark(el.querySelector('canvas'),it,col)}
 
@@ -2494,7 +2504,7 @@ function updTimer(){renderSigBox();const el=$('#chTimer');if(!el)return;const b=
   el.hidden=false;const tfl=tfLbl(S.chart.tf);el.innerHTML=`<i style="background:${last.c>=last.o?CH.k.up:CH.k.dn}"></i>${tfl} candle closes in <b>${txt}</b>`}
 function chartInst(){if(!S.chart.id||!S.inst.has(S.chart.id))S.chart.id=WATCH[0]&&WATCH[0].id;return S.inst.get(S.chart.id)}
 let chartReq=0;
-async function loadChart(soft){const it=chartInst();renderChartHead();if(!it||!ensureChart())return;const tf=S.chart.tf;const my=++chartReq;
+async function loadChart(soft){const it=chartInst();renderChartHead();if(!soft){const pb=$('#paBox');if(pb&&!pb.hidden)renderPA()}if(!it||!ensureChart())return;const tf=S.chart.tf;const my=++chartReq;
   if(!soft){$('#chMsg').hidden=false;$('#chMsg').textContent='Loading chart…';S.chart.bars=[];for(const s of [CH.candle,CH.vol,CH.e9,CH.e21,CH.vw,CH.stU,CH.stD])s.setData([]);CH.candle.setMarkers([]);for(const pl of CH.lines)CH.candle.removePriceLine(pl);CH.lines=[]}
   try{let bars;const d=it.def;
     if(d.src==='delta')bars=await deltaCandles(d.sym,tf,tf>=15?1500:1200);
@@ -4965,7 +4975,29 @@ function exScan(){if(ADM().exw===false)return;const now=nowSec();
           toast(x.s>0?'buy':'sell',`${x.s>0?'🟢 ACCUMULATION TIME':'🔴 DISTRIBUTION TIME'} · ${nm}`,`${x.s>0?'Selling looks exhausted':'Buying looks exhausted'}: RSI reached ${x.rx.toFixed(0)}, MACD stretched${x.div?', divergence ✓':''}. Reversal candle closed. Stop ${fmtP(x.stop)}. Heads-up only — about 4 in 10 work.`,'',id,9000);
           try{tone(x.s>0?SOUNDS.buy:SOUNDS.sell)}catch(e){}}}}
     else if(old&&now-old.t>1800)delete EXW.st[id]}
-  exEval();if(S.view==='chart')exBadge()}
+  exEval();try{exTagTrades()}catch(e){}if(S.view==='chart')exBadge()}
+/* EXHAUSTION GUARD: your data (Nov–Dec) — NSE signals that came within 1 hour AFTER an opposite accumulation/distribution
+   alert averaged −0.14R, the rest +0.14R. Such signals are marked "skip"; both kinds are paper-tracked (exAg) so we can prove it.
+   BOOK-PROFIT: an opposite alert during an open trade → "book profit" (history test: +0.55R → +0.71R if you exit there). */
+function exAgainst(id,side,tSec){if(!id||!side)return null;const t=(tSec||nowSec())*1000;
+  const q=EXW.rec.filter(r=>r.m===id&&r.s===-side&&t-r.t>=0&&t-r.t<=3600e3).sort((a,b)=>b.t-a.t)[0];if(q)return {q,ago:Math.round((t-q.t)/60000),kind:'fired'};
+  const st=EXW.st[id];if(st&&st.s===-side&&nowSec()-st.t<=1800&&!(tSec&&tSec<nowSec()-1800))return {q:st,ago:0,kind:st.stage==='trigger'?'fired':'forming'};return null}
+function exGuardHTML(it,cs){const tr=cs&&cs.tr,p=cs&&cs.pend,side=tr?tr.side:p?p.side:0;if(!side)return '';
+  const g=exAgainst(it.def.id,side,tr?(tr.fillT||tr.t):p.t),out=[];
+  if(g){const w=g.q.s>0?'accumulation (selling exhausted)':'distribution (buying exhausted)';
+    out.push(`<div class="exg">⚠ <b>Against ${w}</b> ${g.kind==='forming'?'forming now':g.ago<=1?'just now':g.ago+' min before'} — ${tr?'consider a smaller size or an early exit':'past data says skip this one'}.</div>`)}
+  if(tr&&tr.exOpp)out.push(`<div class="exg ok">💰 Opposite ${tr.side>0?'distribution':'accumulation'} fired at ${fmtP(tr.exOpp.p)} (${tr.exOpp.r>=0?'+':''}${tr.exOpp.r.toFixed(2)}R) — book profit was suggested.</div>`);
+  const c=(tr&&tr.ck)||(p&&p.ck)||null;if(c&&c.adx===false)out.push(`<div class="exg dim">〰 Weak trend (low ADX) — choppy markets trap trend signals.</div>`);
+  return out.join('')}
+// tag every trade once (paper split) and suggest booking profit when the opposite alert fires during it
+function exTagTrades(){let ch=false;for(const it of S.inst.values()){const tr=actOf(it);if(!tr||!tr.side||tr.done)continue;
+  if(tr.exAg==null){const g=exAgainst(it.def.id,tr.side,tr.fillT||tr.t);tr.exAg=g&&g.kind!=='forming'?1:0;tr.chop=tr.ck&&tr.ck.adx===false?1:0;try{upsertLog(tr)}catch(e){}ch=true}
+  if(!tr.exOpp&&['open','t1'].includes(tr.status)){const q=EXW.rec.find(r=>r.m===it.def.id&&r.s===-tr.side&&r.t>=((tr.fillT||tr.t)*1000)&&Date.now()-r.t<15*60e3);
+    if(q&&tr.dist>0){const r=+(((q.p-tr.entry)*tr.side)/tr.dist).toFixed(2);tr.exOpp={t:q.t,p:q.p,r};try{upsertLog(tr)}catch(e){}ch=true;
+      if(r>0&&CFG.exAlert!==false){try{tone(SOUNDS.t1)}catch(e){}toast('info',`💰 Book profit? · ${it.def.name.split(' · ')[0]}`,`Your ${tr.side>0?'BUY':'SELL'} is ${r>=0?'+':''}${r.toFixed(2)}R and ${tr.side>0?'distribution (buying exhausted)':'accumulation (selling exhausted)'} just fired. History: exiting here did better (+0.71R vs +0.55R).`,'',it.def.id,12000)}}}}
+  if(ch)try{for(const it of S.inst.values())if(actOf(it))markDirty(it)}catch(e){}}
+function exGuardStats(){const L=(typeof LOG!=='undefined'?LOG:[]).filter(x=>x.r!=null&&x.exAg!=null&&x.status!=='open');const f=a=>a.length?`${a.length} · avg ${(a.reduce((s,x)=>s+x.r,0)/a.length).toFixed(2)}R`:'—';
+  const ex=L.filter(x=>x.exOpp);return {ag:f(L.filter(x=>x.exAg===1)),ok:f(L.filter(x=>x.exAg===0)),bp:ex.length?`${ex.length} · actual ${(ex.reduce((s,x)=>s+x.r,0)/ex.length).toFixed(2)}R vs exit-at-alert ${(ex.reduce((s,x)=>s+x.exOpp.r,0)/ex.length).toFixed(2)}R`:'—'}}
 function exPxAt(id,tms){const it=S.inst.get(id),b=it&&it.b1;if(!b||!b.length||b[b.length-1].t*1000<tms)return null;const s=Math.floor(tms/1000);const x=b.find(q=>q.t>=s-59);return x?x.c:null}
 function exEval(){let ch=false;for(const q of EXW.rec){for(const m of [15,30,60]){const k='r'+m;if(q[k]!=null||Date.now()<q.t+m*60000)continue;const px=exPxAt(q.m,q.t+m*60000);
     if(px==null){if(Date.now()>q.t+m*60000+6*3600000){q[k]='x';ch=true}continue}q[k]=+(((px-q.p)*q.s)/q.d).toFixed(2);ch=true}
@@ -4983,7 +5015,7 @@ function exBadge(){const box=document.querySelector('.chartbox');if(!box)return;
    <div class="exG"><span>RSI ${up?'≤25':'≥75'}</span><b>${x.rx.toFixed(0)} ${ok(true)}</b><span>MACD stretched</span><b>${x.gap.toFixed(1)}×ATR ${ok(true)}</b><span>Histogram fading</span><b>${ok(x.fade)}</b><span>MACD slowing / turning</span><b>${ok(x.slow)}</b>
    <span>Volume drying</span><b>${ok(x.volOk)}</b><span>MACD divergence</span><b>${ok(x.div)}</b><span>Reversal candle</span><b>${ok(x.cand)}</b>
    <span>Stop</span><b>${fmtP(x.stop)}</b><span>1st target (EMA21)</span><b>${fmtP(x.tgt)}</b></div>
-   <div class="exR">Live record · this market: <b>30 min ${pc(me.r30)}</b> · all markets: <b>30 min ${pc(all.r30)}</b>${all.stop!=null?` · stop hit ${Math.round(all.stop*100)}%`:''}<br>History test: about 4 in 10 bounce 1R. Heads-up, not a signal.</div>`;
+   <div class="exR">Live record · this market: <b>30 min ${pc(me.r30)}</b> · all markets: <b>30 min ${pc(all.r30)}</b>${all.stop!=null?` · stop hit ${Math.round(all.stop*100)}%`:''}<br>History test: about 4 in 10 bounce 1R. Heads-up, not a signal.${(()=>{const g=exGuardStats();return `<br>TradeBot signals against an alert: <b>${g.ag}</b> · others <b>${g.ok}</b>${g.bp!=='—'?` · book-profit: ${g.bp}`:''}`})()}</div>`;
   el.querySelector('[data-exx]').onclick=e=>{e.stopPropagation();store.set('pt.exHide',x.t);el.hidden=true};
   const pos=store.get('pt.expos',null);if(pos&&!EXW.drag){const bb=box.getBoundingClientRect();el.style.left=Math.max(0,Math.min(bb.width-el.offsetWidth,pos.x*bb.width))+'px';el.style.top=Math.max(0,Math.min(bb.height-el.offsetHeight,pos.y*bb.height))+'px';el.style.right='auto'}}
 function exDrag(el){let st=null;el.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;st={x:e.clientX,y:e.clientY,l:el.offsetLeft,t:el.offsetTop};try{el.setPointerCapture(e.pointerId)}catch(x){}});
@@ -5218,7 +5250,7 @@ function renderSrvMsg(){const el=$('#sSrvMsg');if(!el)return;$('#sFut').checked=
   const age=Math.round((Date.now()-f.upd)/60000);const names=(f.cover||[]).map(id=>{const it=S.inst.get(id);return it?it.def.name:null}).filter(Boolean);
   el.textContent=srvLive()?`On: ${f.cfg.tf}-minute, ${f.cfg.strict}. Same trade on every device for ${names.join(', ')}. Other markets and NIFTY 50 stocks use this device. Updated ${age<1?'just now':age+' min ago'}.`:`The server has not updated for ${age} minutes, so this device is making its own signals for now.`}
 /* ================= NEWS, DATA, CALENDAR, RISK (from the Paisa server) ================= */
-const NW={tab:'head',mk:'all',imp:false,nse:'all',seenMove:+(store.get('pt.nwSeen',0))||0,rt:0};
+const NW={tab:'head',mk:'all',imp:false,nse:'all',seenMove:(v=>typeof v==='number'?v:0)(store.get('pt.nwSeen',0)),rt:0};
 const FD=()=>window.FEED||{};
 const EV_BEFORE=10*60000,EV_AFTER=15*60000;
 const istT=ms=>new Date(ms).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'});
@@ -5234,9 +5266,48 @@ function evSoon(d){const c=FD().calendar;if(!c||!c.items)return null;const mk=ev
 const evShort=e=>({CPI:'CPI',NFP:'JOBS',FOMC:'FED',RBI:'RBI',EIA:'EIA'}[e.key]||e.key);
 function evTagHTML(it){const b=evBlock(it.def);if(b)return `<span class="tag" style="color:#ffb84d" title="New signals paused around ${esc(b.name)} (${istT(b.t)})">PAUSED · ${evShort(b)}</span>`;
   const s=evSoon(it.def);return s?`<span class="tag" title="${esc(s.name)} at ${istT(s.t)}">${evShort(s)} ${inTx(s.t).replace('in ','IN ')}</span>`:''}
-function nwTabs(){const T=[['head','Headlines'],['data','Data'],['cal','Calendar'],['risk','Risk'],['nse','NSE']];
+function nwTabs(){const T=[['head','Headlines'],['data','Data'],['cal','Calendar'],['fii','FII/DII'],['risk','Risk'],['nse','NSE']];
   $('#nwTabs').innerHTML=T.map(([k,n])=>`<button class="${NW.tab===k?'on':''}" data-t="${k}">${n}</button>`).join('');
   $('#nwTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{NW.tab=b.dataset.t;renderNews()})}
+/* ---------- FII / DII: cash flows (₹ crore, NSE provisional) + FII index-futures positioning, with an honest "did it work?" check ---------- */
+const fiiLong=h=>h&&h.futL!=null&&h.futL+h.futS>0?h.futL/(h.futL+h.futS)*100:null;
+const fiiCr=v=>v==null?'—':(v<0?'−':'+')+'₹'+Math.abs(Math.round(v)).toLocaleString('en-IN')+' Cr';
+// the read for day i (newest first), using only data up to that day: +1 lean up, −1 lean down, 0 mixed
+function fiiLean(H,i){const w=H.slice(i,i+5),fn5=w.reduce((s,x)=>s+(x.fn||0),0),dn5=w.reduce((s,x)=>s+(x.dn||0),0),L0=fiiLong(H[i]),L3=fiiLong(H[i+3]);let sc=0;const why=[];
+  if(w.some(x=>x.fn!=null)){if(fn5>1500){sc++;why.push(`FIIs net buyers ${fiiCr(fn5)} in 5 days`)}else if(fn5<-1500){sc--;why.push(`FIIs net sellers ${fiiCr(fn5)} in 5 days`)}
+    if(fn5<-1500&&dn5>-fn5){sc+=0.5;why.push(`DIIs bought more (${fiiCr(dn5)}) — absorbing FII selling`)}}
+  if(L0!=null&&L3!=null){const d=L0-L3;if(d>=5){sc++;why.push(`FII futures long% rising ${L3.toFixed(0)}→${L0.toFixed(0)}%`)}else if(d<=-5){sc--;why.push(`FII futures long% falling ${L3.toFixed(0)}→${L0.toFixed(0)}%`)}}
+  if(L0!=null){if(L0<=20)why.push(`FIIs very short (${L0.toFixed(0)}% long) — short-covering rallies can be sharp`);else if(L0>=70)why.push(`FIIs heavily long (${L0.toFixed(0)}%) — room for profit-taking`)}
+  return {sc,dir:sc>=1?1:sc<=-1?-1:0,why}}
+function fiiCheck(H){let n1=0,w1=0,n5=0,w5=0;for(let i=1;i<H.length-5;i++){const L=fiiLean(H,i);if(!L.dir||H[i].n==null)continue;
+    if(H[i-1].n!=null){n1++;if(Math.sign(H[i-1].n-H[i].n)===L.dir)w1++}if(i>=5&&H[i-5].n!=null){n5++;if(Math.sign(H[i-5].n-H[i].n)===L.dir)w5++}}
+  return {n1,w1,n5,w5}}
+function fiiHTML(){const f=FD().fii;if(!f)return noServer();const H=(f.hist||[]).slice().sort((a,b)=>a.d<b.d?1:-1);
+  if(!H.length)return `<div class="nwempty"><b>Collecting FII / DII data.</b><br>The server fetches NSE's figures each evening (cash ~6–7 pm, positions ~7–8 pm) and back-fills the last 3 months over the next few hours.</div>`;
+  const P=NW.fiiP||'d',x=H.find(h=>h.fn!=null)||H[0],xp=H.find(h=>h.futL!=null),L0=fiiLong(xp),Lp=fiiLong(H.filter(h=>h.futL!=null)[1]);
+  const lean=fiiLean(H,0),ck=fiiCheck(H),pc=(w,n)=>n?Math.round(100*w/n)+'%':'—';
+  // period rows
+  const key=h=>{if(P==='d')return h.d;const dt=new Date(h.d+'T00:00:00Z');if(P==='m')return h.d.slice(0,7);const day=(dt.getUTCDay()+6)%7;return new Date(dt-day*864e5).toISOString().slice(0,10)};
+  const G=new Map();for(const h of H){const k=key(h);const g=G.get(k)||{k,fn:0,dn:0,c:0,last:null,first:null,n0:null,n1:null};if(h.fn!=null){g.fn+=h.fn;g.dn+=h.dn||0;g.c++}
+    if(!g.last&&h.futL!=null)g.last=h;if(h.futL!=null)g.first=h;if(g.n1==null&&h.n!=null)g.n1=h.n;if(h.n!=null)g.n0=h.n;G.set(k,g)}
+  const rows=[...G.values()].slice(0,P==='d'?12:P==='w'?10:6).map(g=>{const lg=fiiLong(g.last),ch=g.n0&&g.n1&&P!=='d'?(g.n1/g.n0-1)*100:null;
+    const lbl=P==='d'?new Date(g.k+'T00:00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'short',weekday:'short',timeZone:'UTC'}):P==='w'?'Week of '+new Date(g.k+'T00:00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'UTC'}):new Date(g.k+'-01T00:00:00Z').toLocaleDateString('en-IN',{month:'long',year:'numeric',timeZone:'UTC'});
+    return `<tr><td>${lbl}</td><td class="${g.fn>=0?'ecup':'ecdn'}">${g.c?fiiCr(g.fn):'—'}</td><td class="${g.dn>=0?'ecup':'ecdn'}">${g.c?fiiCr(g.dn):'—'}</td><td>${lg!=null?lg.toFixed(0)+'%':'—'}</td><td>${P==='d'?(g.n1!=null?Math.round(g.n1).toLocaleString('en-IN'):'—'):ch!=null?`<span class="${ch>=0?'ecup':'ecdn'}">${ch>=0?'+':''}${ch.toFixed(1)}%</span>`:'—'}</td></tr>`}).join('');
+  // 30-day bars of FII net cash
+  const B=H.filter(h=>h.fn!=null).slice(0,30).reverse(),mx=Math.max(1,...B.map(h=>Math.abs(h.fn))),W=300,Hh=70;
+  const bars=B.map((h,i)=>{const bw=W/Math.max(B.length,1),y=Hh/2,hh=Math.abs(h.fn)/mx*(Hh/2-2);return `<rect x="${(i*bw+1).toFixed(1)}" y="${(h.fn>=0?y-hh:y).toFixed(1)}" width="${Math.max(1,bw-2).toFixed(1)}" height="${hh.toFixed(1)}" fill="var(${h.fn>=0?'--sbuy':'--ssell'})"/>`}).join('');
+  const read=lean.dir>0?'Leans UP':lean.dir<0?'Leans DOWN':'Mixed — no clear lean',rel=ck.n1>=30&&ck.w1/ck.n1>=0.56;
+  return `<div class="fii">
+    <div class="fiik"><div><span class="label">FII cash · ${esc(x.d)}</span><b class="${(x.fn||0)>=0?'ecup':'ecdn'}">${fiiCr(x.fn)}</b><small>buy ${fiiCr(x.fb).slice(1)} · sell ${fiiCr(x.fs).slice(1)}</small></div>
+      <div><span class="label">DII cash</span><b class="${(x.dn||0)>=0?'ecup':'ecdn'}">${fiiCr(x.dn)}</b><small>buy ${fiiCr(x.db).slice(1)} · sell ${fiiCr(x.ds).slice(1)}</small></div>
+      <div><span class="label">FII index futures · ${esc(xp?xp.d:'')}</span><b>${L0!=null?L0.toFixed(0)+'% long':'—'}</b><small>${Lp!=null&&L0!=null?`${L0-Lp>=0?'+':''}${(L0-Lp).toFixed(1)} pts vs day before`:''}</small></div>
+      <div><span class="label">FII index options</span><b>${xp?`calls ${(xp.ceL-xp.ceS>=0?'+':'')}${Math.round((xp.ceL-xp.ceS)/1000)}k`:'—'}</b><small>${xp?`puts ${(xp.peL-xp.peS>=0?'+':'')}${Math.round((xp.peL-xp.peS)/1000)}k contracts (long − short)`:''}</small></div></div>
+    <div class="fiir ${lean.dir>0?'up':lean.dir<0?'dn':''}"><b>${read}</b>${lean.why.length?`<ul>${lean.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
+      <div class="label">How reliable has this read been? Next day: right <b>${ck.w1} of ${ck.n1}</b> (${pc(ck.w1,ck.n1)}) · next 5 days: <b>${ck.w5} of ${ck.n5}</b> (${pc(ck.w5,ck.n5)}). A coin flip is 50%. ${ck.n1<30?'Too few days yet to trust it.':rel?'Some edge — use it as context next to your signals.':'No real edge so far — treat it as background, not a signal.'}</div></div>
+    <div class="label">FII net cash, last ${B.length} days (green = bought, red = sold)</div><svg viewBox="0 0 ${W} ${Hh}" class="fiib" preserveAspectRatio="none"><line x1="0" x2="${W}" y1="${Hh/2}" y2="${Hh/2}" stroke="var(--line)"/>${bars}</svg>
+    <div class="seg fiip">${[['d','Daily'],['w','Weekly'],['m','Monthly']].map(([k,n])=>`<button class="${P===k?'on':''}" data-fiip="${k}">${n}</button>`).join('')}</div>
+    <table class="ecsc fiit"><thead><tr><th>${P==='d'?'Day':P==='w'?'Week':'Month'}</th><th>FII cash</th><th>DII cash</th><th>FII fut long</th><th>${P==='d'?'NIFTY':'NIFTY change'}</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="label ecnote">Source: NSE (cash = provisional figures, ~6–7 pm; positions = participant-wise open interest, ~7–8 pm). NSE publishes FII / DII data once a day — there is no hourly figure. "FII fut long" = FIIs' long index futures ÷ (long + short).</div></div>`}
 function noServer(){return `<div class="nwempty"><b>Waiting for the TradeBot server.</b><br>${FD().err?`Firestore said: ${esc(FD().err)}. If it says permission, publish the new Firestore rules.`:'News, data and risk appear here once the server is deployed (see the setup steps). It updates every minute.'}</div>`}
 function mvHTML(x){const col=x.dir>0?'--sbuy':'--ssell';
   return `<div class="mv" style="--sc:var(${col})"><div class="hd"><b>${esc(x.name)}</b><b class="big">${x.pct>0?'+':''}${x.pct.toFixed(2)}%</b><span class="label">in ${esc(x.win)}</span><span class="spacer"></span><span class="label">${istT(x.t)} · ${agoTx(x.t)}</span></div>
@@ -5316,7 +5387,8 @@ function nseHTML(){const n=FD().nse;if(!n)return `<div class="nwempty">${FD().ne
   const items=(n.items||[]).filter(x=>NW.nse==='all'||(NW.nse==='n50'?x.n50:x.res)).slice(0,80);
   return `<div class="nwbar">${ch.map(([k,t])=>`<button class="chip ${NW.nse===k?'on':''}" data-nse="${k}">${t}</button>`).join('')}</div>`+(items.length?`<div class="nwl">${items.map(x=>`<a class="nwr ${x.n50&&x.res?'i3':''}" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="tm">${istT(x.t)}<small>${agoTx(x.t)}</small></span><span><span class="tt">${esc(x.co)}</span><span class="mt"><span>${esc(x.text)}</span>${x.res?'<span class="mtag imp3">Results</span>':''}${x.n50?'<span class="mtag">NIFTY 50</span>':''}</span></span></a>`).join('')}</div>`:'<div class="nwempty">Nothing for this filter in the last 3 days.</div>')}
 function renderNews(){if(S.view!=='news')return;nwTabs();const f=FD();const b=$('#nwBody');
-  b.innerHTML=NW.tab==='head'?headHTML():NW.tab==='data'?dataHTML():NW.tab==='cal'?calHTML():NW.tab==='risk'?riskHTML2():nseHTML();
+  b.innerHTML=NW.tab==='head'?headHTML():NW.tab==='data'?dataHTML():NW.tab==='cal'?calHTML():NW.tab==='fii'?fiiHTML():NW.tab==='risk'?riskHTML2():nseHTML();
+  b.querySelectorAll('[data-fiip]').forEach(x=>x.onclick=()=>{NW.fiiP=x.dataset.fiip;renderNews()});
   b.querySelectorAll('[data-mk]').forEach(x=>x.onclick=()=>{NW.mk=x.dataset.mk;renderNews()});
   b.querySelectorAll('[data-imp]').forEach(x=>x.onclick=()=>{NW.imp=!NW.imp;renderNews()});
   b.querySelectorAll('[data-blink]').forEach(x=>x.onclick=()=>{CFG.nwBlink=CFG.nwBlink===false;saveCfg();renderNews()});
@@ -5447,18 +5519,27 @@ if(PANE){toast=function(){};tone=function(){};vibe=function(){}}   // windows in
 const NWF_BIG=/\b(soar|surge|plunge|crash|tumble|jump|sink|slump|rall(?:y|ies|ied)|tank|skyrocket|nosedive|spike|slide|drop|fall|fell)\w*\b[^.]{0,50}?\d[\d,.]*\s?(%|pts|points|per ?cent)/i;
 const NWF_SHOCK=/\b(rate (hike|cut|decision)|hikes? rates?|cuts? rates?|emergency|circuit (breaker|filter)|trading halt\w*|halted|war|missile|airstrike|invasion|ceasefire|default|bankrupt\w*|reinstat\w*|resign\w*|ousted|steps? down|budget|repo rate)\b/i;
 const NWF={open:false,heard:new Set(store.get('pt.nwHeard',[]))};
-const nwfSeen=()=>new Set(store.get('pt.nwSeen',[]));
-const nwfIs=x=>x&&(x.flash||((x.imp||0)>=3&&(NWF_BIG.test(x.title||'')||NWF_SHOCK.test(x.title||''))));
+// own key: 'pt.nwSeen' is also used by the News tab for a timestamp — sharing it broke the flash pop-up (a number is not a list)
+if(!store.get('pt.nwfSeen',null)){const o=store.get('pt.nwSeen',null);store.set('pt.nwfSeen',Array.isArray(o)?o:[])}
+const nwfSeen=()=>{const v=store.get('pt.nwfSeen',[]);return new Set(Array.isArray(v)?v:[])};
+// strong words count even without a number ("Bitcoin crashes", "Sensex tanks"); shocks: wars, attacks, central-bank surprises, halts
+const NWF_STRONG=/\b(crash\w*|plung\w*|plummet\w*|soar\w*|skyrocket\w*|nosedive\w*|tank(s|ed|ing)?|rout\w*|sell-?off|meltdown|freefall|bloodbath|record (high|low)|all-time high|lifetime high|biggest (fall|drop|gain|jump|rally))\b/i;
+const NWF_SHOCK2=/\b(attack\w*|explosion|blast|strikes? on|sanction\w*|tariff\w*|fed (cuts?|hikes?|holds?|surprise\w*)|rbi (cuts?|hikes?|holds?)|black swan|liquidat\w*|hack(ed)?|exploit\w*|depeg\w*)\b/i;
+const nwfIs=x=>x&&(x.flash||((x.imp||0)>=3&&(NWF_BIG.test(x.title||'')||NWF_SHOCK.test(x.title||'')||NWF_STRONG.test(x.title||'')||NWF_SHOCK2.test(x.title||'')))||((x.imp||0)>=2&&NWF_STRONG.test(x.title||'')&&(x.mk||[]).length>=1));
+// price-based flash: the server's sudden-move detector (checked every minute) — faster and more reliable than waiting for a headline
+function nwfMoves(){const m=((window.FEED||{}).moves||{}).items||[],now=Date.now();
+  return m.filter(x=>now-x.t<30*60e3).map(x=>({id:'mv-'+x.id,t:x.t,src:'Price move',mk:[x.tag],sent:x.dir,url:(x.heads&&x.heads[0]&&x.heads[0].url)||'#',
+    title:`${x.name} ${x.pct>0?'+':''}${(+x.pct).toFixed(2)}% in ${x.win} — ${x.why||''}`.slice(0,220),move:1}))}
 const NWF_MK={us:'US',india:'INDIA',crypto:'BTC',gold:'GOLD',oil:'OIL'};
 function nwfMk(x){const m=new Set(x.mk||[]);if(m.has('us')&&NWF_BIG.test(x.title||'')){m.add('crypto');m.add('gold')}return [...m].map(k=>NWF_MK[k]||k.toUpperCase())}
 // similar headlines about the same event (e.g. 4 "Nasdaq soars 7%" versions) are grouped
 const nwfWords=t=>new Set(String(t).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>3));
-function nwfList(){const n=(window.FEED||{}).news;if(!n||!n.items)return [];const seen=nwfSeen(),now=Date.now();
-  const it=n.items.filter(x=>nwfIs(x)&&now-x.t<12*3600e3).sort((a,b)=>b.t-a.t),out=[];
+function nwfList(){const n=(window.FEED||{}).news,seen=nwfSeen(),now=Date.now();
+  const it=((n&&n.items)||[]).filter(x=>nwfIs(x)&&now-x.t<12*3600e3).concat(nwfMoves()).sort((a,b)=>b.t-a.t),out=[];
   for(const x of it){const w=nwfWords(x.title);const g=out.find(o=>Math.abs(o.t-x.t)<45*60e3&&[...w].filter(v=>o.w.has(v)).length/Math.max(1,Math.min(w.size,o.w.size))>=0.4);
     if(g){g.ids.push(x.id);g.more++}else out.push({...x,w,ids:[x.id],more:0})}
   return out.filter(g=>!g.ids.every(id=>seen.has(id)))}
-function nwfSeenIds(ids){const s=nwfSeen();for(const i of ids)s.add(i);store.set('pt.nwSeen',[...s].slice(-500));nwfRender()}
+function nwfSeenIds(ids){const s=nwfSeen();for(const i of ids)s.add(i);store.set('pt.nwfSeen',[...s].slice(-500));nwfRender()}
 function nwfRender(){if(PANE)return;if(ADM().flash===false){const e=$('#nwFlash');if(e)e.hidden=true;return}const L=nwfList();let el=$('#nwFlash');
   if(!L.length){if(el)el.hidden=true;NWF.open=false;return}
   if(!el){el=document.createElement('div');el.id='nwFlash';el.setAttribute('role','alert');document.body.appendChild(el);
@@ -5471,11 +5552,12 @@ function nwfRender(){if(PANE)return;if(ADM().flash===false){const e=$('#nwFlash'
   let fresh=false;for(const g of L)for(const id of g.ids)if(!NWF.heard.has(id)){NWF.heard.add(id);fresh=true}
   if(fresh){store.set('pt.nwHeard',[...NWF.heard].slice(-500));try{tone(SOUNDS.info)}catch(e){}}
   const row=(g,top)=>{const tm=new Date(g.t).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'}),dir=g.sent>0?'▲':g.sent<0?'▼':'⚡';
-    return `<div class="nwfr ${g.sent>0?'up':g.sent<0?'dn':''}"><div class="nwfh"><b>${dir} FLASH NEWS</b><span>${tm} · ${esc(g.src||'')}</span>${nwfMk(g).map(m=>`<i>${esc(m)}</i>`).join('')}</div>
+    return `<div class="nwfr ${g.sent>0?'up':g.sent<0?'dn':''}"><div class="nwfh"><b>${dir} ${g.move?'BIG MOVE':'FLASH NEWS'}</b><span>${tm} · ${esc(g.src||'')}</span>${nwfMk(g).map(m=>`<i>${esc(m)}</i>`).join('')}</div>
       <a class="nwft" href="${esc(g.url||'#')}" target="_blank" rel="noopener">${esc(g.title)}</a>
       <div class="nwfb">${g.more?`<span class="label">+${g.more} similar headline${g.more>1?'s':''}</span>`:''}<button type="button" data-nwf="seen" data-ids="${esc(g.ids.join(','))}">✓ Seen</button>${top&&L.length>1?`<button type="button" data-nwf="more">${NWF.open?'▴ Hide':`+${L.length-1} more ▾`}</button><button type="button" data-nwf="all">All seen</button>`:''}${top?`<button type="button" data-nwf="open">News tab</button>`:''}</div></div>`};
   el.innerHTML=row(L[0],true)+(NWF.open?`<div class="nwfmore">${L.slice(1).map(g=>row(g,false)).join('')}</div>`:'');el.hidden=false}
-addEventListener('paisa-feed',e=>{if(e.detail==='news')nwfRender()});setInterval(nwfRender,60000);setTimeout(nwfRender,3000);
+addEventListener('paisa-feed',e=>{if(e.detail==='news'||e.detail==='moves')nwfRender()});setInterval(nwfRender,30000);setTimeout(nwfRender,3000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(nwfRender,800)});
 /* ---------- EXPORT ALL RESULTS: one JSON file with every paper result the app can see, for a full strategy review ---------- */
 async function exportAll(btn){const old=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent='Collecting…'}
   try{try{window.paisaLab&&window.paisaLab(true)}catch(e){}try{krMineWatch()}catch(e){}
