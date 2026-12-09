@@ -587,6 +587,8 @@ table.oi td.och:hover{color:var(--cyan)}
 .fiik b{font:700 17px var(--f-num)}.fiik small{color:var(--dim);font-size:11px}.fiir{padding:10px 12px;border-radius:10px;border:1px solid var(--line-hi);background:var(--raise)}.fiir.up{border-color:var(--sbuy)}.fiir.dn{border-color:var(--ssell)}
 .fiir>b{font:700 15px var(--f-ui)}.fiir ul{margin:6px 0;padding-left:18px;font-size:12.5px;line-height:1.45}.fiib{width:100%;height:70px}.fiit td,.fiit th{font-size:12px}
 .exg{margin:4px 0;padding:5px 8px;border-radius:8px;font:600 12px/1.35 var(--f-ui);background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.4)}.exg.ok{background:rgba(0,255,157,.08);border-color:rgba(0,255,157,.35)}.exg.dim{background:transparent;border-style:dashed;color:var(--dim);font-weight:500}
+.kv.mcx.up{border-color:var(--sbuy);box-shadow:0 0 0 1px var(--sbuy) inset}.kv.mcx.up b{color:var(--sbuy)}.kv.mcx.dn{border-color:var(--ssell);box-shadow:0 0 0 1px var(--ssell) inset}.kv.mcx.dn b{color:var(--ssell)}
+.kv.mcx.pend b{color:#ffc24d}.kv.mcx.none b{color:var(--dim)}
 .vollbl{position:absolute;left:8px;z-index:2;pointer-events:none;font:500 11px/1.35 var(--f-ui);color:var(--text);background:color-mix(in srgb,var(--deep,#0b1122) 82%,transparent);border:1px solid var(--line);padding:3px 8px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .vollbl .vl1{display:flex;align-items:baseline;gap:7px;white-space:nowrap}.vollbl .vlk{font-weight:700;letter-spacing:.08em;font-size:9.5px;color:var(--dim)}.vollbl .vlt{font-size:10px;color:var(--dim)}
 .vollbl b{font:700 13px var(--f-num)}.vollbl .vlr{font-size:10px;font-weight:600;border:1px solid;border-radius:6px;padding:0 5px}.vollbl .vl2{font-size:10px;color:var(--dim);white-space:nowrap}
@@ -1287,7 +1289,7 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.24</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.25</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1424,7 +1426,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.24 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.25 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div class="panel set">
@@ -2154,7 +2156,7 @@ function checkWicks(it,quiet){if(!it.active&&it.pend){const nowM=Math.floor(nowS
   for(const x of it.b1){if(x.t<from||x.t<=(tr.wickT||0)||x.t>=nowM)continue;tr.wickT=x.t;applyMove(it,x.h,x.l,quiet,x.o);if(!it.active)break}
   if(it.active)upsertLog(it.active)}
 function closeActive(it,status){const tr=it.active;if(!tr)return;tr.r=markR(tr,it.price);tr.status=status;tr.closedAt=nowSec();upsertLog(tr);it.lastClosed=tr;it.active=null}
-function upsertLog(tr){const row={okey:tr.okey||null,id:tr.id,src:tr.src,risk:tr.risk,odds:tr.odds,inst:tr.inst,name:tr.name,tf:tr.tf,strong:!!tr.strong,opt:tr.opt,ck:tr.ck||null,fillT:tr.fillT||null,lot:tr.lot||null,srv:!!tr.srv,side:tr.side,dist:tr.dist,closedAt:tr.closedAt,slCur:tr.slCur,entryT:tr.entryT,wickT:tr.wickT,bars:tr.bars,state:tr.state,score:tr.score,entry:tr.entry,sl:tr.sl,t1:tr.t1,t2:tr.t2,t:tr.t,status:tr.status,r:tr.r,bR:tr.bR,lk:tr.lk,recovered:!!tr.recovered,exAg:tr.exAg??null,exOpp:tr.exOpp||null,chop:tr.chop??null};
+function upsertLog(tr){const row={okey:tr.okey||null,id:tr.id,src:tr.src,risk:tr.risk,odds:tr.odds,inst:tr.inst,name:tr.name,tf:tr.tf,strong:!!tr.strong,opt:tr.opt,ck:tr.ck||null,fillT:tr.fillT||null,lot:tr.lot||null,srv:!!tr.srv,side:tr.side,dist:tr.dist,closedAt:tr.closedAt,slCur:tr.slCur,entryT:tr.entryT,wickT:tr.wickT,bars:tr.bars,state:tr.state,score:tr.score,entry:tr.entry,sl:tr.sl,t1:tr.t1,t2:tr.t2,t:tr.t,status:tr.status,r:tr.r,bR:tr.bR,lk:tr.lk,recovered:!!tr.recovered,exAg:tr.exAg??null,mcx:tr.mcx??null,exOpp:tr.exOpp||null,chop:tr.chop??null};
   const i=LOG.findIndex(x=>x.id===tr.id);if(i>=0)LOG[i]=row;else LOG.push(row);saveLog();if(S.view==='log')renderLog()}
 
 function rerunAll(){for(const it of S.inst.values()){it.active=null;it.lastClosed=null;engine(it,true);markDirty(it)}if(S.view==='chart')loadChart()}
@@ -2702,10 +2704,12 @@ function renderReadout(it){const ind=S.chart.ind,b=S.chart.bars;if(!ind||!b.leng
   h+=kv('RSI 14',isNaN(ind.r[i])?'—':ind.r[i].toFixed(1),ind.r[i]>=55?'--sbuy':ind.r[i]<=45?'--ssell':null,'rsi')+kv('ADX 14',isNaN(ind.dx.adx[i])?'—':ind.dx.adx[i].toFixed(1),ind.dx.adx[i]<18?'--chop':null,'adx')
    +kv('ATR 14',fmtP(ind.at[i]))+kv('VWAP',fmtP(ind.vw[i]),b[i].c>=ind.vw[i]?'--sbuy':'--ssell','vwap')+kv('EMA 9',fmtP(ind.e9[i]),null,'ema')+kv('EMA 21',fmtP(ind.e21[i]),null,'ema')+kv('Supertrend',(ind.st.dir[i]>0?'UP ':'DOWN ')+fmtP(ind.st.line[i]),ind.st.dir[i]>0?'--sbuy':'--ssell','st');
   if(ind.hasVol&&sideCk&&sideCk.vol!=null)h+=kv('Volume',sideCk.vol?'SPIKE':'normal',null,'vol');
+  {const x=macdX(it);if(x){const T=ts=>istT(ts*1000),txt=x.st==='up'?'▲ crossed up ✓':x.st==='dn'?'▼ crossed down ✓':x.st==='pend'?(x.s>0?'▲':'▼')+' ⏳ confirming':'— no fresh cross';
+    const tip=x.st==='pend'?'Crossed on the last closed 5m candle — counts only if it still holds when the next candle closes':x.st==='none'?'No confirmed MACD/signal crossover in the last 30 minutes (5m candles)':`Confirmed ${x.s>0?'bullish':'bearish'} crossover on the ${T(x.t)} candle (confirmed ${T(x.tc)}), ${x.age} min ago`;
+    h+=`<div class="kv mcx ${x.st}" title="${tip}"><span class="label">MACD 5m</span><b class="num">${txt}</b></div>`}}
   if(tr&&!tr.opt){const rc=tr.risk||riskCheck(it,tr);h+=kv('Size',rc.qty!=null?`${rc.qty} ${rc.unit}`:'—',rc.verdict==='PASS'?'--sbuy':'--ssell')+kv('Risk check',rc.verdict,rc.verdict==='PASS'?'--sbuy':'--ssell');{const c=oddsCal(tr,it);if(c!=null)h+=kv('T1 before stop',Math.round(c*100)+'%',c>=.56?'--sbuy':c<=.44?'--ssell':null)}}
   if(tr&&tr.opt)h+=kv('Option signal',`BUY ${tr.strike} ${tr.type} @ ${fmtP(tr.entry)}`,'--sbuy')+kv('Live points',it.price?fmtPts(it.price-tr.entry):'—',it.price&&it.price>=tr.entry?'--sbuy':'--ssell')+kv('Per lot',it.price?`${it.price>=tr.entry?'+':'−'}₹${Math.round(Math.abs(it.price-tr.entry)*tr.lot).toLocaleString('en-IN')}`:'—',it.price&&it.price>=tr.entry?'--sbuy':'--ssell');
   else if(tr)h+=kv('Signal',`${tr.side>0?'BUY':'SELL'} @ ${fmtP(tr.entry)}`,tr.side>0?'--sbuy':'--ssell')+kv('Live points',it.price?fmtPts((it.price-tr.entry)*tr.side):'—',it.price&&(it.price-tr.entry)*tr.side>=0?'--sbuy':'--ssell')+kv('Live R',it.price?fmtR(markR(tr,it.price)):'—');
-  const st=it.eng&&it.eng.stats;if(st&&st.n&&!it.def.opt)h+=kv(`Backtest ${tfOf(it)}m`,`${Math.round(st.win*100)}% · ${fmtR(st.avg)}`);
   const ro=$('#chRead');ro.style.setProperty('--ckc',`var(${sd>0?'--sbuy':'--ssell'})`);ro.innerHTML=h}
 $('#chAlert').onclick=()=>{const b=$('#paBox');b.hidden=!b.hidden;const it=chartInst();if(!b.hidden&&it){$('#paPrice').value=it.price!=null?+it.price.toFixed(it.price>=1?2:4):'';renderPA()}};
 $('#paAdd').onclick=()=>{const it=chartInst();const v=parseFloat(String($('#paPrice').value).replace(/,/g,''));if(!it||!(v>0)||it.price==null)return;if(Math.abs(v-it.price)/it.price<0.00005){toast('info','Choose a different price','That is the current price.','',null,3000);return}
@@ -2742,9 +2746,24 @@ function drawMacd(it){if(!CH)return;const b=S.chart.bars,sh=t=>t+IST;for(const s
   for(const d of CH.divs){const col=d.side>0?up:dn;
     const a=CH.chart.addLineSeries({color:col,lineWidth:2,lineStyle:0,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});a.setData([{time:sh(d.t1),value:d.p1},{time:sh(d.t2),value:d.p2}]);
     const m=CH.chart.addLineSeries({priceScaleId:'macd',color:col,lineWidth:2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});m.setData([{time:sh(d.t1),value:d.m1},{time:sh(d.t2),value:d.m2}]);CH.divS.push(a,m)}
+  try{const closed2=b.length&&b[b.length-1].t+S.chart.tf*60>nowSec()?b.length-1:b.length,X=macdCrosses(b.slice(0,closed2),{m:mc.m.slice(0,closed2),g:mc.g.slice(0,closed2)}).out.slice(-40);
+    CH.mL.setMarkers(X.map(x=>({time:sh(b[x.c].t),position:x.s>0?'belowBar':'aboveBar',color:x.s>0?up:dn,shape:x.s>0?'arrowUp':'arrowDown',size:0.7})))}catch(e){}
   macdPanes();macdLabel()}
 function macdLabel(i){const L=$('#macdLbl');if(!L||!CH||!CH.mc)return;const mc=CH.mc;if(i==null)i=mc.m.length-1;const P=MACDP();const f=v=>isNaN(v)?'—':(Math.abs(v)>=100?v.toFixed(1):v.toFixed(Math.abs(v)>=1?2:4));
   const h=mc.h[i];L.innerHTML=`<b>MACD ${P.f},${P.s},${P.g}</b> <span style="color:${indCol('mL')}">MACD ${f(mc.m[i])}</span> <span style="color:${indCol('mS')}">Signal ${f(mc.g[i])}</span> <span style="color:var(${h>=0?'--sbuy':'--ssell'})">Hist ${h>=0?'+':''}${f(h)}</span>`}
+/* MACD crossover with confirmation: closed candles only; the cross must still hold when the NEXT candle closes, and the
+   MACD–signal gap must be at least 5% of ATR then (ignores hairline touch-and-go crosses). Returns every confirmed cross. */
+function macdCrosses(b,mc){const at=atrArr(b,14),out=[];let pend=null;
+  for(let i=1;i<b.length;i++){const d0=mc.m[i-1]-mc.g[i-1],d1=mc.m[i]-mc.g[i];if(isNaN(d0)||isNaN(d1))continue;
+    if(pend&&i===pend.i+1){const s=Math.sign(d1);if(s===pend.s&&Math.abs(d1)>=0.05*(at[i]||0))out.push({i:pend.i,c:i,s,t:b[pend.i].t,tc:b[i].t});pend=null}
+    if(Math.sign(d0)!==Math.sign(d1)&&d1!==0)pend={i,s:Math.sign(d1)}}
+  return {out,pend}}
+// the checklist chip: always 5-minute candles (same as the signals), whatever chart timeframe is shown
+function macdX(it){if(!it||!it.b1||it.b1.length<250||it.def.opt)return null;let b=aggBars(it.b1,5,isNse(it.def));if(b.length&&b[b.length-1].t+300>nowSec())b=b.slice(0,-1);if(b.length<60)return null;
+  const mc=macdCalc(b),{out,pend}=macdCrosses(b,mc),n=b.length-1,last=out[out.length-1],dn=mc.m[n]-mc.g[n];
+  if(pend&&pend.i===n)return {st:'pend',s:pend.s,t:b[n].t};
+  if(last&&Math.sign(dn)===last.s&&n-last.c<=6)return {st:last.s>0?'up':'dn',s:last.s,age:(n-last.i+1)*5,t:last.t,tc:last.tc};
+  return {st:'none',s:Math.sign(dn)}}
 // live: refresh the last MACD values as the candle moves (every 2 s)
 function macdLive(){if(!CH||!CH.show.macd||!CH.mc||!S.chart.bars.length)return;const now=Date.now();if(now-(CH.mcT||0)<2000)return;CH.mcT=now;const b=S.chart.bars;
   if(CH.mc.m.length!==b.length){const it=chartInst();if(it)drawMacd(it);return}const mc=macdCalc(b);CH.mc=mc;const i=b.length-1,t=b[i].t+IST;const up=toHex(CH.k.up),dn=toHex(CH.k.dn);
@@ -5067,7 +5086,7 @@ function exGuardHTML(it,cs){const tr=cs&&cs.tr,p=cs&&cs.pend,side=tr?tr.side:p?p
   return out.join('')}
 // tag every trade once (paper split) and suggest booking profit when the opposite alert fires during it
 function exTagTrades(){let ch=false;for(const it of S.inst.values()){const tr=actOf(it);if(!tr||!tr.side||tr.done)continue;
-  if(tr.exAg==null){const g=exAgainst(it.def.id,tr.side,tr.fillT||tr.t);tr.exAg=g&&g.kind!=='forming'?1:0;tr.chop=tr.ck&&tr.ck.adx===false?1:0;try{upsertLog(tr)}catch(e){}ch=true}
+  if(tr.exAg==null){const g=exAgainst(it.def.id,tr.side,tr.fillT||tr.t);tr.exAg=g&&g.kind!=='forming'?1:0;tr.chop=tr.ck&&tr.ck.adx===false?1:0;try{const mx=macdX(it);tr.mcx=mx&&(mx.st==='up'||mx.st==='dn')?mx.s*tr.side:0}catch(e){tr.mcx=null}try{upsertLog(tr)}catch(e){}ch=true}
   if(!tr.exOpp&&['open','t1'].includes(tr.status)){const q=EXW.rec.find(r=>r.m===it.def.id&&r.s===-tr.side&&r.t>=((tr.fillT||tr.t)*1000)&&Date.now()-r.t<15*60e3);
     if(q&&tr.dist>0){const r=+(((q.p-tr.entry)*tr.side)/tr.dist).toFixed(2);tr.exOpp={t:q.t,p:q.p,r};try{upsertLog(tr)}catch(e){}ch=true;
       if(r>0&&CFG.exAlert!==false){try{tone(SOUNDS.t1)}catch(e){}toast('info',`💰 Book profit? · ${it.def.name.split(' · ')[0]}`,`Your ${tr.side>0?'BUY':'SELL'} is ${r>=0?'+':''}${r.toFixed(2)}R and ${tr.side>0?'distribution (buying exhausted)':'accumulation (selling exhausted)'} just fired. History: exiting here did better (+0.71R vs +0.55R).`,'',it.def.id,12000)}}}}
