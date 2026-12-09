@@ -152,7 +152,7 @@ function wireAccount(u) {
 }
 
 /* ---------------- market feeds written by the Paisa server ---------------- */
-const FEEDS = ['swing', 'swingx', 'expclose', 'fii', 'futures', 'signals', 'news', 'releases', 'calendar', 'macro', 'moves', 'nse', 'status', 'config'];
+const FEEDS = ['swing', 'swingx', 'expclose', 'gzone', 'fii', 'futures', 'signals', 'news', 'releases', 'calendar', 'macro', 'moves', 'nse', 'status', 'config'];
 window.FEED = window.FEED || {};
 let unsubs = [];
 const ADMIN_EMAIL = 'sanassandeep507@gmail.com';   // the database rule allows only this login to change admin/switches

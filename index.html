@@ -579,6 +579,10 @@ table.oi td.och:hover{color:var(--cyan)}
 .ar-b{flex:none;min-width:34px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:800 12px/1 var(--f-ui);cursor:pointer}
 #ariaX{border-color:rgba(255,80,110,.5);color:#ff8fa6}
 @media (prefers-reduced-motion:reduce){.aria-btn.live,.ariabar.listen .ar-av i,.ariabar.speak .ar-av img{animation:none}}
+#gzBody .gzk .label,#gzBody .ecnote,#gzBody .eccard .label,#gzBody .gzh .label{text-transform:none;letter-spacing:0;font:500 12px/1.45 var(--f-ui);color:var(--dim)}.gzt{margin-bottom:6px}.gzh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline;margin:4px 0}.gzw{display:grid;gap:4px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--raise);font-size:12.5px}
+.gzw>div{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.gzw .label{min-width:150px}.gzp{margin:8px 0;padding:8px 10px;border-radius:10px;border:1px dashed var(--line-hi);font-size:12.5px;line-height:1.4}
+.gzk{display:flex;flex-direction:column;gap:3px;margin:8px 0;padding:8px 10px;border-radius:10px;border:1px solid var(--t1);background:rgba(255,200,0,.06);font-size:12.5px}.gzk.none{border-color:var(--line)}
+.gzx td{font-size:12px;vertical-align:top}.gzc small{display:block;font-size:10px;color:var(--dim)}.gzc.sc{background:rgba(255,176,32,.16)}.gzc.lb{background:rgba(0,255,157,.07)}.gzc.wr{background:rgba(255,77,109,.07)}
 .fii{display:flex;flex-direction:column;gap:10px}.fii .label{text-transform:none;letter-spacing:0;font:500 12px/1.45 var(--f-ui);color:var(--dim)}.fiik .label{font-size:11px;font-weight:600}.fiik{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.fiik>div{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--raise)}
 .fiik b{font:700 17px var(--f-num)}.fiik small{color:var(--dim);font-size:11px}.fiir{padding:10px 12px;border-radius:10px;border:1px solid var(--line-hi);background:var(--raise)}.fiir.up{border-color:var(--sbuy)}.fiir.dn{border-color:var(--ssell)}
 .fiir>b{font:700 15px var(--f-ui)}.fiir ul{margin:6px 0;padding-left:18px;font-size:12.5px;line-height:1.45}.fiib{width:100%;height:70px}.fiit td,.fiit th{font-size:12px}
@@ -1283,7 +1287,7 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.23</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.24</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1364,7 +1368,7 @@ body:not(.locked) .login{display:none}
     <section class="view" id="v-opt" hidden>
       <div class="ohead">
         <div class="h2"><h2>Options &amp; OI</h2></div>
-        <div class="seg" id="oMode"><button data-m="chain" class="on">Chain</button><button data-m="jp">🎰 Jackpot</button><button data-m="ec">⏱ Expiry close</button></div>
+        <div class="seg" id="oMode"><button data-m="chain" class="on">Chain</button><button data-m="jp">🎰 Jackpot</button><button data-m="ec">⏱ Expiry close</button><button data-m="gz">🔥 2 PM pressure</button></div>
         <select id="oIdx" aria-label="Index"></select>
         <select id="oExp" aria-label="Expiry"></select>
         <span class="label" id="oUpd"></span>
@@ -1373,6 +1377,7 @@ body:not(.locked) .login{display:none}
       <div id="oBody"></div>
       <div id="jpBody" hidden></div>
       <div id="ecBody" hidden></div>
+      <div id="gzBody" hidden></div>
     </section>
 
     <!-- LOG -->
@@ -1419,7 +1424,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.23 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.24 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div class="panel set">
@@ -3222,7 +3227,7 @@ $('#chFloat').onclick=()=>{const it=chartInst();if(!it)return;openFloat(it.def.i
 
 /* ---------- options & OI ---------- */
 let optInit=false;
-function initOpt(silent){if(!optInit){optInit=true;$('#oCalc').onclick=()=>openCalc();$('#oMode').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;if(b.dataset.m==='ec'){jpMode(false);ecMode(true)}else{ecMode(false);jpMode(b.dataset.m==='jp')}};if(JP.on)setTimeout(()=>jpMode(true),0);$('#oIdx').innerHTML=OPT_IDX.map((o,i)=>`<option value="${i}">${o.n}</option>`).join('');
+function initOpt(silent){if(!optInit){optInit=true;$('#oCalc').onclick=()=>openCalc();$('#oMode').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;if(b.dataset.m==='gz'){jpMode(false);ecMode(false);gzMode(true)}else if(b.dataset.m==='ec'){gzMode(false);jpMode(false);ecMode(true)}else{gzMode(false);ecMode(false);jpMode(b.dataset.m==='jp')}};if(JP.on)setTimeout(()=>jpMode(true),0);$('#oIdx').innerHTML=OPT_IDX.map((o,i)=>`<option value="${i}">${o.n}</option>`).join('');
   $('#oIdx').onchange=e=>{S.opt.idx=+e.target.value;S.opt.exp=null;S.opt.exps=[];S.opt.an=null;loadExp()};$('#oExp').onchange=e=>{S.opt.exp=e.target.value;loadChain()}}
   if(!CFG.token){$('#oBody').innerHTML=`<div class="empty">The option chain and OI need today's Upstox access token.<br><br><button class="btn pri" onclick="show('set')">Add token in Settings</button></div>`;$('#oExp').innerHTML='';return}
   if(!S.opt.exps.length)loadExp();else renderOpt()}
@@ -3450,6 +3455,77 @@ function oiBadgeHTML(an,ix){const b=oiBadge(an,ix);if(!b)return '';oiBadgeStep(b
   const B=S.opt.badge||{};const conf=b.st!=='wait'&&B.cnt>=2;
   return `<div class="panel oib ${b.st}${conf?' conf':''}" style="--sc:var(${M[2]})"><div class="oib-b"><span class="oib-ic">${M[3]}</span><div><b>${M[0]}</b><small>${M[1]}${b.st!=='wait'?conf?' · confirmed':' · waiting for a 2nd check':''}</small></div><span class="oib-sc">Bias ${b.c.sc>0?'+':''}${b.c.sc}</span></div>
     ${b.why.length?`<div class="oib-why">${b.why.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}${fiiLine()}</div>`}
+/* ---------- 🔥 2 PM PRESSURE: where option writers are being squeezed, 2:00–3:10 pm (NIFTY / SENSEX, nearest weekly expiry) ----------
+   Live from Upstox's option chain (your token) every 30 s: per strike, open-interest change since 2:00, volume surge and price
+   → short covering / long buildup / writing. Walls = biggest call OI above and put OI below the index. At 2:50 the same rule as the
+   server's recorder makes a PAPER pick and tracks it to 3:10. We cannot see WHO trades (no live FII data exists); OI shows where the
+   pressure is, not which way the index goes. Read-only, never trades. */
+const GZ={on:false,ix:'NIFTY',snaps:{},pick:store.get('pt.gzPick',{}),log:store.get('pt.gzLog',[]),err:null,busy:false,at:{}};
+const GZ_IX=['NIFTY','SENSEX'],gzStep=n=>n==='NIFTY'?50:100;
+const gzSec=()=>{const p=istParts();return p.h*3600+p.m*60+p.s};
+const gzWin=()=>{const s=gzSec(),d=istParts().dow;return d>0&&d<6&&s>=13*3600+58*60&&s<=15*3600+12*60};
+async function gzPoll(n){if(!CFG.token)return;if(EC.day!==ecToday())await ecExpiries();const exp=(EC.exp[n]||[])[0];if(!exp)return;const ix=optIx(n);
+  const j=await jget(`${UAPI}/v2/option/chain?instrument_key=${encodeURIComponent(ix.key)}&expiry_date=${exp}`,upHeaders());
+  const rows=(j.data||[]).filter(r=>r.call_options&&r.put_options);if(!rows.length)return;const spot=+rows[0].underlying_spot_price||0,t=Date.now(),day=ecToday();
+  const md=o=>{const m=o.market_data||{};return {p:+m.ltp||0,a:+m.ask_price||0,v:+m.volume||0,oi:+m.oi||0}};
+  const sn={t,sec:gzSec(),spot,exp,rows:rows.map(r=>({k:+r.strike_price,CE:md(r.call_options),PE:md(r.put_options)}))};
+  let L=GZ.snaps[n];if(!L||L.day!==day)L=GZ.snaps[n]={day,list:[]};L.list.push(sn);if(L.list.length>200)L.list.splice(1,1);GZ.at[n]=t;gzPickStep(n)}
+// the snapshot closest to (at or before) a time of day; the first one at/after 2:00 is the base
+const gzAt=(n,sec)=>{const L=(GZ.snaps[n]||{}).list||[];let b=null;for(const x of L)if(x.sec<=sec)b=x;return b};
+const gzBase=n=>{const L=(GZ.snaps[n]||{}).list||[];return L.find(x=>x.sec>=14*3600)||L[0]||null};
+function gzRowStats(n,k,t,now){const b=gzBase(n),p10=gzAt(n,now.sec-600),f=s=>s&&(s.rows.find(r=>r.k===k)||{})[t];const c=f(now),z=f(b),q=f(p10);if(!c)return null;
+  const dOI=z?c.oi-z.oi:0,dPct=z&&z.oi>0?dOI/z.oi*100:0,pc=z&&z.p>0?(c.p/z.p-1)*100:0;
+  const mins=b&&p10?Math.max(1,(p10.sec-b.sec)/60):0,pace=mins&&q&&z?(q.v-z.v)/mins*10:0,v10=q?c.v-q.v:0,vr=pace>0?v10/pace:null;
+  const lab=dPct<=-3&&pc>0?['Short covering','sc']:dPct>=3&&pc>0?['Long buildup','lb']:dPct>=3&&pc<0?['Writing','wr']:dPct<=-3&&pc<0?['Long unwinding','lu']:['—',''];
+  return {c,dOI,dPct,pc,vr,lab}}
+// same rule as the server recorder (gzone.js): price up 2:40→2:50, OI not growing since 2:00, ₹3–80, within 3 strikes; score = rise % × volume surge
+function gzRule(n){const now=gzAt(n,14*3600+50*60+30),b40=gzAt(n,14*3600+40*60+30),z=gzBase(n);if(!now||!b40||!z||now.sec<14*3600+49*60)return null;const st=gzStep(n);let best=null;
+  for(const r of now.rows){if(Math.abs(r.k-now.spot)>3*st)continue;for(const t of ['CE','PE']){const c=r[t],b=(b40.rows.find(x=>x.k===r.k)||{})[t],o=(z.rows.find(x=>x.k===r.k)||{})[t];if(!c||!b||!o)continue;
+    const px=c.a||c.p;if(px<3||px>80||c.oi-o.oi>0||!(b.p>0))continue;const up=(c.p/b.p-1)*100;if(up<=0)continue;
+    const mins=Math.max(1,(b40.sec-z.sec)/60),pace=(b.v-o.v)/mins*10,vr=pace>0?(c.v-b.v)/pace:1,sc=up*Math.max(0.5,vr);
+    if(!best||sc>best.sc)best={k:r.k,t,px,up:+up.toFixed(1),vr:+vr.toFixed(2),sc:+sc.toFixed(2)}}}return best}
+function gzPickStep(n){const day=ecToday(),sec=gzSec();let P=GZ.pick[n];if(P&&P.day!==day)P=GZ.pick[n]=null;
+  if(!P&&sec>=14*3600+50*60&&sec<=14*3600+55*60){const r=gzRule(n);P=GZ.pick[n]={day,none:!r,...(r||{}),at:Date.now()};store.set('pt.gzPick',GZ.pick);
+    if(r){try{tone(SOUNDS.info)}catch(e){}toast('info',`🔥 ${n} 2:50 pressure pick (paper)`,`${r.k} ${r.t==='CE'?'CALL':'PUT'} at ₹${r.px.toFixed(2)} — writers covering, price +${r.up}% in 10 min, volume ${r.vr}× normal. Tracked to 3:10.`,'',null,12000)}}
+  if(P&&!P.none&&!P.done){const s=gzAt(n,sec),c=s&&(s.rows.find(r=>r.k===P.k)||{})[P.t];if(c&&c.p>0){P.now=c.p;P.hi=Math.max(P.hi||P.px,c.p)}
+    if(sec>=15*3600+10*60&&P.now){P.done=1;P.end=P.now;GZ.log.unshift({day,n,k:P.k,t:P.t,px:P.px,end:P.end,hi:P.hi,x:+(P.end/P.px).toFixed(2)});store.set('pt.gzLog',GZ.log.slice(0,100))}
+    store.set('pt.gzPick',GZ.pick)}}
+async function gzTick(){if(GZ.busy)return;const run=gzWin()||(GZ.on&&istParts().dow>0&&istParts().dow<6&&gzSec()>=9*3600+15*60&&gzSec()<=15*3600+30*60);if(!run||!CFG.token||PANE)return;GZ.busy=true;
+  try{for(const n of (GZ.on?[GZ.ix,...GZ_IX.filter(x=>x!==GZ.ix)]:GZ_IX)){if(Date.now()-(GZ.at[n]||0)<28000)continue;try{await gzPoll(n);GZ.err=null}catch(e){GZ.err=e.status===401?"Upstox token expired — paste today's token in Settings.":'Could not load the option chain.'}}
+    if(GZ.on)gzRender()}finally{GZ.busy=false}}
+setInterval(()=>{if(!document.hidden)gzTick()},5000);
+function gzMode(on){GZ.on=on;$('#gzBody').hidden=!on;if(!on)return;document.querySelectorAll('#oMode button').forEach(b=>b.classList.toggle('on',b.dataset.m==='gz'));
+  for(const id of ['#oBody','#jpBody','#oIdx','#oExp','#oCalc'])$(id).hidden=true;$('#oUpd').textContent='';gzRender();gzTick()}
+function gzRender(){const b=$('#gzBody');if(!b||b.hidden)return;
+  if(!CFG.token){b.innerHTML=`<div class="empty">Needs today's Upstox access token.<br><br><button class="btn pri" onclick="show('set')">Add token in Settings</button></div>`;return}
+  const n=GZ.ix,L=(GZ.snaps[n]||{}).list||[],now=L[L.length-1],sec=gzSec(),st=gzStep(n),tabs=`<div class="seg gzt">${GZ_IX.map(x=>`<button class="${x===n?'on':''}" data-gzi="${x}">${x}</button>`).join('')}</div>`;
+  const ph=sec<14*3600?'Starts at 2:00 pm':sec<14*3600+50*60?'Building — pick at 2:50':sec<15*3600+10*60?'Watching the pick until 3:10':'Done for today';
+  let h=tabs+`<div class="gzh"><b>${ph}</b><span class="label">${GZ.err?esc(GZ.err):now?`updated ${Math.round((Date.now()-now.t)/1000)}s ago · expiry ${ecDay(now.exp)}${now.exp===ecToday()?' (today)':''}`:'Loading…'}</span></div>`;
+  if(now){const base=gzBase(n),late=base&&base.sec>14*3600+120,atm=Math.round(now.spot/st)*st;
+    const callW=now.rows.filter(r=>r.k>=now.spot).sort((a,b)=>b.CE.oi-a.CE.oi)[0],putW=now.rows.filter(r=>r.k<=now.spot).sort((a,b)=>b.PE.oi-a.PE.oi)[0];
+    const wl=(r,t)=>{if(!r)return '—';const s=gzRowStats(n,r.k,t,now),d=Math.abs(r.k-now.spot);return `<b>${r.k}</b> · ${(r[t].oi/1e5).toFixed(1)}L OI${s?` (${s.dPct>=0?'+':''}${s.dPct.toFixed(0)}% since 2:00)`:''} · ${d.toFixed(0)} pts (${(d/now.spot*100).toFixed(2)}%) away`};
+    const cs=callW&&gzRowStats(n,callW.k,'CE',now),ps=putW&&gzRowStats(n,putW.k,'PE',now);let pr='';
+    if(cs&&cs.dPct<=-3&&Math.abs(callW.k-now.spot)/now.spot<0.004)pr=`🔥 Call writers at ${callW.k} are covering with the index ${Math.abs(callW.k-now.spot).toFixed(0)} pts away — <b>upside blast risk</b> (calls).`;
+    else if(ps&&ps.dPct<=-3&&Math.abs(putW.k-now.spot)/now.spot<0.004)pr=`🔥 Put writers at ${putW.k} are covering with the index ${Math.abs(putW.k-now.spot).toFixed(0)} pts away — <b>downside blast risk</b> (puts).`;
+    else pr='No wall under pressure right now. Pressure starts when the index presses into a big-OI strike and that OI starts falling.';
+    h+=`<div class="gzw"><div><span class="label">INDEX</span><b class="num">${fmtP(now.spot)}</b></div><div><span class="label">CALL WALL (resistance)</span><span>${wl(callW,'CE')}</span></div><div><span class="label">PUT WALL (support)</span><span>${wl(putW,'PE')}</span></div></div>
+      <div class="gzp">${pr}</div>`;
+    const P=GZ.pick[n]&&GZ.pick[n].day===ecToday()?GZ.pick[n]:null;
+    h+=P?(P.none?`<div class="gzk none"><b>2:50 pick: none</b><span>No option met the rule (price rising, writers not adding, ₹3–80, near the index).</span></div>`
+      :`<div class="gzk"><b>2:50 pressure pick (paper) · ${n} ${P.k} ${P.t==='CE'?'CALL':'PUT'}</b><span>Bought at ₹${P.px.toFixed(2)} · now ₹${(P.now||P.px).toFixed(2)} (${((P.now||P.px)/P.px).toFixed(2)}×) · best ₹${(P.hi||P.px).toFixed(2)}${P.done?` · <b>closed 3:10 at ₹${P.end.toFixed(2)}</b>`:' · exit at 3:10'}</span><span class="label">Why: price +${P.up}% from 2:40, volume ${P.vr}× the 2:00–2:40 pace, OI not growing since 2:00.</span></div>`)
+      :`<div class="gzk none"><b>2:50 pick</b><span>${sec<14*3600+50*60?'Made at 2:50 pm if an option meets the rule. Keep the app open.':'Not made — the app was not open at 2:50. The server still records today for the test.'}</span></div>`;
+    const ks=[];for(let d=4;d>=-4;d--)ks.push(atm+d*st);
+    const cell=(k,t)=>{const s=gzRowStats(n,k,t,now);if(!s)return `<td>—</td>`;return `<td class="gzc ${s.lab[1]}"><b>${s.c.p.toFixed(2)}</b><small>OI ${s.dPct>=0?'+':''}${s.dPct.toFixed(0)}% · vol ${s.vr!=null?s.vr.toFixed(1)+'×':'—'}</small><small>${s.lab[0]}</small></td>`};
+    h+=`<table class="ectab gzx"><thead><tr><th>CALL</th><th>Strike</th><th>PUT</th></tr></thead><tbody>${ks.map(k=>`<tr>${cell(k,'CE')}<td class="eck">${k}${k===atm?'<small>ATM</small>':''}</td>${cell(k,'PE')}</tr>`).join('')}</tbody></table>
+      <div class="label ecnote">OI % = change since ${late?'you opened this (after 2:00 — keep it open from 2:00 for full numbers)':'2:00 pm'}. Vol = last 10 min vs the pace since 2:00. <b>Short covering</b> (OI ↓, price ↑) is how a gamma blast starts; <b>writing</b> (OI ↑, price ↓) means sellers are confident.</div>`}
+  const g=((window.FEED||{}).gzone||{}).items||[],mine=g.filter(x=>x.n===n);
+  if(mine.length){const ex=mine.filter(x=>x.isExp),f=a=>a.length?(a.reduce((s,x)=>s+Math.abs(x.mv||0),0)/a.length).toFixed(0):'—',fb=a=>a.length?(a.reduce((s,x)=>s+(x.base||0),0)/a.length).toFixed(0):'—';
+    const pk=mine.filter(x=>x.pick),won=pk.filter(x=>x.pick.x>1).length;
+    h+=`<div class="eccard"><div class="echd"><b>Recorded days · ${n}</b><span class="label">${mine.length} days</span></div>
+      <div class="label">2:50→3:10 average move <b>${f(mine)} pts</b> vs <b>${fb(mine)} pts</b> in earlier 20-min windows · expiry days ${f(ex)} vs ${fb(ex)} pts. ${pk.length?`2:50 pick: <b>${won} of ${pk.length}</b> up by 3:10, average ${(pk.reduce((s,x)=>s+x.pick.x,0)/pk.length).toFixed(2)}×.`:'No picks yet.'} Verdict after 6–8 expiries.</div>
+      ${mine.slice(0,8).map(x=>`<div class="echr"><b>${ecDay(x.date)}</b>${x.isExp?' · expiry':''}<div class="label">2:50→3:10 ${x.mv!=null?(x.mv>=0?'+':'')+x.mv.toFixed(0)+' pts':'—'} (earlier ~${x.base!=null?x.base.toFixed(0):'—'}) · ${x.pick?`pick ${x.pick.k} ${x.pick.t} ₹${x.pick.px}→₹${x.pick.end} (${x.pick.x}×, best ${x.pick.xhi}×)`:'no pick'}${x.top&&x.top[0]?` · biggest: ${x.top[0].kt} ${x.top[0].x}×`:''}</div></div>`).join('')}</div>`}
+  else h+=`<div class="eccard"><div class="label">The server records every trading day from today (2:00–3:30 pm, after 3:35 pm). Results and the verdict appear here.</div></div>`;
+  b.innerHTML=h;b.querySelectorAll('[data-gzi]').forEach(x=>x.onclick=()=>{GZ.ix=x.dataset.gzi;gzRender();gzTick()})}
 /* ---------- 🎰 Jackpot: cheap OTM options (₹2–30) on NIFTY/SENSEX + backtested odds (2022–2026 study). Information + paper test only. ---------- */
 const JP={on:store.get('pt.jpOn',false),ix:[0,4],exp:{},expDay:'',an:{},at:0,busy:false,alerted:store.get('pt.jpAlert',{}),picks:store.get('pt.jackpot',[]),evalAt:0,lots:{}};
 const YR=365*864e5;
@@ -5765,7 +5841,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#anzExp');if(b)e
 let booted=false;window.startApp=()=>{if(booted)return;booted=true;document.body.classList.remove('locked');boot();paneStart();setTimeout(backInit,1500)};
 window.appToast=(t,b,ms)=>{try{toast('info',t,b,'',null,ms||5000)}catch(e){}};
 </script>
-<script type="module" src="auth.js?v=21.21"></script>
+<script type="module" src="auth.js?v=21.24"></script>
 <script>
 // login background: drifting neural network with signal pulses, and a boot line. Stops as soon as you're signed in.
 (()=>{const cv=document.getElementById('lgNet');if(!cv)return;const g=cv.getContext('2d');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
