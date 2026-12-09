@@ -284,7 +284,8 @@ async function refreshDevice() {
 }
 // a push arriving while Paisa is open: the service worker hands it over and the app shows a toast
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => {
-  const d = e.data; if (d && d.type === 'paisa-push') { window.appToast && window.appToast(d.title, d.body, 9000); window.dispatchEvent(new CustomEvent('paisa-push', { detail: d })); }
+  const d = e.data; if (d && d.type === 'paisa-push') { if (d.kind !== 'macd') window.appToast && window.appToast(d.title, d.body, 9000);   // MACD crosses: the app shows its own pop-up that stays until closed
+   window.dispatchEvent(new CustomEvent('paisa-push', { detail: d })); }
   if (d && d.type === 'paisa-open') window.dispatchEvent(new CustomEvent('paisa-open', { detail: d.url }));
 });
 

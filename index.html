@@ -587,6 +587,10 @@ table.oi td.och:hover{color:var(--cyan)}
 .fiik b{font:700 17px var(--f-num)}.fiik small{color:var(--dim);font-size:11px}.fiir{padding:10px 12px;border-radius:10px;border:1px solid var(--line-hi);background:var(--raise)}.fiir.up{border-color:var(--sbuy)}.fiir.dn{border-color:var(--ssell)}
 .fiir>b{font:700 15px var(--f-ui)}.fiir ul{margin:6px 0;padding-left:18px;font-size:12.5px;line-height:1.45}.fiib{width:100%;height:70px}.fiit td,.fiit th{font-size:12px}
 .exg{margin:4px 0;padding:5px 8px;border-radius:8px;font:600 12px/1.35 var(--f-ui);background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.4)}.exg.ok{background:rgba(0,255,157,.08);border-color:rgba(0,255,157,.35)}.exg.dim{background:transparent;border-style:dashed;color:var(--dim);font-weight:500}
+#mxPops{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:8690;width:min(94vw,420px);display:flex;flex-direction:column;gap:6px;max-height:70vh;overflow:auto}#mxPops[hidden]{display:none}
+.mxp{padding:9px 12px;border-radius:12px;background:var(--deep,#0b1122);border:2px solid var(--sbuy);box-shadow:0 10px 30px rgba(0,0,0,.55);font:500 13px/1.4 var(--f-ui)}.mxp.dn{border-color:var(--ssell)}
+.mxh{display:flex;justify-content:space-between;align-items:center}.mxp.up .mxh b{color:var(--sbuy)}.mxp.dn .mxh b{color:var(--ssell)}.mxh button{background:none;border:0;color:var(--text);font-size:16px;padding:2px 6px;cursor:pointer}
+.mxb{display:flex;gap:10px;align-items:center;margin-top:5px}.mxb button,.mxall{border:1px solid var(--line-hi);background:var(--raise);color:var(--text);border-radius:8px;padding:4px 10px;font:600 12px var(--f-ui)}.mxall{align-self:center}
 .kv.mcx.up{border-color:var(--sbuy);box-shadow:0 0 0 1px var(--sbuy) inset}.kv.mcx.up b{color:var(--sbuy)}.kv.mcx.dn{border-color:var(--ssell);box-shadow:0 0 0 1px var(--ssell) inset}.kv.mcx.dn b{color:var(--ssell)}
 .kv.mcx.pend b{color:#ffc24d}.kv.mcx.none b{color:var(--dim)}
 .vollbl{position:absolute;left:8px;z-index:2;pointer-events:none;font:500 11px/1.35 var(--f-ui);color:var(--text);background:color-mix(in srgb,var(--deep,#0b1122) 82%,transparent);border:1px solid var(--line);padding:3px 8px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
@@ -1289,7 +1293,7 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.25</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.26</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1426,7 +1430,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.25 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.26 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div class="panel set">
@@ -1529,6 +1533,8 @@ body:not(.locked) .login{display:none}
           <div class="tg"><span>Data releases (CPI, jobs, GDP, oil stocks)</span><label class="switch"><input type="checkbox" id="npData"><span></span></label></div>
           <div class="tg"><span>Big moves (BTC, gold, oil, NIFTY, BANK NIFTY)</span><label class="switch"><input type="checkbox" id="npMove"><span></span></label></div>
           <div class="tg"><span>NIFTY 50 company results</span><label class="switch"><input type="checkbox" id="npNse"><span></span></label></div>
+          <p class="note" style="margin:8px 0 2px"><b>MACD cross alerts (5-min, with the bigger trend)</b> — pop-up in the app until you close it, and a phone notification when the app is closed.</p>
+          <div id="mxSet"></div>
           <div class="btns"><button class="btn pri" id="npOn">Turn on</button><button class="btn" id="npTest">Send test</button><button class="btn ghost" id="npOff">Turn off</button><span class="msg" id="npMsg"></span></div>
           <p class="note">Each phone or tablet is turned on separately. On iPhone and iPad, add TradeBot to the Home Screen first and open it from there.</p>
           <div class="tg"><span>Pause new signals around big events</span><label class="switch"><input type="checkbox" id="sEvPause"><span></span></label></div>
@@ -2704,8 +2710,8 @@ function renderReadout(it){const ind=S.chart.ind,b=S.chart.bars;if(!ind||!b.leng
   h+=kv('RSI 14',isNaN(ind.r[i])?'—':ind.r[i].toFixed(1),ind.r[i]>=55?'--sbuy':ind.r[i]<=45?'--ssell':null,'rsi')+kv('ADX 14',isNaN(ind.dx.adx[i])?'—':ind.dx.adx[i].toFixed(1),ind.dx.adx[i]<18?'--chop':null,'adx')
    +kv('ATR 14',fmtP(ind.at[i]))+kv('VWAP',fmtP(ind.vw[i]),b[i].c>=ind.vw[i]?'--sbuy':'--ssell','vwap')+kv('EMA 9',fmtP(ind.e9[i]),null,'ema')+kv('EMA 21',fmtP(ind.e21[i]),null,'ema')+kv('Supertrend',(ind.st.dir[i]>0?'UP ':'DOWN ')+fmtP(ind.st.line[i]),ind.st.dir[i]>0?'--sbuy':'--ssell','st');
   if(ind.hasVol&&sideCk&&sideCk.vol!=null)h+=kv('Volume',sideCk.vol?'SPIKE':'normal',null,'vol');
-  {const x=macdX(it);if(x){const T=ts=>istT(ts*1000),txt=x.st==='up'?'▲ crossed up ✓':x.st==='dn'?'▼ crossed down ✓':x.st==='pend'?(x.s>0?'▲':'▼')+' ⏳ confirming':'— no fresh cross';
-    const tip=x.st==='pend'?'Crossed on the last closed 5m candle — counts only if it still holds when the next candle closes':x.st==='none'?'No confirmed MACD/signal crossover in the last 30 minutes (5m candles)':`Confirmed ${x.s>0?'bullish':'bearish'} crossover on the ${T(x.t)} candle (confirmed ${T(x.tc)}), ${x.age} min ago`;
+  {const x=macdX(it);if(x){const T=ts=>istT(ts*1000),txt=x.st==='up'?`▲ up · ${T(x.t)} ✓`:x.st==='dn'?`▼ down · ${T(x.t)} ✓`:'— no fresh cross';
+    const tip=x.st==='none'?'No confirmed MACD/signal crossover in the last 30 minutes (5m candles)':`${x.s>0?'Bullish':'Bearish'} crossover on the ${T(x.t)} 5-min candle (closed ${T(x.tc)}), ${x.age} min ago`;
     h+=`<div class="kv mcx ${x.st}" title="${tip}"><span class="label">MACD 5m</span><b class="num">${txt}</b></div>`}}
   if(tr&&!tr.opt){const rc=tr.risk||riskCheck(it,tr);h+=kv('Size',rc.qty!=null?`${rc.qty} ${rc.unit}`:'—',rc.verdict==='PASS'?'--sbuy':'--ssell')+kv('Risk check',rc.verdict,rc.verdict==='PASS'?'--sbuy':'--ssell');{const c=oddsCal(tr,it);if(c!=null)h+=kv('T1 before stop',Math.round(c*100)+'%',c>=.56?'--sbuy':c<=.44?'--ssell':null)}}
   if(tr&&tr.opt)h+=kv('Option signal',`BUY ${tr.strike} ${tr.type} @ ${fmtP(tr.entry)}`,'--sbuy')+kv('Live points',it.price?fmtPts(it.price-tr.entry):'—',it.price&&it.price>=tr.entry?'--sbuy':'--ssell')+kv('Per lot',it.price?`${it.price>=tr.entry?'+':'−'}₹${Math.round(Math.abs(it.price-tr.entry)*tr.lot).toLocaleString('en-IN')}`:'—',it.price&&it.price>=tr.entry?'--sbuy':'--ssell');
@@ -2751,19 +2757,39 @@ function drawMacd(it){if(!CH)return;const b=S.chart.bars,sh=t=>t+IST;for(const s
   macdPanes();macdLabel()}
 function macdLabel(i){const L=$('#macdLbl');if(!L||!CH||!CH.mc)return;const mc=CH.mc;if(i==null)i=mc.m.length-1;const P=MACDP();const f=v=>isNaN(v)?'—':(Math.abs(v)>=100?v.toFixed(1):v.toFixed(Math.abs(v)>=1?2:4));
   const h=mc.h[i];L.innerHTML=`<b>MACD ${P.f},${P.s},${P.g}</b> <span style="color:${indCol('mL')}">MACD ${f(mc.m[i])}</span> <span style="color:${indCol('mS')}">Signal ${f(mc.g[i])}</span> <span style="color:var(${h>=0?'--sbuy':'--ssell'})">Hist ${h>=0?'+':''}${f(h)}</span>`}
-/* MACD crossover with confirmation: closed candles only; the cross must still hold when the NEXT candle closes, and the
-   MACD–signal gap must be at least 5% of ATR then (ignores hairline touch-and-go crosses). Returns every confirmed cross. */
-function macdCrosses(b,mc){const at=atrArr(b,14),out=[];let pend=null;
-  for(let i=1;i<b.length;i++){const d0=mc.m[i-1]-mc.g[i-1],d1=mc.m[i]-mc.g[i];if(isNaN(d0)||isNaN(d1))continue;
-    if(pend&&i===pend.i+1){const s=Math.sign(d1);if(s===pend.s&&Math.abs(d1)>=0.05*(at[i]||0))out.push({i:pend.i,c:i,s,t:b[pend.i].t,tc:b[i].t});pend=null}
-    if(Math.sign(d0)!==Math.sign(d1)&&d1!==0)pend={i,s:Math.sign(d1)}}
+/* MACD crossover: closed candles only. A cross counts when its 5-min candle closes with the MACD–signal gap at least 5% of ATR
+   (ignores hairline touch-and-go). If the gap is still hairline at that close, it can still confirm when the NEXT candle closes. */
+function macdCrosses(b,mc){const at=atrArr(b,14),out=[];let pend=null;const d=i=>mc.m[i]-mc.g[i],ok=(i,s)=>Math.sign(d(i))===s&&Math.abs(d(i))>=0.05*(at[i]||0);
+  for(let i=1;i<b.length;i++){if(isNaN(d(i-1))||isNaN(d(i)))continue;
+    if(pend&&i===pend.i+1){if(ok(i,pend.s))out.push({i:pend.i,c:i,s:pend.s,t:b[pend.i].t,tc:b[i].t+(b[1].t-b[0].t)});pend=null}
+    const s0=Math.sign(d(i-1)),s1=Math.sign(d(i));if(s1&&s0!==s1){if(ok(i,s1))out.push({i,c:i,s:s1,t:b[i].t,tc:b[i].t+(b[1].t-b[0].t)});else pend={i,s:s1}}}
   return {out,pend}}
 // the checklist chip: always 5-minute candles (same as the signals), whatever chart timeframe is shown
 function macdX(it){if(!it||!it.b1||it.b1.length<250||it.def.opt)return null;let b=aggBars(it.b1,5,isNse(it.def));if(b.length&&b[b.length-1].t+300>nowSec())b=b.slice(0,-1);if(b.length<60)return null;
-  const mc=macdCalc(b),{out,pend}=macdCrosses(b,mc),n=b.length-1,last=out[out.length-1],dn=mc.m[n]-mc.g[n];
-  if(pend&&pend.i===n)return {st:'pend',s:pend.s,t:b[n].t};
-  if(last&&Math.sign(dn)===last.s&&n-last.c<=6)return {st:last.s>0?'up':'dn',s:last.s,age:(n-last.i+1)*5,t:last.t,tc:last.tc};
+  const mc=macdCalc(b),{out}=macdCrosses(b,mc),n=b.length-1,last=out[out.length-1],dn=mc.m[n]-mc.g[n];
+  if(last&&Math.sign(dn)===last.s&&n-last.c<=6)return {st:last.s>0?'up':'dn',s:last.s,age:Math.round((nowSec()-last.tc)/60),t:last.t,tc:last.tc};
   return {st:'none',s:Math.sign(dn)}}
+/* 🔔 MACD cross pop-ups: NIFTY FUT, SENSEX FUT, Bitcoin, XAUT, ETH — only crosses WITH the bigger trend; crypto / gold quiet 11 pm–7 am.
+   Stays on screen until you close it. The server sends the same as a phone notification when the app is closed. */
+const MX_IDS=[['u:FUT|NIFTY','NIFTY FUT'],['u:FUT|SENSEX','SENSEX FUT'],['d:BTCUSD','Bitcoin'],['d:XAUTUSD','Gold XAUT'],['d:ETHUSD','Ethereum']];
+const mxOn=id=>((CFG.mxOn||{})[id])!==false;
+const MXS={said:store.get('pt.mxSaid',{}),pops:store.get('pt.mxPops',[])};
+function mxScan(){if(PANE)return;let ch=false;const now=nowSec();
+  for(const [id,nm] of MX_IDS){if(!mxOn(id))continue;const it=S.inst.get(id);if(!it)continue;const x=macdX(it);if(!x||!(x.st==='up'||x.st==='dn'))continue;
+    const key=id+'@'+x.t;if(MXS.said[key])continue;MXS.said[key]=Date.now();ch=true;if(now-x.tc>6*60)continue;
+    const ev=it.eng&&it.eng.last,trend=ev?ev.trend:0;if(trend!==x.s)continue;
+    if(id.startsWith('d:')){const h=istParts().h;if(h>=23||h<7)continue}
+    MXS.pops.unshift({k:key,id,nm,s:x.s,px:it.price,t:x.t,at:Date.now()});MXS.pops=MXS.pops.slice(0,10);try{tone(SOUNDS.t1);vibe('t1')}catch(e){}}
+  if(ch){for(const k of Object.keys(MXS.said))if(Date.now()-MXS.said[k]>2*86400e3)delete MXS.said[k];store.set('pt.mxSaid',MXS.said);store.set('pt.mxPops',MXS.pops);mxRender()}}
+function mxRender(){let el=$('#mxPops');if(!el){el=document.createElement('div');el.id='mxPops';el.setAttribute('role','alert');document.body.appendChild(el);
+    el.addEventListener('click',e=>{const x=e.target.closest('[data-mxx],[data-mxo],[data-mxall]');if(!x)return;
+      if(x.dataset.mxall)MXS.pops=[];else{const k=(x.dataset.mxx||x.dataset.mxo);const p=MXS.pops.find(q=>q.k===k);MXS.pops=MXS.pops.filter(q=>q.k!==k);if(x.dataset.mxo&&p){try{openChart(p.id)}catch(err){}}}
+      store.set('pt.mxPops',MXS.pops);mxRender()})}
+  if(PANE||!MXS.pops.length){el.hidden=true;el.innerHTML='';return}el.hidden=false;
+  el.innerHTML=MXS.pops.map(p=>`<div class="mxp ${p.s>0?'up':'dn'}"><div class="mxh"><b>${p.s>0?'📈 MACD crossed UP':'📉 MACD crossed DOWN'}</b><button data-mxx="${p.k}" aria-label="Close">✕</button></div>
+    <div><b>${esc(p.nm)}</b> · ${istT(p.t*1000)} candle (5m) · price ${p.px?fmtP(p.px):'—'} · with the bigger trend</div><div class="mxb"><button data-mxo="${p.k}">Open chart</button><span class="label">${agoTx(p.at)==='now'?'just now':agoTx(p.at)+' ago'}</span></div></div>`).join('')
+    +(MXS.pops.length>1?`<button class="mxall" data-mxall="1">Close all (${MXS.pops.length})</button>`:'')}
+setInterval(()=>{try{mxScan()}catch(e){}},15000);setTimeout(()=>{try{mxRender()}catch(e){}},3000);
 // live: refresh the last MACD values as the candle moves (every 2 s)
 function macdLive(){if(!CH||!CH.show.macd||!CH.mc||!S.chart.bars.length)return;const now=Date.now();if(now-(CH.mcT||0)<2000)return;CH.mcT=now;const b=S.chart.bars;
   if(CH.mc.m.length!==b.length){const it=chartInst();if(it)drawMacd(it);return}const mc=macdCalc(b);CH.mc=mc;const i=b.length-1,t=b[i].t+IST;const up=toHex(CH.k.up),dn=toHex(CH.k.dn);
@@ -5505,7 +5531,7 @@ function renderEvStrip(){const el=$('#evStrip');if(!el)return;const f=FD();const
   el.hidden=true}
 let nwT=0;function onFeed(e){if(e&&/^(lab|condor|kronos)/.test(e.detail||'')){try{renderLab()}catch(x){}return}if(e&&e.detail==='signals')srvSyncAll();if(e&&e.detail==='expclose'&&EC.on)try{ecRender()}catch(x){}if(e&&(e.detail==='swing'||e.detail==='swingx')&&typeof booted!=='undefined'&&booted)try{swingCheck()}catch(x){}if(e&&e.detail==='futures'&&typeof booted!=='undefined'&&booted){syncInstruments();renderFilters()}clearTimeout(nwT);nwT=setTimeout(()=>{renderNews();newsBadge();renderEvStrip();if(S.view==='scan')for(const it of S.inst.values())markDirty(it)},250)}
 /* notifications settings */
-function npPrefs(){const p=CFG.push||{};const W=SWC();return {sig:p.sig!==false,news:p.news!==false,data:p.data!==false,move:p.move!==false,nse:!!p.nse,swing:W.on!==false,swq:W.quiet!==false,algo:true,mute:allDefs().filter(d=>sigOff(d)).map(d=>d.id)}}
+function npPrefs(){const p=CFG.push||{};const W=SWC();return {sig:p.sig!==false,news:p.news!==false,data:p.data!==false,move:p.move!==false,nse:!!p.nse,swing:W.on!==false,swq:W.quiet!==false,algo:true,mute:allDefs().filter(d=>sigOff(d)).map(d=>d.id),macd:MX_IDS.some(([id])=>mxOn(id)),macdOff:MX_IDS.filter(([id])=>!mxOn(id)).map(([id])=>id)}}
 function npMsg(t,ok){const m=$('#npMsg');m.className='msg'+(ok?' ok':'');m.textContent=t||''}
 function renderPush(){const P=window.paisaPush;const p=npPrefs();$('#npSig').checked=p.sig;$('#npNews').checked=p.news;$('#npData').checked=p.data;$('#npMove').checked=p.move;$('#npNse').checked=p.nse;$('#sEvPause').checked=CFG.evPause!==false;
   const i=P?P.info():{state:'unsupported'};const T={on:'On for this device.',off:'Off on this device.',blocked:'Blocked: allow notifications for this site in the browser settings, then tap Turn on.',unsupported:'This browser does not support push notifications.','ios-home':'On iPhone/iPad: tap Share → Add to Home Screen, open TradeBot from the Home Screen, then turn this on.'};
@@ -5513,6 +5539,8 @@ function renderPush(){const P=window.paisaPush;const p=npPrefs();$('#npSig').che
 function wirePush(){const save=async()=>{CFG.push={sig:$('#npSig').checked,news:$('#npNews').checked,data:$('#npData').checked,move:$('#npMove').checked,nse:$('#npNse').checked};saveCfg();
     try{if(window.paisaPush&&await window.paisaPush.prefs(npPrefs()))npMsg('Saved',true)}catch(e){npMsg('Could not save: '+(e.code||e.message))}};
   ['#npSig','#npNews','#npData','#npMove','#npNse'].forEach(k=>$(k).onchange=save);
+  const mx=$('#mxSet');if(mx){mx.innerHTML=MX_IDS.map(([id,nm])=>`<div class="tg"><span>${nm}</span><label class="switch"><input type="checkbox" data-mxid="${id}" ${mxOn(id)?'checked':''}><span></span></label></div>`).join('');
+    mx.onchange=async e=>{const id=e.target.dataset.mxid;if(!id)return;CFG.mxOn={...(CFG.mxOn||{}),[id]:e.target.checked};saveCfg();try{if(window.paisaPush&&await window.paisaPush.prefs(npPrefs()))npMsg('Saved',true)}catch(err){}}}
   $('#sFut').onchange=e=>{CFG.futs=e.target.checked;saveCfg();syncInstruments();renderFilters()};
   $('#sSrv').onchange=e=>{CFG.srv=e.target.checked;saveCfg();for(const it of S.inst.values()){if(it.active&&it.active.srv&&!srvCovers(it.def))it.active=null;if(it.b1.length)engine(it,false);markDirty(it)}renderSrvMsg()};
   $('#sEvPause').onchange=e=>{CFG.evPause=e.target.checked;saveCfg();onFeed()};
@@ -5860,7 +5888,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#anzExp');if(b)e
 let booted=false;window.startApp=()=>{if(booted)return;booted=true;document.body.classList.remove('locked');boot();paneStart();setTimeout(backInit,1500)};
 window.appToast=(t,b,ms)=>{try{toast('info',t,b,'',null,ms||5000)}catch(e){}};
 </script>
-<script type="module" src="auth.js?v=21.24"></script>
+<script type="module" src="auth.js?v=21.26"></script>
 <script>
 // login background: drifting neural network with signal pulses, and a boot line. Stops as soon as you're signed in.
 (()=>{const cv=document.getElementById('lgNet');if(!cv)return;const g=cv.getContext('2d');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
