@@ -1293,7 +1293,7 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.26</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.27</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1430,7 +1430,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.26 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.27 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div class="panel set">
@@ -2769,9 +2769,9 @@ function macdX(it){if(!it||!it.b1||it.b1.length<250||it.def.opt)return null;let 
   const mc=macdCalc(b),{out}=macdCrosses(b,mc),n=b.length-1,last=out[out.length-1],dn=mc.m[n]-mc.g[n];
   if(last&&Math.sign(dn)===last.s&&n-last.c<=6)return {st:last.s>0?'up':'dn',s:last.s,age:Math.round((nowSec()-last.tc)/60),t:last.t,tc:last.tc};
   return {st:'none',s:Math.sign(dn)}}
-/* 🔔 MACD cross pop-ups: NIFTY FUT, SENSEX FUT, Bitcoin, XAUT, ETH — only crosses WITH the bigger trend; crypto / gold quiet 11 pm–7 am.
+/* 🔔 MACD cross pop-ups: NIFTY 50, SENSEX (spot), NIFTY FUT, SENSEX FUT, Bitcoin, XAUT, ETH — only crosses WITH the bigger trend; crypto / gold quiet 11 pm–7 am.
    Stays on screen until you close it. The server sends the same as a phone notification when the app is closed. */
-const MX_IDS=[['u:FUT|NIFTY','NIFTY FUT'],['u:FUT|SENSEX','SENSEX FUT'],['d:BTCUSD','Bitcoin'],['d:XAUTUSD','Gold XAUT'],['d:ETHUSD','Ethereum']];
+const MX_IDS=[['u:NSE_INDEX|Nifty 50','NIFTY 50'],['u:BSE_INDEX|SENSEX','SENSEX'],['u:FUT|NIFTY','NIFTY FUT'],['u:FUT|SENSEX','SENSEX FUT'],['d:BTCUSD','Bitcoin'],['d:XAUTUSD','Gold XAUT'],['d:ETHUSD','Ethereum']];
 const mxOn=id=>((CFG.mxOn||{})[id])!==false;
 const MXS={said:store.get('pt.mxSaid',{}),pops:store.get('pt.mxPops',[])};
 function mxScan(){if(PANE)return;let ch=false;const now=nowSec();
@@ -5888,7 +5888,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#anzExp');if(b)e
 let booted=false;window.startApp=()=>{if(booted)return;booted=true;document.body.classList.remove('locked');boot();paneStart();setTimeout(backInit,1500)};
 window.appToast=(t,b,ms)=>{try{toast('info',t,b,'',null,ms||5000)}catch(e){}};
 </script>
-<script type="module" src="auth.js?v=21.26"></script>
+<script type="module" src="auth.js?v=21.27"></script>
 <script>
 // login background: drifting neural network with signal pulses, and a boot line. Stops as soon as you're signed in.
 (()=>{const cv=document.getElementById('lgNet');if(!cv)return;const g=cv.getContext('2d');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
