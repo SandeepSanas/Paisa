@@ -596,7 +596,7 @@ button.nwblink{animation:nwBlink 1.1s ease-in-out infinite}button.nwblink .dot{b
 .kv.mcx.pend b{color:#ffc24d}.kv.mcx.none b{color:var(--dim)}
 .kv.mcx.form{animation:mxBlink 1.2s ease-in-out infinite}.kv.mcx.fup{border-color:var(--sbuy)}.kv.mcx.fup b{color:var(--sbuy)}.kv.mcx.fdn{border-color:var(--ssell)}.kv.mcx.fdn b{color:var(--ssell)}
 @keyframes mxBlink{0%,100%{opacity:1;box-shadow:0 0 0 2px currentColor inset,0 0 14px rgba(255,200,80,.45)}50%{opacity:.35;box-shadow:none}}
-.mxwt{color:var(--sbuy);font-weight:700}.exg.blk{border-color:#ff5252;color:#ffb3b3}.exst{color:#ffb14d}.mxag{color:#ffb14d;font-weight:700}
+.mxwt{color:var(--sbuy);font-weight:700}.osgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin:6px 0}.oscard{padding:10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}.oscard.live{border-color:#ffb14d}.oscard.wait{opacity:.55}.osh{display:flex;justify-content:space-between;font:13px var(--f-ui)}.osh span{color:var(--dim)}.osm{margin:6px 0;font:600 14px var(--f-ui)}.osm small{color:var(--dim);font-weight:400}.osl.up{color:var(--sbuy)}.osl.dn{color:var(--ssell)}.osw{margin:4px 0 6px 16px;padding:0;font:12.5px/1.45 var(--f-ui)}.osres{margin-top:6px;font:600 12.5px var(--f-ui);color:var(--dim)}.osres.ok{color:var(--sbuy)}.osres.no{color:var(--ssell)}.osday{display:flex;justify-content:space-between;gap:8px;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.06);font:12.5px var(--f-ui)}.ogtl{margin:6px 0 8px;padding:8px 10px;border-radius:10px;background:rgba(80,140,255,.08);border:1px solid rgba(80,140,255,.3);font:13px/1.45 var(--f-ui)}.ogsteps{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ogsteps span{padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.05);font-size:12px;color:var(--dim)}.ogsteps span b{margin-right:5px;color:var(--fg,#fff)}.ogsteps span.now{background:rgba(255,177,77,.2);color:#ffd28a;outline:1px solid #ffb14d}.ogsteps span.done{opacity:.5;text-decoration:line-through}.ogh{margin:8px 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}.ogw{font:13px/1.45 var(--f-ui);color:var(--dim)}.ogw b{color:var(--fg,#fff)}.ogn{margin:8px 0;padding:10px;border-radius:10px;background:rgba(255,255,255,.05);font:700 16px/1.4 var(--f-ui)}.ogn small{display:block;font:400 12px/1.4 var(--f-ui);color:var(--dim);margin-top:3px}.ogn.go.dn{background:rgba(255,82,82,.12);border-color:var(--ssell);color:var(--ssell)}.ogn.go{background:rgba(0,230,118,.12);border:1px solid var(--sbuy);color:var(--sbuy)}.ogr{font:600 12.5px var(--f-ui);color:var(--dim)}details.ogd>summary{cursor:pointer;padding:8px 4px;font:700 13px var(--f-ui)}details.ogd>summary span{font-weight:400;color:var(--dim)}.dsNow{margin:8px 0;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);font:600 14px/1.4 var(--f-ui)}.dsNow span{font-weight:400;color:var(--dim);font-size:12px}.dsNow.up{border-left:3px solid var(--sbuy)}.dsNow.dn{border-left:3px solid var(--ssell)}.dsBtns{display:flex;gap:8px;margin-top:8px}.dsDay{display:flex;justify-content:space-between;padding:10px 4px 4px;font:700 13px var(--f-ui);border-bottom:1px solid rgba(255,255,255,.08)}.dsbar{position:absolute;left:8px;top:8px;z-index:6;padding:5px 8px;border-radius:8px;background:rgba(20,24,40,.9);border:1px solid #ffb14d;font:12px var(--f-ui);max-width:80%}.dsbar button{margin-left:6px;background:none;border:0;color:inherit;cursor:pointer}.exg.blk{border-color:#ff5252;color:#ffb3b3}.exst{color:#ffb14d}.mxag{color:#ffb14d;font-weight:700}
 .vollbl{position:absolute;left:8px;z-index:2;pointer-events:none;font:500 11px/1.35 var(--f-ui);color:var(--text);background:color-mix(in srgb,var(--deep,#0b1122) 82%,transparent);border:1px solid var(--line);padding:3px 8px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .vollbl .vl1{display:flex;align-items:baseline;gap:7px;white-space:nowrap}.vollbl .vlk{font-weight:700;letter-spacing:.08em;font-size:9.5px;color:var(--dim)}.vollbl .vlt{font-size:10px;color:var(--dim)}
 .vollbl b{font:700 13px var(--f-num)}.vollbl .vlr{font-size:10px;font-weight:600;border:1px solid;border-radius:6px;padding:0 5px}.vollbl .vl2{font-size:10px;color:var(--dim);white-space:nowrap}
@@ -1297,7 +1297,7 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.29</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.30</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1378,7 +1378,7 @@ body:not(.locked) .login{display:none}
     <section class="view" id="v-opt" hidden>
       <div class="ohead">
         <div class="h2"><h2>Options &amp; OI</h2></div>
-        <div class="seg" id="oMode"><button data-m="chain" class="on">Chain</button><button data-m="jp">🎰 Jackpot</button><button data-m="ec">⏱ Expiry close</button><button data-m="gz">🔥 2 PM pressure</button></div>
+        <div class="seg" id="oMode"><button data-m="chain" class="on">Chain</button><button data-m="jp">🎰 Jackpot</button><button data-m="ec">⏱ Expiry close</button><button data-m="os">🕐 Sessions</button><button data-m="gz">🔥 2 PM pressure</button></div>
         <select id="oIdx" aria-label="Index"></select>
         <select id="oExp" aria-label="Expiry"></select>
         <span class="label" id="oUpd"></span>
@@ -1388,6 +1388,7 @@ body:not(.locked) .login{display:none}
       <div id="jpBody" hidden></div>
       <div id="ecBody" hidden></div>
       <div id="gzBody" hidden></div>
+      <div id="osBody" hidden></div>
     </section>
 
     <!-- LOG -->
@@ -1421,7 +1422,6 @@ body:not(.locked) .login{display:none}
         <b>OI agreed / disagreed:</b> at each entry the server notes whether TradeBot's OI reading pointed the same way. It never blocks a trade; it shows whether an OI filter would have helped. <br>
         <b>Bitcoin and Gold</b> run the same five ideas on Delta's futures, 24 hours a day. Column 1 follows the main TradeBot signal for that market; columns 2–5 use the market's own candles and volume. Same for all five: stop beyond the last 5 candles (the app's rule) but never tighter than 0.25% of the price, T1 at 1× and T2 at 2× the risk, half booked at T1 and the stop moved to entry, 2-hour time exit, 0.03 BTC / 1 XAUT, real Delta fees, results in rupees at ₹88 a dollar. There is no option-chain OI for these markets. <b>Column 6, Anti-Gravity script</b> (Bitcoin and Gold only), runs your TradingView script with its own rules, not the shared ones: stop about 2.85× ATR, half booked at 0.9× the risk, stop then moved just past entry, exits only when a 5-minute candle closes beyond its trailing stop, and a direct switch when the opposite signal comes.<br>
         <br>
-        <b>NIFTY condor</b> (paper, 1 lot): one weekly iron condor, opened at 10:00 am on the first market day with 4–8 days to expiry. Sell the call and put about 2.5% away from NIFTY, buy protection 400 points further out (worst case about ₹21,000–25,000). Close if NIFTY touches a sold strike, if the loss reaches 2× the credit, or at 12:00 noon on expiry day. Charges: ₹20 an order, STT 0.15% of sold premium, exchange fees, GST, stamp duty and ₹0.50 a unit slippage on every leg. Judge it after 8–12 weeks.<br>
         <b>Judge a strategy only after about 40 trades.</b> Educational test only.</p></div>
     </section>
 
@@ -1434,7 +1434,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.29 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.30 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div class="panel set">
@@ -1904,7 +1904,7 @@ let WATCH=store.get('pt.watch',null)||DEFAULT_WATCH.slice();
 const saveWatch=()=>store.set('pt.watch',WATCH);
 (()=>{let ch=false;for(const d of WATCH)if(d.src==='delta'&&DX_MIG[d.sym]){d.sym=DX_MIG[d.sym];ch=true}
   if(!CFG.bstk1){CFG.bstk1=1;store.set('pt.cfg',CFG);for(const id of ['d:ETHUSD','d:SPCXBUSD','d:ANTBUSD'])if(!WATCH.some(d=>d.id===id||d.sym===id.slice(2))){WATCH.push({...DEFAULT_WATCH.find(d=>d.id===id)});ch=true}}
-  // v21.29: MIDCAP NIFTY and BANKEX (spot + futures) for MACD cross alerts only, so their own trade signals start OFF
+  // v21.30: MIDCAP NIFTY and BANKEX (spot + futures) for MACD cross alerts only, so their own trade signals start OFF
   if(!CFG.mx2){CFG.mx2=1;store.set('pt.cfg',CFG);for(const id of ['u:NSE_INDEX|NIFTY MID SELECT','u:BSE_INDEX|BANKEX'])if(!WATCH.some(d=>d.id===id)){WATCH.push({...DEFAULT_WATCH.find(d=>d.id===id)});ch=true}
     for(const id of ['u:FUT|MIDCPNIFTY','u:FUT|BANKEX'])N50CFG[id]={...(N50CFG[id]||{}),sig:false};saveN50()}
   if(ch)saveWatch()})();
@@ -2480,7 +2480,7 @@ function show(v){if(v==='news')setTimeout(()=>{try{nwfSeenIds(nwfList().flatMap(
   if(v!=='chart'&&$('#chTimer'))$('#chTimer').hidden=true;if(v==='chart'){if(MC.n>1)renderLayout();else{$('#chLay')&&$('#chLay').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.n===1));loadChart(back&&!!CH&&S.chart.loaded===(S.chart.id+'@'+S.chart.tf))}}
   if(v!=='chart'&&MC.panes.length)mcDestroy();if(v==='opt')initOpt();if(v==='lab')openLab();if(v==='log')renderLog();if(v==='algo')renderAlgo();if(v==='set')renderSettings();if(v==='news')renderNews();window.scrollTo(0,0)}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
-function openChart(id){S.chart.id=id;setTimeout(()=>{chFlowRender();flowTick();try{exScan()}catch(e){}},50);if(MC.n>1){MC.n=1;mcSave();$('#v-chart').classList.remove('multi');$('#mGrid').hidden=true;mcDestroy()}show('chart')}
+function openChart(id){S.chart.dsw=openChart._ds||null;openChart._ds=null;S.chart.id=id;setTimeout(()=>{chFlowRender();flowTick();try{exScan()}catch(e){}},50);if(MC.n>1){MC.n=1;mcSave();$('#v-chart').classList.remove('multi');$('#mGrid').hidden=true;mcDestroy()}show('chart')}
 
 /* ---------- chart ---------- */
 let CH=null;
@@ -2553,10 +2553,23 @@ function drawChart(it,fit){const b=S.chart.bars;if(!CH||!b.length)return;const s
   if(!d.opt){if(it.eng)for(const s of it.eng.sigs)add(s.t,s.side,s.side>0?'B':'S');
   for(const l of LOG)if(l.inst===d.id&&!(it.active&&l.id===it.active.id))add(l.t,l.side,l.side>0?'BUY':'SELL')}
   if(CH.show.macd&&!d.opt)for(const v of CH.divs||[])mk.set(v.t2+':div'+v.side,{time:sh(v.t2),position:v.side>0?'belowBar':'aboveBar',color:v.side>0?CH.k.up:CH.k.dn,shape:'circle',text:v.side>0?'BULL DIV':'BEAR DIV'});
+  try{dsMarks(it,mk,S1,off,times,sh)}catch(e){}
   CH.candle.setMarkers([...mk.values()].sort((a,c)=>a.time-c.time));
-  drawLines(it);drRender();drLoop();
+  drawLines(it);try{dsLine(it)}catch(e){}drRender();drLoop();
   if(fit)applyView()
   S.chart.ind=ind;renderReadout(it);updTimer();volLabel(CH&&CH.xhair?CH.volI:null)}
+// Dominant Swing mode (opened from Lab → Dominant Swing): its real entries / exits replace the usual markers, plus its stop line
+function dsMk(it){const k=S.chart.dsw;if(!k||DSW_ID[k]!==it.def.id)return null;return ((window.FEED||{}).dswing||{}).mk?.[k]||null}
+function dsMarks(it,mk,S1,off,times,sh){const m=dsMk(it);const bar=$('#dsBar');if(!m){if(bar)bar.hidden=true;return}mk.clear();
+  const put=(t,o)=>{const bt=bucketOf(t,S1,off);if(times.has(bt))mk.set(bt+':'+o.text,{time:sh(bt),...o})};
+  for(const t of (m.trades||[]).slice(0,60)){put(t.t-300,{position:t.s>0?'belowBar':'aboveBar',color:t.s>0?CH.k.up:CH.k.dn,shape:t.s>0?'arrowUp':'arrowDown',text:t.s>0?'BUY':'SELL'});
+    put(t.out-300,{position:t.s>0?'aboveBar':'belowBar',color:t.rs>=0?'#00e676':'#ff5252',shape:'square',text:(t.rs>=0?'+':'−')+'₹'+Math.abs(t.rs).toLocaleString('en-IN')})}
+  if(m.pos)put(m.pos.t-300,{position:m.pos.s>0?'belowBar':'aboveBar',color:m.pos.s>0?CH.k.up:CH.k.dn,shape:m.pos.s>0?'arrowUp':'arrowDown',text:(m.pos.s>0?'BUY':'SELL')+' (open)'});
+  let el=bar;if(!el){el=document.createElement('div');el.id='dsBar';el.className='dsbar';document.querySelector('.chartbox').appendChild(el)}
+  el.hidden=false;el.innerHTML=`🧭 <b>Dominant Swing</b> · arrows = entries, squares = exits with ₹ after charges${m.pos?' · dotted line = stop':''} <button data-dsx="1">✕</button>`;
+  el.querySelector('[data-dsx]').onclick=()=>{S.chart.dsw=null;el.hidden=true;loadChart(true)}}
+function dsLine(it){if(CH.dsPL){try{CH.candle.removePriceLine(CH.dsPL)}catch(e){}CH.dsPL=null}const m=dsMk(it);if(!m||!m.pos)return;
+  CH.dsPL=CH.candle.createPriceLine({price:m.pos.stop,color:'#ffb14d',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:'DS stop'})}
 // trade level lines: after T1 the stop sits on the entry price, so that line is labelled "SL = ENTRY" and drawn thicker
 function drawLines(it){if(!CH)return;try{drawSwingLines()}catch(e){}try{swxChartLines()}catch(e){}for(const pl of CH.lines)try{CH.candle.removePriceLine(pl)}catch(e){}CH.lines=[];const tr=actOf(it);CH.lineSig=tr?tr.id+tr.status:'';
   for(const a of PA)if(a.inst===it.def.id&&!a.done)CH.lines.push(CH.candle.createPriceLine({price:a.price,color:'#c49bff',lineWidth:1,lineStyle:1,axisLabelVisible:true,title:'🔔 ALERT'}));
@@ -3291,7 +3304,7 @@ $('#chFloat').onclick=()=>{const it=chartInst();if(!it)return;openFloat(it.def.i
 
 /* ---------- options & OI ---------- */
 let optInit=false;
-function initOpt(silent){if(!optInit){optInit=true;$('#oCalc').onclick=()=>openCalc();$('#oMode').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;if(b.dataset.m==='gz'){jpMode(false);ecMode(false);gzMode(true)}else if(b.dataset.m==='ec'){gzMode(false);jpMode(false);ecMode(true)}else{gzMode(false);ecMode(false);jpMode(b.dataset.m==='jp')}};if(JP.on)setTimeout(()=>jpMode(true),0);$('#oIdx').innerHTML=OPT_IDX.map((o,i)=>`<option value="${i}">${o.n}</option>`).join('');
+function initOpt(silent){if(!optInit){optInit=true;$('#oCalc').onclick=()=>openCalc();$('#oMode').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;if(b.dataset.m==='os'){gzMode(false);ecMode(false);jpMode(false);osMode(true);return}osMode(false);if(b.dataset.m==='gz'){jpMode(false);ecMode(false);gzMode(true)}else if(b.dataset.m==='ec'){gzMode(false);jpMode(false);ecMode(true)}else{gzMode(false);ecMode(false);jpMode(b.dataset.m==='jp')}};if(JP.on)setTimeout(()=>jpMode(true),0);$('#oIdx').innerHTML=OPT_IDX.map((o,i)=>`<option value="${i}">${o.n}</option>`).join('');
   $('#oIdx').onchange=e=>{S.opt.idx=+e.target.value;S.opt.exp=null;S.opt.exps=[];S.opt.an=null;loadExp()};$('#oExp').onchange=e=>{S.opt.exp=e.target.value;loadChain()}}
   if(!CFG.token){$('#oBody').innerHTML=`<div class="empty">The option chain and OI need today's Upstox access token.<br><br><button class="btn pri" onclick="show('set')">Add token in Settings</button></div>`;$('#oExp').innerHTML='';return}
   if(!S.opt.exps.length)loadExp();else renderOpt()}
@@ -3560,6 +3573,74 @@ async function gzTick(){if(GZ.busy)return;const run=gzWin()||(GZ.on&&istParts().
 setInterval(()=>{if(!document.hidden)gzTick()},5000);
 function gzMode(on){GZ.on=on;$('#gzBody').hidden=!on;if(!on)return;document.querySelectorAll('#oMode button').forEach(b=>b.classList.toggle('on',b.dataset.m==='gz'));
   for(const id of ['#oBody','#jpBody','#oIdx','#oExp','#oCalc'])$(id).hidden=true;$('#oUpd').textContent='';gzRender();gzTick()}
+/* v21.30 Options tab made simple: every panel starts with WHAT IT IS / WHAT TO DO NOW / TRACK RECORD, the tables move under "Details",
+   and one expiry-day timeline ties 2 PM pressure → Jackpot → Expiry close together. */
+const OG_DOW={NIFTY:2,SENSEX:4};
+function ogExpToday(n){try{if(ecIsExp(n))return true}catch(e){}const g=(GZ.snaps[n]||{}).list;if(g&&g.length&&g[g.length-1].exp===ecToday())return true;try{const j=jpState(n);if(j&&j.expDay)return true}catch(e){}return false}
+function ogNextExp(n){const e=(EC.exp[n]||[])[0];if(e)return ecDay(e);const p=istParts();let d=(OG_DOW[n]-p.dow+7)%7;const t=new Date(Date.now()+IST*1000+d*86400000);return t.toUTCString().slice(0,11)}
+function ogTimeline(){const sec=ecSec(),ex=['NIFTY','SENSEX'].filter(ogExpToday),st=(a,b)=>sec>=b?'done':sec>=a?'now':'';
+  const steps=[[14*3600,14*3600+50*60,'2:00','2 PM pressure starts watching'],[14*3600+50*60,15*3600+10*60,'2:50','Pressure pick (exit by 3:10)'],[13*3600,15*3600+20*60,'1–3:20','🎰 Jackpot window (only if odds jump)'],[15*3600+15*60,15*3600+30*60,'3:15','Expiry close: cheap option check']];
+  if(!ex.length)return `<div class="ogtl"><b>📅 Not an expiry day.</b> Next expiry: NIFTY <b>${ogNextExp('NIFTY')}</b> · SENSEX <b>${ogNextExp('SENSEX')}</b>. These three tools matter mainly on expiry day.</div>`;
+  return `<div class="ogtl"><b>📅 Expiry day today: ${ex.join(' & ')}</b><div class="ogsteps">${steps.map(x=>`<span class="${st(x[0],x[1])}"><b>${x[2]}</b>${x[3]}</span>`).join('')}</div></div>`}
+function ogHdr(what,now,cls,rec){return ogTimeline()+`<div class="ogh"><div class="ogw">${what}</div><div class="ogn ${cls||''}">${now}</div><div class="ogr">📊 ${rec}</div></div>`}
+function ogWrap(key,body){return `<details class="ogd" data-ogk="${key}"${store.get('pt.ogd.'+key,false)?' open':''}><summary>Details <span>· all numbers and tables</span></summary>${body}</details>`}
+document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.matches&&t.matches('details.ogd'))store.set('pt.ogd.'+t.dataset.ogk,t.open)},true);
+function ogJackpot(){let now,cls='',rec;const on=[];for(const i of JP.ix){const n=OPT_IDX[i].n,st=jpState(n);if(st&&st.light.on){const r=st.rows.filter(x=>x.hot).sort((a,b)=>b.odds-a.odds)[0];on.push({n,r})}}
+  if(on.length){const o=on[0];cls='go';now=`🎰 Window ON · ${o.n}${o.r?`: best ${o.r.k} ${o.r.call?'CE':'PE'} at ₹${o.r.o.ltp.toFixed(1)} (≈${o.r.odds.toFixed(1)}% chance of 5x)`:''}<small>Lottery-style: about 9 in 10 tries go to zero. At most 1 lot, only money you can lose.</small>`}
+  else if(['NIFTY','SENSEX'].some(ogExpToday)){now='Nothing to do — odds are low right now.<small>It lights up only if a cheap option\'s chance of 5x reaches 5% (mostly on big-move expiry days).</small>'}
+  else now='Not an expiry day — Jackpot only works on expiry days.';
+  const d=JP.picks.filter(p=>p.mult!=null),net=d.reduce((a,p)=>a+(p.pnl||0),0);rec=d.length?`Past paper picks: ${d.length} · reached 5x: ${d.filter(p=>p.peak>=5).length} · net ${lbRs(net)}`:'No paper picks yet';
+  return ogHdr('<b>Jackpot</b> — on expiry day, spots very cheap options (₹5–30) that could multiply 5x or more if the index moves fast.',now,cls,rec)}
+function ogExpClose(){const live=ecList().filter(x=>!x.practice);let now,cls='',rec;
+  if(!live.length)now=`Not an expiry day — next: NIFTY ${ogNextExp('NIFTY')} · SENSEX ${ogNextExp('SENSEX')}`;
+  else{const parts=live.map(x=>{const d=ecDecide(x.n);if(!d)return `${x.n}: goes live at 2:55 pm`;
+      if(d.act==='BUY'){cls='go';return `👉 ${x.n}: BUY ${d.k} ${d.t} at ₹${d.px.toFixed(1)} or less (worth ≈ ₹${d.fair.toFixed(1)} at settlement)`}
+      if(d.act==='WATCH')return `${x.n}: watching — the cheap-option check runs 3:15–3:29 pm`;if(d.act==='WAIT')return `${x.n}: waiting for the 3:00 pm snapshot`;
+      if(d.act==='NONE')return `${x.n}: no cheap option right now${d.why?' ('+esc(d.why)+')':''}`;if(d.act==='LATE')return `${x.n}: done for today${EC.live[x.n]&&EC.live[x.n].fin!=null?' · settled at '+ecFmt(EC.live[x.n].fin):''}`;return `${x.n}: ${d.act.toLowerCase()}`});now=parts.join('<br>')}
+  const it=(((window.FEED||{}).expclose||{}).items||[]).filter(x=>x.v===3),pk=it.filter(x=>x.pick);
+  rec=pk.length?`Past cheap-option picks: ${pk.filter(x=>x.pick.pnl>0).length} of ${pk.length} won · avg ${(pk.reduce((a,x)=>a+x.pick.pnl/x.pick.px,0)/pk.length*100).toFixed(0)}% per pick · ${it.length-pk.length} expiries had none`:`${it.length} expiries recorded · no cheap-option pick yet`;
+  return ogHdr('<b>Expiry close</b> — on expiry day, options settle on the 3:00–3:30 pm average price. In the last 15 minutes the app looks for an option selling far below what it will likely settle at.',now,cls,rec)}
+function ogPressure(){const n=GZ.ix,sec=gzSec(),P=GZ.pick[n]&&GZ.pick[n].day===ecToday()?GZ.pick[n]:null;let now,cls='',rec;
+  if(P&&!P.none){cls=P.done?'':'go';now=P.done?`Done · paper pick ${n} ${P.k} ${P.t} closed at 3:10: ${((P.end||P.px)/P.px).toFixed(2)}× (bought ₹${P.px.toFixed(1)})`:`👉 Paper pick: ${n} ${P.k} ${P.t==='CE'?'CALL':'PUT'} at ₹${P.px.toFixed(1)} · now ${((P.now||P.px)/P.px).toFixed(2)}× · exit by 3:10 pm`}
+  else if(P&&P.none)now='No pick today — no option met the rule at 2:50 pm.';
+  else if(sec<14*3600)now='Starts at 2:00 pm — nothing to do yet.';else if(sec<14*3600+50*60)now='Watching big option positions — the pick comes at 2:50 pm. Keep the app open.';
+  else if(sec<15*3600+10*60)now='No pick (the app was not open at 2:50 pm).';else now='Done for today.';
+  const g=(((window.FEED||{}).gzone||{}).items||[]).filter(x=>x.n===n&&x.pick);rec=g.length?`Past 2:50 picks (${n}): ${g.filter(x=>x.pick.x>1).length} of ${g.length} gained by 3:10 · avg ${(g.reduce((a,x)=>a+x.pick.x,0)/g.length).toFixed(2)}×`:'No recorded picks yet';
+  return ogHdr('<b>2 PM pressure</b> — big option sellers sometimes rush to exit between 2:50 and 3:10 pm. From 2:00 pm the app watches where they are trapped and makes one paper pick at 2:50.',now,cls,rec)}
+/* 🕐 DAY SESSIONS · OI read (server feed/oisess): 4 sessions a day, a lean for the next session, and a BTST / STBT lean after 3:20 pm.
+   Paper / information only: every lean is checked later and the record is shown. */
+const OS={on:false,ix:store.get('pt.osIx','NIFTY')};
+function osMode(on){OS.on=on;$('#osBody').hidden=!on;if(!on)return;document.querySelectorAll('#oMode button').forEach(b=>b.classList.toggle('on',b.dataset.m==='os'));
+  for(const id of ['#oBody','#jpBody','#ecBody','#gzBody','#oIdx','#oExp','#oCalc'])$(id).hidden=true;$('#oUpd').textContent='';osRender()}
+function osRender(){const b=$('#osBody');if(!b||b.hidden)return;const F=(window.FEED||{}).oisess,n=OS.ix,today=ymdIST(Date.now()),sec=ecSec(),hm=Math.floor(sec/60);
+  const tabs=`<div class="seg gzt">${['NIFTY','SENSEX'].map(x=>`<button class="${x===n?'on':''}" data-osi="${x}">${x}</button>`).join('')}</div>`;
+  const days=(F&&F.days)||[],rec=days.find(d=>d.d===today),R=rec&&rec[n],lk=v=>{const a=Math.abs(v);return (v<0?'−':'+')+(a>=1e5?(a/1e5).toFixed(1)+'L':a>=1e3?(a/1e3).toFixed(0)+'k':Math.round(a))};
+  const lean=v=>v>0?'<b class="osl up">🟢 Bullish</b>':v<0?'<b class="osl dn">🔴 Bearish</b>':'<b class="osl">⚪ Neutral</b>',pt=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(0)+' pts';
+  // track record across all days for this index
+  let sN=0,sOk=0,bN=0,bOk=0,bPts=0;for(const d of days){const x=d[n];if(!x)continue;for(const s of x.sess||[])if(s.ok!=null){sN++;sOk+=s.ok}
+    const bt=x.btst;if(bt&&bt.side&&bt.res){bN++;bOk+=bt.res.ok||0;bPts+=bt.res.to1030*bt.side}}
+  const recTx=`Session leans: ${sN?`${sOk} of ${sN} right (${Math.round(100*sOk/sN)}%)`:'none checked yet'} · BTST/STBT: ${bN?`${bOk} of ${bN} right · avg ${pt(bPts/bN)} by 10:30`:'none checked yet'}`;
+  let now,cls='';const live=R&&R.sess&&R.sess[R.sess.length-1];
+  if(!R)now=hm<555||hm>=960||[0,6].includes(istParts().dow)?'Market closed. The first reading comes at about 9:25 am on the next trading day.':'Waiting for the first reading (every 10 minutes)…';
+  else if(R.btst){const bt=R.btst;cls=bt.side>0?'go':bt.side<0?'go dn':'';now=bt.side?`🌙 ${bt.side>0?'BTST':'STBT'} lean for tomorrow: ${bt.side>0?'Bullish':'Bearish'} (score ${bt.sc>0?'+':''}${bt.sc})<small>Paper idea: ${bt.side>0?'buy':'sell'} near the 3:20 pm close, exit tomorrow by 10:30 am. Overnight news can override this — learning only until the record proves it.</small>`
+      :`🌙 No BTST / STBT today — the closing session's signals are mixed (score ${bt.sc>0?'+':''}${bt.sc}).`}
+  else if(live){now=`${live.nm} session (${live.tx}) ${live.done?'finished':'so far'}: ${live.lean>0?'🟢 Bullish':live.lean<0?'🔴 Bearish':'⚪ Neutral'} lean for the next session<small>${esc((live.why||[])[0]||'No strong signal yet.')}</small>`}
+  let h=tabs+`<div class="ogh"><div class="ogw"><b>Day sessions</b> — reads where big players add or cut positions (futures and option open interest) in 4 sessions of the day, and gives a lean for the next session. After 3:20 pm it gives a BTST / STBT lean for tomorrow. Information and paper tracking only.</div><div class="ogn ${cls}">${now}</div><div class="ogr">📊 ${recTx}</div></div>`;
+  if(R){const S=R.sess||[];h+=`<div class="label" style="margin:4px 2px">Options read: expiry ${esc(R.exp||'—')}${R.expDay?' (next week\'s — today\'s expiring options are distorted)':''} · updated ${istT(R.upd)}</div><div class="osgrid">`;
+    for(const ss of [[1,'Opening','9:15–10:30'],[2,'Morning','10:30–12:30'],[3,'Afternoon','12:30–2:30'],[4,'Closing','2:30–3:20']]){const x=S.find(q=>q.i===ss[0]);
+      if(!x){h+=`<div class="oscard wait"><div class="osh"><b>${ss[1]}</b><span>${ss[2]}</span></div><div class="label">Not started</div></div>`;continue}
+      h+=`<div class="oscard ${x.done?'':'live'}"><div class="osh"><b>${x.nm}</b><span>${x.tx} · ${x.done?'done':'live'}</span></div>
+        <div class="osm">Index ${pt(x.mv)} · ${lean(x.lean)} <small>score ${x.sc>0?'+':''}${x.sc}</small></div>
+        <ul class="osw">${(x.why||[]).map(w=>`<li>${esc(w)}</li>`).join('')||'<li>No strong change</li>'}</ul>
+        <div class="label">Call wall ${x.cw||'—'} · Put wall ${x.pw||'—'} · PCR ${x.pcr1??'—'}</div>
+        ${x.lean?`<div class="osres ${x.ok===1?'ok':x.ok===0?'no':''}">${x.ok===1?'✓ Next session moved '+pt(x.next)+' — right':x.ok===0?'✗ Next session moved '+pt(x.next)+' — wrong':x.i===4?'Checked tomorrow by 10:30 am (BTST / STBT)':'Checked after the next session'}</div>`:''}</div>`}
+    h+='</div>'}
+  const past=days.filter(d=>d[n]&&d.d!==today).slice(0,10);
+  if(past.length)h+=`<details class="ogd"${store.get('pt.ogd.os',false)?' open':''} data-ogk="os"><summary>Past days <span>· leans and BTST/STBT results</span></summary>${past.map(d=>{const x=d[n],bt=x.btst;
+      return `<div class="osday"><b>${new Date(d.d+'T12:00:00+05:30').toDateString().slice(0,10)}</b><span>${(x.sess||[]).map(s=>`${s.lean>0?'🟢':s.lean<0?'🔴':'⚪'}${s.ok===1?'✓':s.ok===0?'✗':''}`).join(' ')}</span><span>${bt?bt.side?`${bt.side>0?'BTST':'STBT'} ${bt.res?(bt.res.ok?'✓':'✗')+' '+pt(bt.res.to1030*bt.side):'…'}`:'no trade':'—'}</span></div>`}).join('')}</details>`;
+  h+=`<div class="label ecnote">How the lean is scored: futures long build-up +2 / short covering +1 / short build-up −2 / long unwinding −1 · more put writing than call writing near the index up to ±2 · PCR rising +1 / falling −1 · call or put wall moving up +0.5 / down −0.5. Bullish at +1.5 or more, bearish at −1.5 or less. BTST / STBT only at ±2.5 or more.</div>`;
+  b.innerHTML=h;b.querySelectorAll('[data-osi]').forEach(x=>x.onclick=()=>{OS.ix=x.dataset.osi;store.set('pt.osIx',OS.ix);osRender()})}
+addEventListener('paisa-feed',e=>{if(e.detail==='oisess'&&OS.on&&S.view==='opt')osRender()});
 function gzRender(){const b=$('#gzBody');if(!b||b.hidden)return;
   if(!CFG.token){b.innerHTML=`<div class="empty">Needs today's Upstox access token.<br><br><button class="btn pri" onclick="show('set')">Add token in Settings</button></div>`;return}
   const n=GZ.ix,L=(GZ.snaps[n]||{}).list||[],now=L[L.length-1],sec=gzSec(),st=gzStep(n),tabs=`<div class="seg gzt">${GZ_IX.map(x=>`<button class="${x===n?'on':''}" data-gzi="${x}">${x}</button>`).join('')}</div>`;
@@ -3589,7 +3670,7 @@ function gzRender(){const b=$('#gzBody');if(!b||b.hidden)return;
       <div class="label">2:50→3:10 average move <b>${f(mine)} pts</b> vs <b>${fb(mine)} pts</b> in earlier 20-min windows · expiry days ${f(ex)} vs ${fb(ex)} pts. ${pk.length?`2:50 pick: <b>${won} of ${pk.length}</b> up by 3:10, average ${(pk.reduce((s,x)=>s+x.pick.x,0)/pk.length).toFixed(2)}×.`:'No picks yet.'} Verdict after 6–8 expiries.</div>
       ${mine.slice(0,8).map(x=>`<div class="echr"><b>${ecDay(x.date)}</b>${x.isExp?' · expiry':''}<div class="label">2:50→3:10 ${x.mv!=null?(x.mv>=0?'+':'')+x.mv.toFixed(0)+' pts':'—'} (earlier ~${x.base!=null?x.base.toFixed(0):'—'}) · ${x.pick?`pick ${x.pick.k} ${x.pick.t} ₹${x.pick.px}→₹${x.pick.end} (${x.pick.x}×, best ${x.pick.xhi}×)`:'no pick'}${x.top&&x.top[0]?` · biggest: ${x.top[0].kt} ${x.top[0].x}×`:''}</div></div>`).join('')}</div>`}
   else h+=`<div class="eccard"><div class="label">The server records every trading day from today (2:00–3:30 pm, after 3:35 pm). Results and the verdict appear here.</div></div>`;
-  b.innerHTML=h;b.querySelectorAll('[data-gzi]').forEach(x=>x.onclick=()=>{GZ.ix=x.dataset.gzi;gzRender();gzTick()})}
+  b.innerHTML=tabs+ogPressure()+ogWrap('gz',h.replace(tabs,''));b.querySelectorAll('[data-gzi]').forEach(x=>x.onclick=()=>{GZ.ix=x.dataset.gzi;gzRender();gzTick()})}
 /* ---------- 🎰 Jackpot: cheap OTM options (₹2–30) on NIFTY/SENSEX + backtested odds (2022–2026 study). Information + paper test only. ---------- */
 const JP={on:store.get('pt.jpOn',false),ix:[0,4],exp:{},expDay:'',an:{},at:0,busy:false,alerted:store.get('pt.jpAlert',{}),picks:store.get('pt.jackpot',[]),evalAt:0,lots:{}};
 const YR=365*864e5;
@@ -3662,7 +3743,7 @@ function renderJackpot(){const el=$('#jpBody');if(!el)return;if(!CFG.token){el.i
     <div class="krsum"><span>Picks<b>${ps.length}</b></span><span>Reached 5x<b>${hit}</b></span><span>Win rate<b>${done.length?Math.round(100*done.filter(p=>p.pnl>0).length/done.length)+'%':'—'}</b></span><span>Net<b style="color:var(${net>=0?'--sbuy':'--ssell'})">${lbRs(net)}</b></span></div>
     <div class="krlist">${ps.length?ps.map(p=>`<div class="krtr"><span class="d">${p.day.slice(8)}/${p.day.slice(5,7)}</span><b>${p.n} ${p.k} ${p.type}</b><span class="e">₹${f(p.p0)} → ${p.mult!=null?(p.mult).toFixed(2)+'x':'…'}</span><span class="w">${esc(p.why||'')}${p.peak?` · best ${p.peak}x`:''}${!p.done&&p.day!==today?' · not finished (app was closed)':''}</span><b class="p" style="color:var(${(p.pnl||0)>=0?'--sbuy':'--ssell'})">${p.pnl!=null?lbRs(p.pnl):'—'}</b></div>`).join(''):'<p class="note">No picks yet. A pick is made only when the window turns on. Results are checked while the app is open on that day.</p>'}</div></div>`;
   h+=`<p class="note">Updated ${JP.at?new Date(JP.at+IST*1000).toISOString().slice(11,19):'—'} · ${JP.err?esc(JP.err):'Refreshes every 15 s while open.'}</p>`;
-  el.innerHTML=h}
+  el.innerHTML=ogJackpot()+ogWrap('jp',h)}
 function jpMode(on){JP.on=on;store.set('pt.jpOn',on);document.querySelectorAll('#oMode button').forEach(b=>b.classList.toggle('on',(b.dataset.m==='jp')===on));
   $('#oBody').hidden=on;$('#jpBody').hidden=!on;for(const id of ['#oIdx','#oExp','#oCalc'])$(id).hidden=on;if(on){renderJackpot();jpLoad(true);jpEval()}}
 /* ---------- EXPIRY CLOSE: state shared by the expiry-day panel (engine below EC_W) ---------- */
@@ -3850,11 +3931,11 @@ function ecRender(){const b=$('#ecBody');if(!b||b.hidden)return;
   const act=document.activeElement&&document.activeElement.id==='ecRisk';if(act)return;
   const live=ecList();
   const next=EC_IX.map(x=>`${x.n} <b>${(EC.exp[x.n]||[])[0]?ecDay(EC.exp[x.n][0]):'—'}</b>`).join(' · ');
-  b.innerHTML=(live.length&&!live[0].practice?'':`<div class="eccard"><div class="echd"><b>No NIFTY / BANK NIFTY / SENSEX expiry today</b></div><div class="label">Next expiry: ${EC.day?next:'loading…'}<br>On expiry day this goes live at 2:55 pm, a blinking ⏱ badge appears, and you get alerts at 3:15, on any BUY, and when the settlement is known.${live.length?' Meanwhile a practice run below works every trading day, 2:55–3:40.':''}</div></div>`)+live.map(ecLiveCard).join('')
+  b.innerHTML=ogExpClose()+ogWrap('ec',(live.length&&!live[0].practice?'':`<div class="eccard"><div class="echd"><b>No NIFTY / BANK NIFTY / SENSEX expiry today</b></div><div class="label">Next expiry: ${EC.day?next:'loading…'}<br>On expiry day this goes live at 2:55 pm, a blinking ⏱ badge appears, and you get alerts at 3:15, on any BUY, and when the settlement is known.${live.length?' Meanwhile a practice run below works every trading day, 2:55–3:40.':''}</div></div>`)+live.map(ecLiveCard).join('')
     +`<details class="eccard"><summary><b>How this works (new rule from 7 Dec 2026)</b></summary><div class="label ecnote">Expiring index options now settle on the <b>average price of the index stocks from 3:00 to 3:30 pm</b> (each stock's VWAP), not on the closing auction. Expiring contracts stop trading at 3:30.<br><br>
       The app takes a snapshot of all index stocks at 3:00, then every 3 seconds works out each stock's own average since 3:00 and rebuilds the index from them: the <b>average so far</b>. The rest of the window is unknown, so the <b>projected settlement</b> = (share of the window passed × average so far) + (share left × index now). By 3:20 two thirds is fixed, so a late jump in the index moves the settlement only a third as much.<br><br>
       That is where a cheap option can appear: if NIFTY jumps in the last minutes, a call looks in the money on the live price but may settle below its strike — and the put on the other side can be under-priced. The app flags an option only if it sells for at most 60% of its fair value at the projected settlement. Big traders know this rule too, so expect such chances to be rare. Paper first; the history below records every expiry.</div></details>`
-    +ecLogHTML()+ecHistory()}
+    +ecLogHTML()+ecHistory())}
 function ecMode(on){EC.on=on;$('#ecBody').hidden=!on;if(!on)return;
   document.querySelectorAll('#oMode button').forEach(b=>b.classList.toggle('on',b.dataset.m==='ec'));
   for(const id of ['#oBody','#jpBody','#oIdx','#oExp','#oCalc'])$(id).hidden=true;$('#oUpd').textContent='';
@@ -4334,31 +4415,40 @@ function openLabOld(){}
 /* ---------- NIFTY weekly iron condor (paper, server: feed/condor + feed/condorhist) ---------- */
 /* 🧭 Dominant Swing (honest v9.3): the TradingView script's rules on NIFTY FUT / SENSEX FUT 5-min, traded where the signal is
    really confirmed (not on the old high/low where the script draws its label). Paper only, server feed/dswing. */
+const DSW_ID={NIFTY:'u:FUT|NIFTY',SENSEX:'u:FUT|SENSEX'};
+function dsOpenChart(k){if(!S.inst.has(DSW_ID[k])){toast('info','Index futures are off','Turn on index futures in Settings to see this chart.');return}openChart._ds=k;S.chart.tf=5;S.chart.range=null;openChart(DSW_ID[k])}
 function renderDSwing(){const F=window.FEED||{},D=F.dswing;$('#lbPer').closest('.field').hidden=true;
   const rs=v=>(v<0?'−':'+')+'₹'+Math.abs(Math.round(v)).toLocaleString('en-IN'),pt=v=>(v>=0?'+':'−')+Math.abs(+v).toLocaleString('en-IN',{maximumFractionDigits:1}),
-    pp=v=>(+v).toLocaleString('en-IN',{maximumFractionDigits:2}),dt=s=>{const d=new Date((s+IST)*1000).toISOString();return d.slice(8,10)+'/'+d.slice(5,7)+' '+istT(s*1000)},WHY={flip:'opposite signal',stop:'swing stop',eod:'3:15 pm close'};
-  $('#lbSub').textContent=D?(Date.now()-(D.upd||0)<900000?`Server updated ${istT(D.upd)} · 5-min candles · checked every 5 minutes 9:20 am – 3:50 pm`:`Market closed · last update ${new Date((D.upd||0)+IST*1000).toISOString().slice(5,16).replace('T',' ')}`):'Waiting for the server. If this stays, the server update has not been deployed yet.';
+    pp=v=>(+v).toLocaleString('en-IN',{maximumFractionDigits:2}),day=s=>new Date((s+IST)*1000).toISOString().slice(0,10),
+    dl=s=>{const d=new Date((s+IST)*1000);return d.toUTCString().slice(0,11)},WHY={flip:'opposite signal',stop:'stop hit',eod:'closed at 3:15 pm'},today=day(nowSec());
+  $('#lbSub').textContent=D?(Date.now()-(D.upd||0)<900000?`Live · updated ${istT(D.upd)} · paper only, no real orders`:`Market closed · paper only, no real orders`):'Waiting for the server…';
   const M=(D&&D.mk)||{};let cards='',log=[];
   for(const k of ['NIFTY','SENSEX']){const m=M[k];if(!m){cards+=`<article class="lbcard"><div class="lbh"><b>${k} FUT</b><span>waiting for data</span></div></article>`;continue}
-    const T=m.trades||[],n=T.length,net=T.reduce((s,t)=>s+t.rs,0),pts=T.reduce((s,t)=>s+t.pts,0),w=T.filter(t=>t.rs>0).length,cost=T.reduce((s,t)=>s+t.cost,0);
+    const T=m.trades||[],n=T.length,net=T.reduce((s,t)=>s+t.rs,0),w=T.filter(t=>t.rs>0).length,Td=T.filter(t=>day(t.t)===today),nd=Td.reduce((s,t)=>s+t.rs,0);
+    const P=m.pos,pr=P?Math.round(P.pts*m.lot-(P.px*m.lot*0.00056+47+m.lot)):0;
     let eq=0,pk=0,dd=0;T.slice().reverse().forEach(t=>{eq+=t.rs;pk=Math.max(pk,eq);dd=Math.min(dd,eq-pk)});
-    const h=Math.floor(n/2),o=T.slice(h),nw=T.slice(0,h),sum=a=>a.reduce((s,t)=>s+t.rs,0);
-    const P=m.pos,col=n?(net>=0?'--sbuy':'--ssell'):'--wait';
-    const B=(m.blasts||[]).filter(x=>x.m30!=null),bw=B.filter(x=>x.m30>0).length,bavg=B.length?B.reduce((s,x)=>s+x.m30,0)/B.length:0;
-    cards+=`<article class="lbcard" style="--sc:var(${col})"><div class="lbh"><b>${esc(m.name||k+' FUT')}</b><span>1 lot (${m.lot}) · paper</span></div>
-      <div class="lbnet">${n?rs(net):'₹0'}</div><div class="lbsub">${n?`${n} trades · ${w} won (${Math.round(100*w/n)}%) · ${pt(pts)} pts before charges · charges ${rs(-cost).replace('−','')}`:'No trades yet'}</div>
-      <div class="lbrow"><span>Now</span><b style="color:var(${P?(P.pts>=0?'--sbuy':'--ssell'):'--dim'})">${P?`${P.s>0?'BUY':'SELL'} from ${dt(P.t)} @ ${pp(P.px)} · ${pt(P.pts)} pts · stop ${pp(P.stop)}`:'Flat (no position)'}</b></div>
-      <div class="lbrow"><span>Older half / newer half</span><b>${n>=4?`${rs(sum(o))} / ${rs(sum(nw))}`:'—'}</b></div>
-      <div class="lbrow"><span>Worst drop</span><b>${n?rs(dd).replace('+₹0','₹0'):'—'}</b></div>
-      <div class="lbrow"><span>CE/PE blasts (30 min later)</span><b>${B.length?`${bw} of ${B.length} moved the right way · avg ${pt(bavg)} pts`:'none yet'}</b></div>
-      <div class="lbbadge ${n>=LB_MIN?'ok':''}">${n>=LB_MIN?`${n} trades · enough for a first verdict`:`Not enough data yet · ${n} of ${LB_MIN} trades`}</div></article>`;
-    for(const t of T)log.push({...t,k});for(const x of (m.blasts||[]).slice(0,20))log.push({blast:1,...x,bk:x.k,k})}
-  $('#lbGrid').innerHTML=cards+`<article class="lbcard" style="grid-column:1/-1"><div class="lbsub">Rules from the TradingView script v9.3 (5-min). <b>Honest entry:</b> at the close of the candle where the signal is really confirmed — usually well after the high/low where TradingView draws the label. Exit on the opposite signal (flip), the swing stop, or at 3:15 pm. Charges ≈ ₹1,000 per trade per lot (STT 0.05% on the sell side + fees + 1 point slippage).</div></article>`;
-  log.sort((a,b)=>(b.t||0)-(a.t||0));
-  $('#lbLogSub').textContent=log.length?'Newest first · trades and CE/PE blasts':'Each finished trade appears here.';
-  $('#lbLog').innerHTML=log.length?log.slice(0,80).map(x=>x.blast
-    ?`<div class="lbrowL"><div class="w"><b>⚡ ${x.k} FUT · ${x.bk} BLAST</b> at ${pp(x.px)}<br><span>${dt(x.t+300)} · 15 min later ${x.m15!=null?pt(x.m15)+' pts':'—'} · 30 min later ${x.m30!=null?pt(x.m30)+' pts':'—'}${x.oi?'':' · no OI data'}</span></div><span class="p" style="color:var(${x.m30==null?'--dim':x.m30>0?'--sbuy':'--ssell'})">${x.m30!=null?pt(x.m30):'…'}</span></div>`
-    :`<div class="lbrowL"><div class="w"><b>${x.k} FUT · ${x.s>0?'BUY':'SELL'}</b> ${pp(x.px)} → ${pp(x.exit)} (${pt(x.pts)} pts)<br><span>${dt(x.t)} → ${dt(x.out)} · ${WHY[x.why]||x.why} · charges ₹${x.cost}</span></div><span class="p" style="color:var(${x.rs>=0?'--sbuy':'--ssell'})">${rs(x.rs)}</span></div>`).join(''):'<div class="lbsub">No trades yet.</div>'}
+    const B=(m.blasts||[]).filter(x=>x.m30!=null),bw=B.filter(x=>x.m30>0).length,h=Math.floor(n/2),sum=a=>a.reduce((s,t)=>s+t.rs,0);
+    const verdict=n<LB_MIN?`⏳ Too early — ${n} of ${LB_MIN} trades`:net>0&&sum(T.slice(h))>0&&sum(T.slice(0,h))>0?'✅ Working so far (profit in both halves)':net>0?'🟡 Profitable, but not steady yet':'❌ Not working (losing after charges)';
+    cards+=`<article class="lbcard" style="--sc:var(${n?(net>=0?'--sbuy':'--ssell'):'--wait'})"><div class="lbh"><b>${k} FUT</b><span>1 lot (${m.lot}) · paper</span></div>
+      <div class="dsNow ${P?(P.s>0?'up':'dn'):''}">${P?`<b>${P.s>0?'▲ BUY':'▼ SELL'}</b> since ${istT(P.t*1000)} at ${pp(P.px)} · <b style="color:var(${P.pts>=0?'--sbuy':'--ssell'})">${pt(P.pts)} pts (${rs(pr)})</b><br><span>Stop ${pp(P.stop)} · exits on the opposite signal or at 3:15 pm</span>`:'<b>No position now</b><br><span>Waits for the next swing signal</span>'}</div>
+      <div class="lbrow"><span>Today</span><b>${Td.length?`${Td.length} trade${Td.length>1?'s':''} · ${rs(nd)}`:'no trades'}</b></div>
+      <div class="lbrow"><span>So far</span><b>${n?`${n} trades · ${rs(net)} · ${w} won`:'no trades yet'}</b></div>
+      <div class="lbbadge ${n>=LB_MIN&&net>0?'ok':''}">${verdict}</div>
+      <div class="dsBtns"><button class="btn" data-dsch="${k}">📈 Open on chart</button><button class="btn ghost" data-dsdet="${k}">Details ▸</button></div>
+      <div class="dsDet" id="dsDet${k}" hidden>
+        <div class="lbrow"><span>Profit before charges</span><b>${pt(T.reduce((s,t)=>s+t.pts,0))} pts</b></div>
+        <div class="lbrow"><span>Charges paid</span><b>₹${T.reduce((s,t)=>s+t.cost,0).toLocaleString('en-IN')}</b></div>
+        <div class="lbrow"><span>Older half / newer half</span><b>${n>=4?`${rs(sum(T.slice(h)))} / ${rs(sum(T.slice(0,h)))}`:'—'}</b></div>
+        <div class="lbrow"><span>Worst drop</span><b>${n?rs(dd):'—'}</b></div>
+        <div class="lbrow"><span>CE/PE blasts</span><b>${B.length?`${bw} of ${B.length} moved the right way in 30 min`:'none yet'}</b></div></div></article>`;
+    for(const t of T)log.push({...t,k})}
+  $('#lbGrid').innerHTML=cards+`<article class="lbcard" style="grid-column:1/-1"><div class="lbsub"><b>How it works, simply:</b> the TradingView v9.3 swing rules on 5-minute candles. It buys after a swing low is confirmed and sells after a swing high is confirmed — at the moment you really could have traded, not at the exact top or bottom the TradingView label shows. A trade ends on the opposite signal, its stop, or at 3:15 pm. Results are after ≈ ₹1,000 charges per trade.</div></article>`;
+  log.sort((a,b)=>b.t-a.t);const byDay=new Map();for(const t of log){const d=day(t.t);if(!byDay.has(d))byDay.set(d,[]);byDay.get(d).push(t)}
+  $('#lbLogSub').textContent=log.length?'Grouped by day · newest first':'Each finished trade appears here.';
+  $('#lbLog').innerHTML=log.length?[...byDay.entries()].slice(0,10).map(([d,a])=>`<div class="dsDay"><b>${d===today?'Today':dl(a[0].t)}</b><span style="color:var(${a.reduce((s,t)=>s+t.rs,0)>=0?'--sbuy':'--ssell'})">${rs(a.reduce((s,t)=>s+t.rs,0))}</span></div>`+a.map(x=>
+    `<div class="lbrowL"><div class="w"><b>${x.k} · ${x.s>0?'▲ BUY':'▼ SELL'} ${istT(x.t*1000)} → ${istT(x.out*1000)}</b><br><span>${pp(x.px)} → ${pp(x.exit)} · ${pt(x.pts)} pts · ${WHY[x.why]||x.why}</span></div><span class="p" style="color:var(${x.rs>=0?'--sbuy':'--ssell'})">${rs(x.rs)}</span></div>`).join('')).join(''):'<div class="lbsub">No trades yet.</div>';
+  $('#lbGrid').querySelectorAll('[data-dsch]').forEach(b=>b.onclick=()=>dsOpenChart(b.dataset.dsch));
+  $('#lbGrid').querySelectorAll('[data-dsdet]').forEach(b=>b.onclick=()=>{const e=$('#dsDet'+b.dataset.dsdet);e.hidden=!e.hidden;b.textContent=e.hidden?'Details ▸':'Details ▾'})}
 function renderCondor(){const F=window.FEED||{},L=F.condor,H=((F.condorhist||{}).items)||[];$('#lbPer').closest('.field').hidden=true;
   const rs=v=>(v<0?'−':'+')+'₹'+Math.abs(Math.round(v)).toLocaleString('en-IN'),pt=v=>(+v).toLocaleString('en-IN',{maximumFractionDigits:2}),dt=ms=>{const d=new Date(ms+IST*1000).toISOString();return d.slice(8,10)+'/'+d.slice(5,7)+' '+istT(ms)};
   let sub='Waiting for the server. If this stays, the server update has not been deployed yet.';
@@ -4384,7 +4474,7 @@ function renderCondor(){const F=window.FEED||{},L=F.condor,H=((F.condorhist||{})
   $('#lbLog').innerHTML=n?H.map(x=>`<div class="lbrowL"><div class="w"><b>Expiry ${esc(x.exp)}</b> · sold ${x.sc} CE / ${x.sp} PE, credit ${pt(x.credit)} pts<br><span>${dt(x.at)} → ${dt(x.out)} · NIFTY ${pt(x.spotIn)} → ${pt(x.spotOut)} · ${esc(x.why)} · charges ₹${x.costs}</span></div><span class="p" style="color:var(${x.pnl>=0?'--sbuy':'--ssell'})">${rs(x.pnl)}</span></div>`).join(''):'<p class="note">No finished weeks yet.</p>'}
 /* ---------- Options Lab: five option strategies paper-traded on the server (feed/lab + feed/labhist) ---------- */
 const LBS=[['tb','TradeBot','Trend + OI · current','Main signal · current'],['rsi','RSI + MACD','Reversal','Reversal'],['st','Supertrend','Trend','Trend'],['vwap','VWAP','Trend · futures volume','Trend · volume'],['vol','Volume divergence','Reversal · futures volume','Reversal · volume'],['ag','Anti-Gravity script','','Own stop and exits']];
-const LBM=[['ALL','Both indices'],['NIFTY','NIFTY'],['SENSEX','SENSEX'],['BTC','Bitcoin'],['GOLD','Gold'],['CONDOR','NIFTY condor'],['DSWING','Dominant Swing'],['KRONOS','Kronos AI']];
+const LBM=[['ALL','Both indices'],['NIFTY','NIFTY'],['SENSEX','SENSEX'],['BTC','Bitcoin'],['GOLD','Gold'],['DSWING','Dominant Swing'],['KRONOS','Kronos AI']];
 const LB={ix:store.get('lbix','ALL'),per:store.get('lbper','all')};const LB_MIN=40;if(!LBM.some(x=>x[0]===LB.ix))LB.ix='ALL';
 const lbX=()=>LB.ix==='BTC'||LB.ix==='GOLD';
 const lbRs=v=>(v<0?'−':'+')+'₹'+Math.abs(Math.round(v)).toLocaleString('en-IN');const lbP=v=>lbX()?'$'+(+v).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:2}):'₹'+(+v).toFixed(2);
@@ -5152,7 +5242,7 @@ function exScan(){if(ADM().exw===false)return;const now=nowSec();
 function exAgainst(id,side,tSec){if(!id||!side)return null;const t=(tSec||nowSec())*1000;
   const q=EXW.rec.filter(r=>r.m===id&&r.s===-side&&t-r.t>=0&&t-r.t<=3600e3).sort((a,b)=>b.t-a.t)[0];if(q)return {q,ago:Math.round((t-q.t)/60000),kind:'fired'};
   const st=EXW.st[id];if(st&&st.s===-side&&nowSec()-st.t<=1800&&!(tSec&&tSec<nowSec()-1800))return {q:st,ago:0,kind:st.stage==='trigger'?'fired':'forming'};return null}
-/* v21.29 STRONG accumulation / distribution block: a new signal is skipped when an opposite setup with the reversal candle and
+/* v21.30 STRONG accumulation / distribution block: a new signal is skipped when an opposite setup with the reversal candle and
    at least 5 of the 7 checks closed within the last 60 minutes. Blocked signals are paper-tracked (would they have won?). */
 function exStrong(id,side,tClose){const q=EXW.rec.filter(r=>r.m===id&&r.s===-side&&r.sc>=5).map(r=>({...r,tc:Math.floor(r.t/1000)+300})).filter(r=>tClose-r.tc>=0&&tClose-r.tc<=3600).sort((a,b)=>b.tc-a.tc)[0];
   if(q)return {s:q.s,t:Math.floor(q.t/1000),sc:q.sc};const st=EXW.st[id];if(st&&st.strong&&st.s===-side&&tClose-(st.t+300)>=0&&tClose-(st.t+300)<=3600)return {s:st.s,t:st.t,sc:st.sc};return null}
@@ -5740,7 +5830,7 @@ function nwfList(){const n=(window.FEED||{}).news,seen=nwfSeen(),now=Date.now();
     if(g){g.ids.push(x.id);g.more++}else out.push({...x,w,ids:[x.id],more:0})}
   return out.filter(g=>!g.ids.every(id=>seen.has(id)))}
 function nwfSeenIds(ids){const s=nwfSeen();for(const i of ids)s.add(i);store.set('pt.nwfSeen',[...s].slice(-500));nwfRender()}
-// v21.29: flash news / big moves no longer pop up on screen (too many). The News tab blinks with a count until you open it.
+// v21.30: flash news / big moves no longer pop up on screen (too many). The News tab blinks with a count until you open it.
 function nwfRender(){if(PANE)return;const e=$('#nwFlash');if(e)e.hidden=true;
   window.__nwfN=ADM().flash===false?0:nwfList().length;try{newsBadge()}catch(x){}}
 addEventListener('paisa-feed',e=>{if(e.detail==='news'||e.detail==='moves')nwfRender()});setInterval(nwfRender,30000);setTimeout(nwfRender,3000);
@@ -5752,7 +5842,7 @@ async function exportAll(btn){const old=btn&&btn.textContent;if(btn){btn.disable
     while(Date.now()-t0<9000&&need.some(k=>!(window.FEED||{})[k]))await new Promise(r=>setTimeout(r,300));
     const F=window.FEED||{},L=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
     const out={app:(document.querySelector('.ver')||{}).textContent||document.title,exported:new Date().toISOString(),
-      feeds:Object.fromEntries(['signals','swing','swingx','lab','labhist','labx','labhistx','condor','condorhist','kronos','kronoshist','expclose','moves','status','dswing','gzone'].map(k=>[k,F[k]??null])),
+      feeds:Object.fromEntries(['signals','swing','swingx','lab','labhist','labx','labhistx','condor','condorhist','kronos','kronoshist','expclose','moves','status','dswing','gzone','oisess'].map(k=>[k,F[k]??null])),
       mine:{signalLog:L('pt.log'),labLog:L('pt.lablog'),paperLedger:L('pt.pledg'),bookings:L('pt.pbook'),expiryCalls:L('pt.ecLog'),exhaustion:L('pt.exw'),
         algo:{hist:(typeof ALGO!=='undefined'&&ALGO.hist)||null,settings:(typeof ALGO!=='undefined'&&ALGO.settings)||null},kronosMine:(typeof KR!=='undefined'&&KR.mine)||null}};
     const txt=JSON.stringify(out),name=`tradebot-results-${ymdIST(Date.now())}.json`,file=new File([txt],name,{type:'application/json'});
@@ -5781,7 +5871,6 @@ const ADM_ROWS=[
  ['Lab · Bitcoin & Gold','lab.x.vol','Volume divergence','off','222 trades · −₹57,378'],
  ['Lab · Bitcoin & Gold','lab.x.ag','Anti-Gravity script','off','232 trades · −₹1,01,843'],
  ['Other server strategies','kronos','Kronos AI paper trades (forecasts stay)','off','~1,200 trades in 7 days · ≈ −₹1,000 a trade'],
- ['Other server strategies','condor','NIFTY weekly condor','watch','1 week · −₹1,525 · needs months'],
  ['Other server strategies','swing','Swing desk + BTC SWING','keep','slow (4-hour); BTC SELL 10 Nov +6.4R'],
  ['Other server strategies','expclose','Expiry close recorder','keep','builds the history for the Expiry close panel'],
  ['5-minute signals','sig.crypto','Bitcoin','off','159 trades · −0.62R a trade after fees'],
@@ -5952,7 +6041,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#anzExp');if(b)e
 let booted=false;window.startApp=()=>{if(booted)return;booted=true;document.body.classList.remove('locked');boot();paneStart();setTimeout(backInit,1500)};
 window.appToast=(t,b,ms)=>{try{toast('info',t,b,'',null,ms||5000)}catch(e){}};
 </script>
-<script type="module" src="auth.js?v=21.29"></script>
+<script type="module" src="auth.js?v=21.30"></script>
 <script>
 // login background: drifting neural network with signal pulses, and a boot line. Stops as soon as you're signed in.
 (()=>{const cv=document.getElementById('lgNet');if(!cv)return;const g=cv.getContext('2d');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;

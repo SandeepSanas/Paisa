@@ -152,7 +152,7 @@ function wireAccount(u) {
 }
 
 /* ---------------- market feeds written by the Paisa server ---------------- */
-const FEEDS = ['swing', 'swingx', 'expclose', 'gzone', 'dswing', 'fii', 'futures', 'signals', 'news', 'releases', 'calendar', 'macro', 'moves', 'nse', 'status', 'config'];
+const FEEDS = ['swing', 'swingx', 'expclose', 'gzone', 'dswing', 'oisess', 'fii', 'futures', 'signals', 'news', 'releases', 'calendar', 'macro', 'moves', 'nse', 'status', 'config'];
 window.FEED = window.FEED || {};
 let unsubs = [];
 const ADMIN_EMAIL = 'sanassandeep507@gmail.com';   // the database rule allows only this login to change admin/switches
@@ -174,7 +174,7 @@ let labUnsubs = [];
 window.paisaLab = on => {
   if (!on) { for (const u of labUnsubs) try { u(); } catch (e) {} labUnsubs = []; return; }
   if (labUnsubs.length || !unsubs.length) return;
-  for (const n of ['lab', 'labhist', 'labx', 'labhistx', 'condor', 'condorhist', 'kronos', 'kronoshist']) labUnsubs.push(onSnapshot(doc(db, 'feed', n), snap => { window.FEED[n] = snap.exists() ? snap.data() : null; window.dispatchEvent(new CustomEvent('paisa-feed', { detail: n })); }, () => {}));
+  for (const n of ['lab', 'labhist', 'labx', 'labhistx', 'kronos', 'kronoshist']) labUnsubs.push(onSnapshot(doc(db, 'feed', n), snap => { window.FEED[n] = snap.exists() ? snap.data() : null; window.dispatchEvent(new CustomEvent('paisa-feed', { detail: n })); }, () => {}));
 };
 
 /* ---------------- push notifications ---------------- */
