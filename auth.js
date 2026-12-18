@@ -152,7 +152,7 @@ function wireAccount(u) {
 }
 
 /* ---------------- market feeds written by the Paisa server ---------------- */
-const FEEDS = ['swing', 'swingx', 'expclose', 'gzone', 'fii', 'futures', 'signals', 'news', 'releases', 'calendar', 'macro', 'moves', 'nse', 'status', 'config'];
+const FEEDS = ['swing', 'swingx', 'expclose', 'gzone', 'dswing', 'fii', 'futures', 'signals', 'news', 'releases', 'calendar', 'macro', 'moves', 'nse', 'status', 'config'];
 window.FEED = window.FEED || {};
 let unsubs = [];
 const ADMIN_EMAIL = 'sanassandeep507@gmail.com';   // the database rule allows only this login to change admin/switches
@@ -284,7 +284,7 @@ async function refreshDevice() {
 }
 // a push arriving while Paisa is open: the service worker hands it over and the app shows a toast
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => {
-  const d = e.data; if (d && d.type === 'paisa-push') { if (d.kind !== 'macd') window.appToast && window.appToast(d.title, d.body, 9000);   // MACD crosses: the app shows its own pop-up that stays until closed
+  const d = e.data; if (d && d.type === 'paisa-push') { if (!['macd', 'news', 'move', 'nse'].includes(d.kind)) window.appToast && window.appToast(d.title, d.body, 9000);   // news shows as a blinking News tab, not a pop-up   // MACD crosses: the app shows its own pop-up that stays until closed
    window.dispatchEvent(new CustomEvent('paisa-push', { detail: d })); }
   if (d && d.type === 'paisa-open') window.dispatchEvent(new CustomEvent('paisa-open', { detail: d.url }));
 });

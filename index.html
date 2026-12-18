@@ -587,6 +587,7 @@ table.oi td.och:hover{color:var(--cyan)}
 .fiik b{font:700 17px var(--f-num)}.fiik small{color:var(--dim);font-size:11px}.fiir{padding:10px 12px;border-radius:10px;border:1px solid var(--line-hi);background:var(--raise)}.fiir.up{border-color:var(--sbuy)}.fiir.dn{border-color:var(--ssell)}
 .fiir>b{font:700 15px var(--f-ui)}.fiir ul{margin:6px 0;padding-left:18px;font-size:12.5px;line-height:1.45}.fiib{width:100%;height:70px}.fiit td,.fiit th{font-size:12px}
 .exg{margin:4px 0;padding:5px 8px;border-radius:8px;font:600 12px/1.35 var(--f-ui);background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.4)}.exg.ok{background:rgba(0,255,157,.08);border-color:rgba(0,255,157,.35)}.exg.dim{background:transparent;border-style:dashed;color:var(--dim);font-weight:500}
+button.nwblink{animation:nwBlink 1.1s ease-in-out infinite}button.nwblink .dot{background:#ff5252;color:#fff}@keyframes nwBlink{0%,100%{color:inherit}50%{color:#ffb14d;text-shadow:0 0 10px #ffb14d}}
 #mxPops{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:8690;width:min(94vw,420px);display:flex;flex-direction:column;gap:6px;max-height:70vh;overflow:auto}#mxPops[hidden]{display:none}
 .mxp{padding:9px 12px;border-radius:12px;background:var(--deep,#0b1122);border:2px solid var(--sbuy);box-shadow:0 10px 30px rgba(0,0,0,.55);font:500 13px/1.4 var(--f-ui)}.mxp.dn{border-color:var(--ssell)}
 .mxh{display:flex;justify-content:space-between;align-items:center}.mxp.up .mxh b{color:var(--sbuy)}.mxp.dn .mxh b{color:var(--ssell)}.mxh button{background:none;border:0;color:var(--text);font-size:16px;padding:2px 6px;cursor:pointer}
@@ -595,7 +596,7 @@ table.oi td.och:hover{color:var(--cyan)}
 .kv.mcx.pend b{color:#ffc24d}.kv.mcx.none b{color:var(--dim)}
 .kv.mcx.form{animation:mxBlink 1.2s ease-in-out infinite}.kv.mcx.fup{border-color:var(--sbuy)}.kv.mcx.fup b{color:var(--sbuy)}.kv.mcx.fdn{border-color:var(--ssell)}.kv.mcx.fdn b{color:var(--ssell)}
 @keyframes mxBlink{0%,100%{opacity:1;box-shadow:0 0 0 2px currentColor inset,0 0 14px rgba(255,200,80,.45)}50%{opacity:.35;box-shadow:none}}
-.mxwt{color:var(--sbuy);font-weight:700}.mxag{color:#ffb14d;font-weight:700}
+.mxwt{color:var(--sbuy);font-weight:700}.exg.blk{border-color:#ff5252;color:#ffb3b3}.exst{color:#ffb14d}.mxag{color:#ffb14d;font-weight:700}
 .vollbl{position:absolute;left:8px;z-index:2;pointer-events:none;font:500 11px/1.35 var(--f-ui);color:var(--text);background:color-mix(in srgb,var(--deep,#0b1122) 82%,transparent);border:1px solid var(--line);padding:3px 8px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .vollbl .vl1{display:flex;align-items:baseline;gap:7px;white-space:nowrap}.vollbl .vlk{font-weight:700;letter-spacing:.08em;font-size:9.5px;color:var(--dim)}.vollbl .vlt{font-size:10px;color:var(--dim)}
 .vollbl b{font:700 13px var(--f-num)}.vollbl .vlr{font-size:10px;font-weight:600;border:1px solid;border-radius:6px;padding:0 5px}.vollbl .vl2{font-size:10px;color:var(--dim);white-space:nowrap}
@@ -1296,7 +1297,7 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.28</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.29</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1433,7 +1434,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.28 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.29 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div class="panel set">
@@ -1903,7 +1904,7 @@ let WATCH=store.get('pt.watch',null)||DEFAULT_WATCH.slice();
 const saveWatch=()=>store.set('pt.watch',WATCH);
 (()=>{let ch=false;for(const d of WATCH)if(d.src==='delta'&&DX_MIG[d.sym]){d.sym=DX_MIG[d.sym];ch=true}
   if(!CFG.bstk1){CFG.bstk1=1;store.set('pt.cfg',CFG);for(const id of ['d:ETHUSD','d:SPCXBUSD','d:ANTBUSD'])if(!WATCH.some(d=>d.id===id||d.sym===id.slice(2))){WATCH.push({...DEFAULT_WATCH.find(d=>d.id===id)});ch=true}}
-  // v21.28: MIDCAP NIFTY and BANKEX (spot + futures) for MACD cross alerts only, so their own trade signals start OFF
+  // v21.29: MIDCAP NIFTY and BANKEX (spot + futures) for MACD cross alerts only, so their own trade signals start OFF
   if(!CFG.mx2){CFG.mx2=1;store.set('pt.cfg',CFG);for(const id of ['u:NSE_INDEX|NIFTY MID SELECT','u:BSE_INDEX|BANKEX'])if(!WATCH.some(d=>d.id===id)){WATCH.push({...DEFAULT_WATCH.find(d=>d.id===id)});ch=true}
     for(const id of ['u:FUT|MIDCPNIFTY','u:FUT|BANKEX'])N50CFG[id]={...(N50CFG[id]||{}),sig:false};saveN50()}
   if(ch)saveWatch()})();
@@ -2146,6 +2147,7 @@ function engine(it,initial){const d=it.def;if(!it.b1.length)return;
   if(ev.signal&&!cooled&&ev.t>it.lastSigT){it.lastSigT=ev.t;if(sigOff(d))return;
     const bo=evBlock(d);if(bo){it.paused={ev:bo.name,t:ev.t};markDirty(it);return}  // big event: skip new signals for this market
     if(it.active&&it.active.side===ev.signal.side)return;
+    {const xb=exStrong(d.id,ev.signal.side,ev.t+r.S);if(xb){exBlkAdd(it,ev,r,xb);return}}   // strong opposite accumulation / distribution: blocked (paper-tracked)
     if(it.active)closeActive(it,'flipped');
     // v5: a signal becomes a setup; the trade opens only if price pulls back to the setup price within 3 candles
     const g=ev.signal,ST=r.strat,lim=g.entry-g.side*ST.pull*g.atr;
@@ -2472,7 +2474,7 @@ function renderFilters(){const nf=(CFG.fav||[]).filter(id=>S.inst.has(id)).lengt
 function renderLegend(){$('#legend').innerHTML=LEGEND.map(k=>`<span class="pill" style="--sc:var(${STATES[k][1]})">${STATES[k][0]}</span>`).join('')}
 
 /* ---------- views ---------- */
-function show(v){if(!show._b&&!PANE&&S.view&&S.view!==v){NAVH.push(S.view);if(NAVH.length>30)NAVH.shift()}if(S.view==='chart'&&v!=='chart'&&CH){try{S.chart.range=CH.chart.timeScale().getVisibleLogicalRange()}catch(e){}}const back=v==='chart'&&S.view!=='chart';S.view=v;try{window.paisaLab&&window.paisaLab(v==='lab')}catch(e){}for(const s of document.querySelectorAll('.view'))s.hidden=s.id!=='v-'+v;
+function show(v){if(v==='news')setTimeout(()=>{try{nwfSeenIds(nwfList().flatMap(g=>g.ids))}catch(e){}},200);if(!show._b&&!PANE&&S.view&&S.view!==v){NAVH.push(S.view);if(NAVH.length>30)NAVH.shift()}if(S.view==='chart'&&v!=='chart'&&CH){try{S.chart.range=CH.chart.timeScale().getVisibleLogicalRange()}catch(e){}}const back=v==='chart'&&S.view!=='chart';S.view=v;try{window.paisaLab&&window.paisaLab(v==='lab')}catch(e){}for(const s of document.querySelectorAll('.view'))s.hidden=s.id!=='v-'+v;
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   if(v==='scan'){S.unseen=0;$('#navDot').hidden=true;for(const it of S.inst.values())markDirty(it)}
   if(v!=='chart'&&$('#chTimer'))$('#chTimer').hidden=true;if(v==='chart'){if(MC.n>1)renderLayout();else{$('#chLay')&&$('#chLay').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.n===1));loadChart(back&&!!CH&&S.chart.loaded===(S.chart.id+'@'+S.chart.tf))}}
@@ -4330,6 +4332,33 @@ function liqLine(it){const d=it.def;const parts=[];const hrs=labHoursFn(d)(nowSe
   return `<div class="lq">${parts.map(p=>`<span>${p}</span>`).join('')}</div>`}
 function openLabOld(){}
 /* ---------- NIFTY weekly iron condor (paper, server: feed/condor + feed/condorhist) ---------- */
+/* 🧭 Dominant Swing (honest v9.3): the TradingView script's rules on NIFTY FUT / SENSEX FUT 5-min, traded where the signal is
+   really confirmed (not on the old high/low where the script draws its label). Paper only, server feed/dswing. */
+function renderDSwing(){const F=window.FEED||{},D=F.dswing;$('#lbPer').closest('.field').hidden=true;
+  const rs=v=>(v<0?'−':'+')+'₹'+Math.abs(Math.round(v)).toLocaleString('en-IN'),pt=v=>(v>=0?'+':'−')+Math.abs(+v).toLocaleString('en-IN',{maximumFractionDigits:1}),
+    pp=v=>(+v).toLocaleString('en-IN',{maximumFractionDigits:2}),dt=s=>{const d=new Date((s+IST)*1000).toISOString();return d.slice(8,10)+'/'+d.slice(5,7)+' '+istT(s*1000)},WHY={flip:'opposite signal',stop:'swing stop',eod:'3:15 pm close'};
+  $('#lbSub').textContent=D?(Date.now()-(D.upd||0)<900000?`Server updated ${istT(D.upd)} · 5-min candles · checked every 5 minutes 9:20 am – 3:50 pm`:`Market closed · last update ${new Date((D.upd||0)+IST*1000).toISOString().slice(5,16).replace('T',' ')}`):'Waiting for the server. If this stays, the server update has not been deployed yet.';
+  const M=(D&&D.mk)||{};let cards='',log=[];
+  for(const k of ['NIFTY','SENSEX']){const m=M[k];if(!m){cards+=`<article class="lbcard"><div class="lbh"><b>${k} FUT</b><span>waiting for data</span></div></article>`;continue}
+    const T=m.trades||[],n=T.length,net=T.reduce((s,t)=>s+t.rs,0),pts=T.reduce((s,t)=>s+t.pts,0),w=T.filter(t=>t.rs>0).length,cost=T.reduce((s,t)=>s+t.cost,0);
+    let eq=0,pk=0,dd=0;T.slice().reverse().forEach(t=>{eq+=t.rs;pk=Math.max(pk,eq);dd=Math.min(dd,eq-pk)});
+    const h=Math.floor(n/2),o=T.slice(h),nw=T.slice(0,h),sum=a=>a.reduce((s,t)=>s+t.rs,0);
+    const P=m.pos,col=n?(net>=0?'--sbuy':'--ssell'):'--wait';
+    const B=(m.blasts||[]).filter(x=>x.m30!=null),bw=B.filter(x=>x.m30>0).length,bavg=B.length?B.reduce((s,x)=>s+x.m30,0)/B.length:0;
+    cards+=`<article class="lbcard" style="--sc:var(${col})"><div class="lbh"><b>${esc(m.name||k+' FUT')}</b><span>1 lot (${m.lot}) · paper</span></div>
+      <div class="lbnet">${n?rs(net):'₹0'}</div><div class="lbsub">${n?`${n} trades · ${w} won (${Math.round(100*w/n)}%) · ${pt(pts)} pts before charges · charges ${rs(-cost).replace('−','')}`:'No trades yet'}</div>
+      <div class="lbrow"><span>Now</span><b style="color:var(${P?(P.pts>=0?'--sbuy':'--ssell'):'--dim'})">${P?`${P.s>0?'BUY':'SELL'} from ${dt(P.t)} @ ${pp(P.px)} · ${pt(P.pts)} pts · stop ${pp(P.stop)}`:'Flat (no position)'}</b></div>
+      <div class="lbrow"><span>Older half / newer half</span><b>${n>=4?`${rs(sum(o))} / ${rs(sum(nw))}`:'—'}</b></div>
+      <div class="lbrow"><span>Worst drop</span><b>${n?rs(dd).replace('+₹0','₹0'):'—'}</b></div>
+      <div class="lbrow"><span>CE/PE blasts (30 min later)</span><b>${B.length?`${bw} of ${B.length} moved the right way · avg ${pt(bavg)} pts`:'none yet'}</b></div>
+      <div class="lbbadge ${n>=LB_MIN?'ok':''}">${n>=LB_MIN?`${n} trades · enough for a first verdict`:`Not enough data yet · ${n} of ${LB_MIN} trades`}</div></article>`;
+    for(const t of T)log.push({...t,k});for(const x of (m.blasts||[]).slice(0,20))log.push({blast:1,...x,bk:x.k,k})}
+  $('#lbGrid').innerHTML=cards+`<article class="lbcard" style="grid-column:1/-1"><div class="lbsub">Rules from the TradingView script v9.3 (5-min). <b>Honest entry:</b> at the close of the candle where the signal is really confirmed — usually well after the high/low where TradingView draws the label. Exit on the opposite signal (flip), the swing stop, or at 3:15 pm. Charges ≈ ₹1,000 per trade per lot (STT 0.05% on the sell side + fees + 1 point slippage).</div></article>`;
+  log.sort((a,b)=>(b.t||0)-(a.t||0));
+  $('#lbLogSub').textContent=log.length?'Newest first · trades and CE/PE blasts':'Each finished trade appears here.';
+  $('#lbLog').innerHTML=log.length?log.slice(0,80).map(x=>x.blast
+    ?`<div class="lbrowL"><div class="w"><b>⚡ ${x.k} FUT · ${x.bk} BLAST</b> at ${pp(x.px)}<br><span>${dt(x.t+300)} · 15 min later ${x.m15!=null?pt(x.m15)+' pts':'—'} · 30 min later ${x.m30!=null?pt(x.m30)+' pts':'—'}${x.oi?'':' · no OI data'}</span></div><span class="p" style="color:var(${x.m30==null?'--dim':x.m30>0?'--sbuy':'--ssell'})">${x.m30!=null?pt(x.m30):'…'}</span></div>`
+    :`<div class="lbrowL"><div class="w"><b>${x.k} FUT · ${x.s>0?'BUY':'SELL'}</b> ${pp(x.px)} → ${pp(x.exit)} (${pt(x.pts)} pts)<br><span>${dt(x.t)} → ${dt(x.out)} · ${WHY[x.why]||x.why} · charges ₹${x.cost}</span></div><span class="p" style="color:var(${x.rs>=0?'--sbuy':'--ssell'})">${rs(x.rs)}</span></div>`).join(''):'<div class="lbsub">No trades yet.</div>'}
 function renderCondor(){const F=window.FEED||{},L=F.condor,H=((F.condorhist||{}).items)||[];$('#lbPer').closest('.field').hidden=true;
   const rs=v=>(v<0?'−':'+')+'₹'+Math.abs(Math.round(v)).toLocaleString('en-IN'),pt=v=>(+v).toLocaleString('en-IN',{maximumFractionDigits:2}),dt=ms=>{const d=new Date(ms+IST*1000).toISOString();return d.slice(8,10)+'/'+d.slice(5,7)+' '+istT(ms)};
   let sub='Waiting for the server. If this stays, the server update has not been deployed yet.';
@@ -4355,7 +4384,7 @@ function renderCondor(){const F=window.FEED||{},L=F.condor,H=((F.condorhist||{})
   $('#lbLog').innerHTML=n?H.map(x=>`<div class="lbrowL"><div class="w"><b>Expiry ${esc(x.exp)}</b> · sold ${x.sc} CE / ${x.sp} PE, credit ${pt(x.credit)} pts<br><span>${dt(x.at)} → ${dt(x.out)} · NIFTY ${pt(x.spotIn)} → ${pt(x.spotOut)} · ${esc(x.why)} · charges ₹${x.costs}</span></div><span class="p" style="color:var(${x.pnl>=0?'--sbuy':'--ssell'})">${rs(x.pnl)}</span></div>`).join(''):'<p class="note">No finished weeks yet.</p>'}
 /* ---------- Options Lab: five option strategies paper-traded on the server (feed/lab + feed/labhist) ---------- */
 const LBS=[['tb','TradeBot','Trend + OI · current','Main signal · current'],['rsi','RSI + MACD','Reversal','Reversal'],['st','Supertrend','Trend','Trend'],['vwap','VWAP','Trend · futures volume','Trend · volume'],['vol','Volume divergence','Reversal · futures volume','Reversal · volume'],['ag','Anti-Gravity script','','Own stop and exits']];
-const LBM=[['ALL','Both indices'],['NIFTY','NIFTY'],['SENSEX','SENSEX'],['BTC','Bitcoin'],['GOLD','Gold'],['CONDOR','NIFTY condor'],['KRONOS','Kronos AI']];
+const LBM=[['ALL','Both indices'],['NIFTY','NIFTY'],['SENSEX','SENSEX'],['BTC','Bitcoin'],['GOLD','Gold'],['CONDOR','NIFTY condor'],['DSWING','Dominant Swing'],['KRONOS','Kronos AI']];
 const LB={ix:store.get('lbix','ALL'),per:store.get('lbper','all')};const LB_MIN=40;if(!LBM.some(x=>x[0]===LB.ix))LB.ix='ALL';
 const lbX=()=>LB.ix==='BTC'||LB.ix==='GOLD';
 const lbRs=v=>(v<0?'−':'+')+'₹'+Math.abs(Math.round(v)).toLocaleString('en-IN');const lbP=v=>lbX()?'$'+(+v).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:2}):'₹'+(+v).toFixed(2);
@@ -4714,7 +4743,7 @@ function anzRender(){if(!ANZ.open)return;$('#anzPer').innerHTML=[[7,'7D'],[30,'3
   const list=anzStrats(),n=list.reduce((s,x)=>s+anzPeriod(x).length,0);$('#anzSub').textContent=`${list.length} strategies · ${n} closed paper trades${ANZ.per?` · last ${ANZ.per} days`:''}`;
   for(const [k] of ANZ_P)anzDraw(k)}
 
-function renderLab(){if(S.view!=='lab'||!$('#lbGrid'))return;$('#lbGrid').classList.toggle('kr',LB.ix==='KRONOS');if(LB.ix!=='KRONOS'){KR.html='';const kb=$('#krBar');if(kb)kb.hidden=true}if(LB.ix==='KRONOS'){renderKronos();return}if(LB.ix==='CONDOR'){renderCondor();return}$('#lbPer').closest('.field').hidden=false;const F=window.FEED||{},X=lbX(),live=X?F.labx:F.lab,all=lbItems(),every=lbAll();const open=((live&&live.open)||[]).filter(t=>LB.ix==='ALL'||t.ix===LB.ix);
+function renderLab(){if(S.view!=='lab'||!$('#lbGrid'))return;$('#lbGrid').classList.toggle('kr',LB.ix==='KRONOS');if(LB.ix!=='KRONOS'){KR.html='';const kb=$('#krBar');if(kb)kb.hidden=true}if(LB.ix==='KRONOS'){renderKronos();return}if(LB.ix==='CONDOR'){renderCondor();return}if(LB.ix==='DSWING'){renderDSwing();return}$('#lbPer').closest('.field').hidden=false;const F=window.FEED||{},X=lbX(),live=X?F.labx:F.lab,all=lbItems(),every=lbAll();const open=((live&&live.open)||[]).filter(t=>LB.ix==='ALL'||t.ix===LB.ix);
   const nm=t=>t.fut?`${t.ix==='BTC'?'Bitcoin':'Gold'} ${esc(t.type)}`:`${esc(t.ix)} ${t.strike} ${esc(t.type)}`;
   // status line
   let sub='Waiting for the server. If this stays, the server update has not been deployed yet.';
@@ -5100,19 +5129,22 @@ function exDetect(it){const b5=aggBars(it.b1,5,isNse(it.def)),now=nowSec();const
     const cand=s>0?(b[i].c>b[i].o&&b[i].c>b[i-1].c):(b[i].c<b[i].o&&b[i].c<b[i-1].c);
     if(!(rsiOk&&gapOk))continue;const conf=fade||slow||div;
     const ext=s>0?Math.min(...b.slice(i-5,i+1).map(x=>x.l)):Math.max(...b.slice(i-5,i+1).map(x=>x.h)),stop=ext-s*.1*at[i],d=Math.abs(c[i]-stop);
-    out.push({s,stage:cand&&conf?'trigger':'watch',t:b[i].t,p:c[i],rsi:r[i],rx,gap,fade,slow,volOk,div,cand,stop,d,tgt:e21[i],atr:at[i]})}
+    const sc=2+(cand?1:0)+(fade?1:0)+(slow?1:0)+(div?1:0)+(volOk?1:0);   // how many of the 7 checks pass; STRONG = reversal candle + 5 or more
+    out.push({s,stage:cand&&conf?'trigger':'watch',t:b[i].t,p:c[i],rsi:r[i],rx,gap,fade,slow,volOk,div,cand,stop,d,tgt:e21[i],atr:at[i],sc,strong:cand&&conf&&sc>=5})}
   return out.length?out.sort((a,b)=>(b.stage==='trigger')-(a.stage==='trigger'))[0]:null}
 function exScan(){if(ADM().exw===false)return;const now=nowSec();
   for(const it of S.inst.values()){if(it.status!=='ok'||it.def.opt||!it.b1||it.b1.length<400)continue;let x=null;try{x=exDetect(it)}catch(e){}
     const id=it.def.id,old=EXW.st[id];if(x){if(old&&old.s===x.s&&x.t-old.t<=1800){if(old.ft&&x.stage==='trigger'){x.ft=old.ft;x.fp=old.fp;x.stop=old.stop;x.d=old.d}if(old.wt)x.wt=old.wt}
       if(x.stage==='trigger'&&!x.ft){x.ft=x.t;x.fp=x.p}if(!x.wt)x.wt=x.t;EXW.st[id]=x;
+      if(x.strong){const q=EXW.rec.find(q=>q.m===id&&q.s===x.s&&Math.abs(q.t-(x.ft||x.t)*1000)<1800000);if(q&&!(q.sc>=5)){q.sc=x.sc;q.st5=x.t;store.set('pt.exw',EXW.rec)}else if(!q)EXW.st[id].strongT=x.t}
       if(x.stage==='watch'&&!(old&&old.s===x.s)&&CFG.exAlert!==false&&now-(EXW.lastW[id]||0)>1800){EXW.lastW[id]=now;const nm=it.def.name.split(' · ')[0];toast('info',`${x.s>0?'⏳ Accumulation forming':'⏳ Distribution forming'} · ${nm}`,`RSI ${x.rx.toFixed(0)}, MACD stretched. Watch for a ${x.s>0?'green':'red'} candle.`,'',id,6000)}
       if(x.stage==='trigger'&&!EXW.rec.some(q=>q.m===id&&q.s===x.s&&Math.abs(q.t-x.ft*1000)<1800000)){
-        EXW.rec.push({m:id,n:it.def.name.split(' · ')[0],s:x.s,t:x.ft*1000,p:x.fp,stop:x.stop,d:x.d,div:x.div?1:0});if(EXW.rec.length>600)EXW.rec=EXW.rec.slice(-600);store.set('pt.exw',EXW.rec);
+        EXW.rec.push({m:id,n:it.def.name.split(' · ')[0],s:x.s,t:x.ft*1000,p:x.fp,stop:x.stop,d:x.d,div:x.div?1:0,sc:x.sc});if(EXW.rec.length>600)EXW.rec=EXW.rec.slice(-600);store.set('pt.exw',EXW.rec);
         if(CFG.exAlert!==false&&now-(EXW.last[id]||0)>1800){EXW.last[id]=now;const nm=it.def.name.split(' · ')[0];
           toast(x.s>0?'buy':'sell',`${x.s>0?'🟢 ACCUMULATION TIME':'🔴 DISTRIBUTION TIME'} · ${nm}`,`${x.s>0?'Selling looks exhausted':'Buying looks exhausted'}: RSI reached ${x.rx.toFixed(0)}, MACD stretched${x.div?', divergence ✓':''}. Reversal candle closed. Stop ${fmtP(x.stop)}. Heads-up only — about 4 in 10 work.`,'',id,9000);
           try{tone(x.s>0?SOUNDS.buy:SOUNDS.sell)}catch(e){}}}}
     else if(old&&now-old.t>1800)delete EXW.st[id]}
+  try{for(const it of S.inst.values())if(EXB.list.some(k=>k.inst===it.def.id&&['wait','open','t1'].includes(k.status)))exBlkStep(it)}catch(e){}
   exEval();try{exTagTrades()}catch(e){}if(S.view==='chart')exBadge()}
 /* EXHAUSTION GUARD: your data (Nov–Dec) — NSE signals that came within 1 hour AFTER an opposite accumulation/distribution
    alert averaged −0.14R, the rest +0.14R. Such signals are marked "skip"; both kinds are paper-tracked (exAg) so we can prove it.
@@ -5120,13 +5152,38 @@ function exScan(){if(ADM().exw===false)return;const now=nowSec();
 function exAgainst(id,side,tSec){if(!id||!side)return null;const t=(tSec||nowSec())*1000;
   const q=EXW.rec.filter(r=>r.m===id&&r.s===-side&&t-r.t>=0&&t-r.t<=3600e3).sort((a,b)=>b.t-a.t)[0];if(q)return {q,ago:Math.round((t-q.t)/60000),kind:'fired'};
   const st=EXW.st[id];if(st&&st.s===-side&&nowSec()-st.t<=1800&&!(tSec&&tSec<nowSec()-1800))return {q:st,ago:0,kind:st.stage==='trigger'?'fired':'forming'};return null}
-function exGuardHTML(it,cs){const tr=cs&&cs.tr,p=cs&&cs.pend,side=tr?tr.side:p?p.side:0;if(!side)return '';
+/* v21.29 STRONG accumulation / distribution block: a new signal is skipped when an opposite setup with the reversal candle and
+   at least 5 of the 7 checks closed within the last 60 minutes. Blocked signals are paper-tracked (would they have won?). */
+function exStrong(id,side,tClose){const q=EXW.rec.filter(r=>r.m===id&&r.s===-side&&r.sc>=5).map(r=>({...r,tc:Math.floor(r.t/1000)+300})).filter(r=>tClose-r.tc>=0&&tClose-r.tc<=3600).sort((a,b)=>b.tc-a.tc)[0];
+  if(q)return {s:q.s,t:Math.floor(q.t/1000),sc:q.sc};const st=EXW.st[id];if(st&&st.strong&&st.s===-side&&tClose-(st.t+300)>=0&&tClose-(st.t+300)<=3600)return {s:st.s,t:st.t,sc:st.sc};return null}
+const EXB={list:store.get('pt.exblk',[])};
+function exBlkAdd(it,ev,r,xb){const g=ev.signal,ST=r.strat,lim=g.entry-g.side*ST.pull*g.atr,d=it.def;
+  if(EXB.list.some(k=>k.id===d.id+'@'+ev.t))return;
+  EXB.list.push({...levelsAt(g.side,lim,g.dist),lim,t:ev.t,until:ev.t+r.S*(1+ST.pullBars),S:r.S,max:ST.maxBars,chk:ev.t+r.S-60,strong:g.strong,id:d.id+'@'+ev.t,inst:d.id,name:d.name,ex:xb,status:'wait',loc:1});
+  EXB.list=EXB.list.slice(-300);store.set('pt.exblk',EXB.list);markDirty(it)}
+function exBlkStep(it){let ch=false;const nowM=Math.floor(nowSec()/60)*60,nse=isNse(it.def);
+  for(const k of EXB.list){if(k.inst!==it.def.id||!['wait','open','t1'].includes(k.status)||!it.b1)continue;
+    for(const x of it.b1){if(x.t<k.t+k.S||x.t<=(k.chk||0)||x.t>=nowM)continue;k.chk=x.t;ch=true;
+      if(k.status==='wait'){if(x.t>=k.until||(nse&&Math.floor((x.t+IST)/86400)!==Math.floor((k.t+IST)/86400))){k.status='cancel';break}
+        if(k.side>0?x.l<=k.lim:x.h>=k.lim){const e=k.side>0?Math.min(k.lim,x.o):Math.max(k.lim,x.o);Object.assign(k,levelsAt(k.side,e,k.dist),{status:'open',fillT:x.t,slCur:e-k.side*k.dist})}continue}
+      if(stepTrade(k,x.h,x.l,x.o)===true){k.closedAt=x.t+60;break}
+      const im=Math.floor(((x.t+IST)%86400)/60);if(Math.floor((x.t+60-k.fillT)/k.S)>=k.max||(nse&&im>=929)){k.r=markR(k,x.c);k.status='expired';k.closedAt=x.t+60;break}}
+    if(k.status==='wait'&&nowSec()>=k.until){k.status='cancel';ch=true}}
+  if(ch)store.set('pt.exblk',EXB.list)}
+function exBlkAll(){const f=(window.FEED||{}).signals||{},srv=(f.blocked||[]).concat(Object.values(f.mk||{}).flatMap(m=>m.bk||[]));const seen=new Set();
+  return srv.concat(EXB.list).filter(k=>{if(seen.has(k.id))return false;seen.add(k.id);return true})}
+function exBlkStats(){const a=exBlkAll().filter(k=>k.r!=null&&!['wait','open','t1','cancel'].includes(k.status));const n=a.length,c=exBlkAll().filter(k=>k.status==='cancel').length;
+  return n?`${n} would-be trades · avg ${(a.reduce((s,k)=>s+k.r,0)/n).toFixed(2)}R (${a.filter(k=>k.r>0).length} would have won)${c?` · ${c} never filled`:''}`:c?`${c} blocked, none would have filled`:'none yet'}
+function exBlkNote(it){const k=exBlkAll().filter(k=>k.inst===it.def.id&&nowSec()-k.t<5400).sort((a,b)=>b.t-a.t)[0];if(!k)return '';
+  const tm=istT((k.t+(k.S||300))*1000),w=k.ex&&k.ex.s>0?'accumulation':'distribution';
+  return `<div class="exg blk">🛑 <b>${k.side>0?'BUY':'SELL'} signal at ${tm} was blocked</b> — strong ${w} (${k.ex?k.ex.sc:'5+'}/7) fired before it. Paper-tracked only${k.r!=null&&!['wait','open','t1'].includes(k.status)?` · it would have made ${k.r>=0?'+':''}${k.r.toFixed(2)}R`:k.status==='open'||k.status==='t1'?' · running on paper':''}.</div>`}
+function exGuardHTML(it,cs){const tr=cs&&cs.tr,p=cs&&cs.pend,side=tr?tr.side:p?p.side:0;const bn=exBlkNote(it);if(!side)return bn;
   const g=exAgainst(it.def.id,side,tr?(tr.fillT||tr.t):p.t),out=[];
   if(g){const w=g.q.s>0?'accumulation (selling exhausted)':'distribution (buying exhausted)';
     out.push(`<div class="exg">⚠ <b>Against ${w}</b> ${g.kind==='forming'?'forming now':g.ago<=1?'just now':g.ago+' min before'} — ${tr?'consider a smaller size or an early exit':'past data says skip this one'}.</div>`)}
   if(tr&&tr.exOpp)out.push(`<div class="exg ok">💰 Opposite ${tr.side>0?'distribution':'accumulation'} fired at ${fmtP(tr.exOpp.p)} (${tr.exOpp.r>=0?'+':''}${tr.exOpp.r.toFixed(2)}R) — book profit was suggested.</div>`);
   const c=(tr&&tr.ck)||(p&&p.ck)||null;if(c&&c.adx===false)out.push(`<div class="exg dim">〰 Weak trend (low ADX) — choppy markets trap trend signals.</div>`);
-  return out.join('')}
+  return bn+out.join('')}
 // tag every trade once (paper split) and suggest booking profit when the opposite alert fires during it
 function exTagTrades(){let ch=false;for(const it of S.inst.values()){const tr=actOf(it);if(!tr||!tr.side||tr.done)continue;
   if(tr.exAg==null){const g=exAgainst(it.def.id,tr.side,tr.fillT||tr.t);tr.exAg=g&&g.kind!=='forming'?1:0;tr.chop=tr.ck&&tr.ck.adx===false?1:0;try{const mx=macdX(it);tr.mcx=mx&&mx.fresh&&(mx.st==='up'||mx.st==='dn')?mx.s*tr.side:0}catch(e){tr.mcx=null}try{upsertLog(tr)}catch(e){}ch=true}
@@ -5149,11 +5206,12 @@ function exBadge(){const box=document.querySelector('.chartbox');if(!box)return;
   const up=x.s>0,it=S.inst.get(id),ok=v=>v?'<i class="ok">✓</i>':'<i class="no">✗</i>',ag=Math.round((nowSec()-(x.ft||x.t)-300)/60);const all=exStats(),me=exStats(id),pc=o=>o.n?`${Math.round(100*o.w/o.n)}% of ${o.n}`:'—';
   el.hidden=false;el.className='exbox '+(up?'up':'dn')+(x.stage==='trigger'?' trig':'');
   el.innerHTML=`<div class="exH"><b>${up?'ACCUMULATION TIME':'DISTRIBUTION TIME'}</b><button class="exX" data-exx="1" title="Hide">✕</button></div>
+   <div class="exS">Strength <b>${x.sc||'—'}/7</b>${x.strong?` · <b class="exst">STRONG — opposite signals are blocked for 60 min</b>`:' · not strong enough to block signals (needs reversal candle + 5 of 7)'}</div>
    <div class="exS">${x.stage==='trigger'?`✅ Reversal candle closed ${ag<=0?'just now':ag+' min ago'} at ${fmtP(x.fp||x.p)}`:`⏳ Forming — wait for a ${up?'green':'red'} candle`}</div>
    <div class="exG"><span>RSI ${up?'≤25':'≥75'}</span><b>${x.rx.toFixed(0)} ${ok(true)}</b><span>MACD stretched</span><b>${x.gap.toFixed(1)}×ATR ${ok(true)}</b><span>Histogram fading</span><b>${ok(x.fade)}</b><span>MACD slowing / turning</span><b>${ok(x.slow)}</b>
    <span>Volume drying</span><b>${ok(x.volOk)}</b><span>MACD divergence</span><b>${ok(x.div)}</b><span>Reversal candle</span><b>${ok(x.cand)}</b>
    <span>Stop</span><b>${fmtP(x.stop)}</b><span>1st target (EMA21)</span><b>${fmtP(x.tgt)}</b></div>
-   <div class="exR">Live record · this market: <b>30 min ${pc(me.r30)}</b> · all markets: <b>30 min ${pc(all.r30)}</b>${all.stop!=null?` · stop hit ${Math.round(all.stop*100)}%`:''}<br>History test: about 4 in 10 bounce 1R. Heads-up, not a signal.${(()=>{const g=exGuardStats();return `<br>TradeBot signals against an alert: <b>${g.ag}</b> · others <b>${g.ok}</b>${g.bp!=='—'?` · book-profit: ${g.bp}`:''}`})()}</div>`;
+   <div class="exR">Live record · this market: <b>30 min ${pc(me.r30)}</b> · all markets: <b>30 min ${pc(all.r30)}</b>${all.stop!=null?` · stop hit ${Math.round(all.stop*100)}%`:''}<br>History test: about 4 in 10 bounce 1R. Heads-up, not a signal.${(()=>{const g=exGuardStats();return `<br>TradeBot signals against an alert: <b>${g.ag}</b> · others <b>${g.ok}</b>${g.bp!=='—'?` · book-profit: ${g.bp}`:''}<br>Blocked by a STRONG one: <b>${exBlkStats()}</b>`})()}</div>`;
   el.querySelector('[data-exx]').onclick=e=>{e.stopPropagation();store.set('pt.exHide',x.t);el.hidden=true};
   const pos=store.get('pt.expos',null);if(pos&&!EXW.drag){const bb=box.getBoundingClientRect();el.style.left=Math.max(0,Math.min(bb.width-el.offsetWidth,pos.x*bb.width))+'px';el.style.top=Math.max(0,Math.min(bb.height-el.offsetHeight,pos.y*bb.height))+'px';el.style.right='auto'}}
 function exDrag(el){let st=null;el.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;st={x:e.clientX,y:e.clientY,l:el.offsetLeft,t:el.offsetTop};try{el.setPointerCapture(e.pointerId)}catch(x){}});
@@ -5538,7 +5596,9 @@ function renderNews(){if(S.view!=='news')return;nwTabs();const f=FD();const b=$(
   const st=f.status&&f.status.tasks;const bad=st?Object.entries(st).filter(([,v])=>!v.ok):[];
   $('#nwFoot').textContent=st?(bad.length?'Server issues: '+bad.map(([k,v])=>`${k} (${v.msg})`).join(' · '):'All server feeds working.')+(f.news?` News from ${f.news.feeds}/${f.news.of} sources.`:''):'';
   const mv=(f.moves&&f.moves.items||[])[0];if(mv&&mv.t>NW.seenMove){NW.seenMove=mv.t;store.set('pt.nwSeen',mv.t)}$('#newsDot').hidden=true}
-function newsBadge(){const f=FD();const mv=(f.moves&&f.moves.items||[]).filter(x=>x.t>NW.seenMove&&Date.now()-x.t<3*3600000).length;const d=$('#newsDot');if(S.view==='news'){d.hidden=true;return}d.hidden=!mv;d.textContent=mv}
+function newsBadge(){const f=FD();const mv=(f.moves&&f.moves.items||[]).filter(x=>x.t>NW.seenMove&&Date.now()-x.t<3*3600000).length;const d=$('#newsDot');const fl=window.__nwfN||0;const btn=d&&d.closest('button');
+  if(S.view==='news'){d.hidden=true;btn&&btn.classList.remove('nwblink');if(fl)try{nwfSeenIds(nwfList().flatMap(g=>g.ids))}catch(e){}return}
+  const n=mv+fl;d.hidden=!n;d.textContent=n;btn&&btn.classList.toggle('nwblink',fl>0)}   // flash news no longer pops up: the News tab blinks with a count instead
 function renderEvStrip(){const el=$('#evStrip');if(!el)return;const f=FD();const now=Date.now();
   const mv=(f.moves&&f.moves.items||[]).find(x=>now-x.t<30*60000);
   const ev=(f.calendar&&f.calendar.items||[]).find(e=>e.imp>=2&&e.t>now-EV_AFTER&&e.t-now<12*3600000);
@@ -5546,7 +5606,7 @@ function renderEvStrip(){const el=$('#evStrip');if(!el)return;const f=FD();const
   if(ev){const live=Math.abs(ev.t-now)<=EV_AFTER||(ev.t-now>0&&ev.t-now<EV_BEFORE);el.hidden=false;el.className='evs'+(ev.imp>=3&&live?' hot':'');
     el.innerHTML=`<span class="k">${live?'NOW':'NEXT'}</span><span><b>${esc(ev.name)}</b> at ${istT(ev.t)} IST ${ev.t>now?'· '+inTx(ev.t):''}${ev.imp>=3&&CFG.evPause!==false?` · new signals pause ${istT(ev.t-EV_BEFORE)}–${istT(ev.t+EV_AFTER)} for ${ev.mk.map(m=>MKN[m]).join(', ')}`:''}</span>`;el.onclick=()=>{NW.tab='cal';show('news')};return}
   el.hidden=true}
-let nwT=0;function onFeed(e){if(e&&/^(lab|condor|kronos)/.test(e.detail||'')){try{renderLab()}catch(x){}return}if(e&&e.detail==='signals')srvSyncAll();if(e&&e.detail==='expclose'&&EC.on)try{ecRender()}catch(x){}if(e&&(e.detail==='swing'||e.detail==='swingx')&&typeof booted!=='undefined'&&booted)try{swingCheck()}catch(x){}if(e&&e.detail==='futures'&&typeof booted!=='undefined'&&booted){syncInstruments();renderFilters()}clearTimeout(nwT);nwT=setTimeout(()=>{renderNews();newsBadge();renderEvStrip();if(S.view==='scan')for(const it of S.inst.values())markDirty(it)},250)}
+let nwT=0;function onFeed(e){if(e&&/^(lab|condor|kronos|dswing)/.test(e.detail||'')){try{renderLab()}catch(x){}return}if(e&&e.detail==='signals')srvSyncAll();if(e&&e.detail==='expclose'&&EC.on)try{ecRender()}catch(x){}if(e&&(e.detail==='swing'||e.detail==='swingx')&&typeof booted!=='undefined'&&booted)try{swingCheck()}catch(x){}if(e&&e.detail==='futures'&&typeof booted!=='undefined'&&booted){syncInstruments();renderFilters()}clearTimeout(nwT);nwT=setTimeout(()=>{renderNews();newsBadge();renderEvStrip();if(S.view==='scan')for(const it of S.inst.values())markDirty(it)},250)}
 /* notifications settings */
 function npPrefs(){const p=CFG.push||{};const W=SWC();return {sig:p.sig!==false,news:p.news!==false,data:p.data!==false,move:p.move!==false,nse:!!p.nse,swing:W.on!==false,swq:W.quiet!==false,algo:true,mute:allDefs().filter(d=>sigOff(d)).map(d=>d.id),macd:MX_IDS.some(([id])=>mxOn(id)),macdOff:MX_IDS.filter(([id])=>!mxOn(id)).map(([id])=>id)}}
 function npMsg(t,ok){const m=$('#npMsg');m.className='msg'+(ok?' ok':'');m.textContent=t||''}
@@ -5680,22 +5740,9 @@ function nwfList(){const n=(window.FEED||{}).news,seen=nwfSeen(),now=Date.now();
     if(g){g.ids.push(x.id);g.more++}else out.push({...x,w,ids:[x.id],more:0})}
   return out.filter(g=>!g.ids.every(id=>seen.has(id)))}
 function nwfSeenIds(ids){const s=nwfSeen();for(const i of ids)s.add(i);store.set('pt.nwfSeen',[...s].slice(-500));nwfRender()}
-function nwfRender(){if(PANE)return;if(ADM().flash===false){const e=$('#nwFlash');if(e)e.hidden=true;return}const L=nwfList();let el=$('#nwFlash');
-  if(!L.length){if(el)el.hidden=true;NWF.open=false;return}
-  if(!el){el=document.createElement('div');el.id='nwFlash';el.setAttribute('role','alert');document.body.appendChild(el);
-    el.addEventListener('click',e=>{const b=e.target.closest('[data-nwf]');if(!b)return;const a=b.dataset.nwf;
-      if(a==='seen')nwfSeenIds(b.dataset.ids.split(','));
-      if(a==='all')nwfSeenIds(nwfList().flatMap(g=>g.ids));
-      if(a==='more'){NWF.open=!NWF.open;nwfRender()}
-      if(a==='open'){show('news')}})}
-  // a sound once for each new flash headline
-  let fresh=false;for(const g of L)for(const id of g.ids)if(!NWF.heard.has(id)){NWF.heard.add(id);fresh=true}
-  if(fresh){store.set('pt.nwHeard',[...NWF.heard].slice(-500));try{tone(SOUNDS.info)}catch(e){}}
-  const row=(g,top)=>{const tm=new Date(g.t).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'}),dir=g.sent>0?'▲':g.sent<0?'▼':'⚡';
-    return `<div class="nwfr ${g.sent>0?'up':g.sent<0?'dn':''}"><div class="nwfh"><b>${dir} ${g.move?'BIG MOVE':'FLASH NEWS'}</b><span>${tm} · ${esc(g.src||'')}</span>${nwfMk(g).map(m=>`<i>${esc(m)}</i>`).join('')}</div>
-      <a class="nwft" href="${esc(g.url||'#')}" target="_blank" rel="noopener">${esc(g.title)}</a>
-      <div class="nwfb">${g.more?`<span class="label">+${g.more} similar headline${g.more>1?'s':''}</span>`:''}<button type="button" data-nwf="seen" data-ids="${esc(g.ids.join(','))}">✓ Seen</button>${top&&L.length>1?`<button type="button" data-nwf="more">${NWF.open?'▴ Hide':`+${L.length-1} more ▾`}</button><button type="button" data-nwf="all">All seen</button>`:''}${top?`<button type="button" data-nwf="open">News tab</button>`:''}</div></div>`};
-  el.innerHTML=row(L[0],true)+(NWF.open?`<div class="nwfmore">${L.slice(1).map(g=>row(g,false)).join('')}</div>`:'');el.hidden=false}
+// v21.29: flash news / big moves no longer pop up on screen (too many). The News tab blinks with a count until you open it.
+function nwfRender(){if(PANE)return;const e=$('#nwFlash');if(e)e.hidden=true;
+  window.__nwfN=ADM().flash===false?0:nwfList().length;try{newsBadge()}catch(x){}}
 addEventListener('paisa-feed',e=>{if(e.detail==='news'||e.detail==='moves')nwfRender()});setInterval(nwfRender,30000);setTimeout(nwfRender,3000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(nwfRender,800)});
 /* ---------- EXPORT ALL RESULTS: one JSON file with every paper result the app can see, for a full strategy review ---------- */
@@ -5705,7 +5752,7 @@ async function exportAll(btn){const old=btn&&btn.textContent;if(btn){btn.disable
     while(Date.now()-t0<9000&&need.some(k=>!(window.FEED||{})[k]))await new Promise(r=>setTimeout(r,300));
     const F=window.FEED||{},L=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
     const out={app:(document.querySelector('.ver')||{}).textContent||document.title,exported:new Date().toISOString(),
-      feeds:Object.fromEntries(['signals','swing','swingx','lab','labhist','labx','labhistx','condor','condorhist','kronos','kronoshist','expclose','moves','status'].map(k=>[k,F[k]??null])),
+      feeds:Object.fromEntries(['signals','swing','swingx','lab','labhist','labx','labhistx','condor','condorhist','kronos','kronoshist','expclose','moves','status','dswing','gzone'].map(k=>[k,F[k]??null])),
       mine:{signalLog:L('pt.log'),labLog:L('pt.lablog'),paperLedger:L('pt.pledg'),bookings:L('pt.pbook'),expiryCalls:L('pt.ecLog'),exhaustion:L('pt.exw'),
         algo:{hist:(typeof ALGO!=='undefined'&&ALGO.hist)||null,settings:(typeof ALGO!=='undefined'&&ALGO.settings)||null},kronosMine:(typeof KR!=='undefined'&&KR.mine)||null}};
     const txt=JSON.stringify(out),name=`tradebot-results-${ymdIST(Date.now())}.json`,file=new File([txt],name,{type:'application/json'});
@@ -5905,7 +5952,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#anzExp');if(b)e
 let booted=false;window.startApp=()=>{if(booted)return;booted=true;document.body.classList.remove('locked');boot();paneStart();setTimeout(backInit,1500)};
 window.appToast=(t,b,ms)=>{try{toast('info',t,b,'',null,ms||5000)}catch(e){}};
 </script>
-<script type="module" src="auth.js?v=21.28"></script>
+<script type="module" src="auth.js?v=21.29"></script>
 <script>
 // login background: drifting neural network with signal pulses, and a boot line. Stops as soon as you're signed in.
 (()=>{const cv=document.getElementById('lgNet');if(!cv)return;const g=cv.getContext('2d');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
