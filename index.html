@@ -1297,7 +1297,7 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.31</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.32</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1434,7 +1434,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.31 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.32 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div class="panel set">
@@ -1904,7 +1904,7 @@ let WATCH=store.get('pt.watch',null)||DEFAULT_WATCH.slice();
 const saveWatch=()=>store.set('pt.watch',WATCH);
 (()=>{let ch=false;for(const d of WATCH)if(d.src==='delta'&&DX_MIG[d.sym]){d.sym=DX_MIG[d.sym];ch=true}
   if(!CFG.bstk1){CFG.bstk1=1;store.set('pt.cfg',CFG);for(const id of ['d:ETHUSD','d:SPCXBUSD','d:ANTBUSD'])if(!WATCH.some(d=>d.id===id||d.sym===id.slice(2))){WATCH.push({...DEFAULT_WATCH.find(d=>d.id===id)});ch=true}}
-  // v21.31: MIDCAP NIFTY and BANKEX (spot + futures) for MACD cross alerts only, so their own trade signals start OFF
+  // v21.32: MIDCAP NIFTY and BANKEX (spot + futures) for MACD cross alerts only, so their own trade signals start OFF
   if(!CFG.mx2){CFG.mx2=1;store.set('pt.cfg',CFG);for(const id of ['u:NSE_INDEX|NIFTY MID SELECT','u:BSE_INDEX|BANKEX'])if(!WATCH.some(d=>d.id===id)){WATCH.push({...DEFAULT_WATCH.find(d=>d.id===id)});ch=true}
     for(const id of ['u:FUT|MIDCPNIFTY','u:FUT|BANKEX'])N50CFG[id]={...(N50CFG[id]||{}),sig:false};saveN50()}
   if(ch)saveWatch()})();
@@ -3573,7 +3573,7 @@ async function gzTick(){if(GZ.busy)return;const run=gzWin()||(GZ.on&&istParts().
 setInterval(()=>{if(!document.hidden)gzTick()},5000);
 function gzMode(on){GZ.on=on;$('#gzBody').hidden=!on;if(!on)return;document.querySelectorAll('#oMode button').forEach(b=>b.classList.toggle('on',b.dataset.m==='gz'));
   for(const id of ['#oBody','#jpBody','#oIdx','#oExp','#oCalc'])$(id).hidden=true;$('#oUpd').textContent='';gzRender();gzTick()}
-/* v21.31 Options tab made simple: every panel starts with WHAT IT IS / WHAT TO DO NOW / TRACK RECORD, the tables move under "Details",
+/* v21.32 Options tab made simple: every panel starts with WHAT IT IS / WHAT TO DO NOW / TRACK RECORD, the tables move under "Details",
    and one expiry-day timeline ties 2 PM pressure → Jackpot → Expiry close together. */
 const OG_DOW={NIFTY:2,SENSEX:4};
 function ogExpToday(n){try{if(ecIsExp(n))return true}catch(e){}const g=(GZ.snaps[n]||{}).list;if(g&&g.length&&g[g.length-1].exp===ecToday())return true;try{const j=jpState(n);if(j&&j.expDay)return true}catch(e){}return false}
@@ -4022,17 +4022,21 @@ function renderRunning(){const box=$('#logRun');if(!box)return;const its=[...S.i
       <span class="pt" style="color:var(${pts==null?'--dim':pts>=0?'--sbuy':'--ssell'})">${pts==null?'—':(pts>=0?'+':'')+fmtP(pts)}<br><small style="font-size:11px">${r==null?'':fmtR(r)}</small></span>
       <span class="lv2">Entry <b>${fmtP(tr.entry)}</b> · SL <b>${fmtP(tr.status==='t1'?tr.entry:tr.sl)}</b> · T1 <b>${fmtP(tr.t1)}</b> · T2 <b>${fmtP(tr.t2)}</b> · ${new Date((tr.entryT||tr.t)*1000).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'})}${tr.basis!=null?` · index ≈ ${fmtP(tr.entry-tr.basis)}`:''}</span></div>`}).join('')}</div>`;
   box.querySelectorAll('[data-id]').forEach(el=>el.onclick=()=>openChart(el.dataset.id))}
-function renderLog(){renderRunning();try{renderSwing()}catch(e){}const today=todayKey();const per=S.logPer||1;
+function renderLog(){try{renderLog2()}catch(e){console.error(e);if(!renderLog._e){renderLog._e=1;toast('info','Signals tab error',String(e.message||e).slice(0,140)+' — please send a screenshot.','',null,12000)}}}
+function renderLog2(){renderRunning();try{renderSwing()}catch(e){}const today=todayKey();const per=S.logPer||1;
   $('#logPer').innerHTML=[[1,'Today'],[7,'7 days'],[30,'30 days']].map(([d,n])=>`<button class="${per===d?'on':''}" data-d="${d}">${n}</button>`).join('');
   $('#logPer').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.logPer=+b.dataset.d;renderLog()});
-  const rows=LOG.filter(x=>Math.floor((x.t+IST)/86400)>today-per).sort((a,b)=>b.t-a.t);renderStats(rows);
+  const rows=LOG.filter(x=>Math.floor((x.t+IST)/86400)>today-per).sort((a,b)=>b.t-a.t);
+  // v21.32: the paper account first, and never hidden by an error further down this tab
+  try{renderPaper(rows)}catch(e){const b=$('#paperBox');if(b)b.innerHTML=`<div class="panel pap off"><b>📒 Paper account</b> could not load: ${esc(String(e.message||e))}. Send this line to support.</div>`;console.error(e)}
+  try{renderStats(rows)}catch(e){console.error('stats',e)}
   const done=rows.filter(r=>r.r!=null);const wins=done.filter(r=>r.r>0).length;const net=done.reduce((s,r)=>s+r.r,0);
   const tile=(k,v,c)=>`<div class="tile"><span class="label">${k}</span><b ${c?`style="color:var(${c})"`:''}>${v}</b></div>`;
   const lf=S.logF||'all';const tl=(f,k,v,c,extra)=>`<button type="button" class="tile${lf===f?' on':''}" data-lf="${f}"><span class="label">${k}${extra||''}</span><b ${c?`style="color:var(${c})"`:''}>${v}</b></button>`;
   $('#logSum').innerHTML=tl('all','Signals',rows.length)+tl('open','Open',rows.filter(r=>r.r==null).length,'--cyan')+tl('win','Wins · rate',done.length?`${wins} · ${Math.round(wins/done.length*100)}%`:'—','--sbuy')+tl('loss','Losses',done.filter(r=>r.r<=0).length,'--ssell')+tl('done','Net R',done.length?fmtR(net):'—',net>=0?'--sbuy':'--ssell',' <i class="rhelp" data-rhelp="1" role="button" aria-label="What is R?">ⓘ</i>');
   $('#logSum').querySelectorAll('[data-lf]').forEach(b=>b.onclick=e=>{if(e.target.closest('[data-rhelp]')){rHelp();return}S.logF=S.logF===b.dataset.lf?'all':b.dataset.lf;renderLog()});
   $('#logLock').innerHTML=lockLine(done.filter(r=>r.bR!=null).map(r=>({p:r.r,bR:r.bR,lk:r.lk})),'R');
-  renderPaper(rows);
+
   const shown=rows.filter(r=>lf==='all'||(lf==='open'?r.r==null:lf==='win'?r.r!=null&&r.r>0:lf==='loss'?r.r!=null&&r.r<=0:r.r!=null));
   if(!rows.length){$('#logList').innerHTML='<div class="empty">No signals yet today. They appear here the moment the scanner fires one.</div>';return}
   if(!shown.length){$('#logList').innerHTML='<div class="empty">Nothing in this group. Tap the box again to show all.</div>';return}
@@ -5242,7 +5246,7 @@ function exScan(){if(ADM().exw===false)return;const now=nowSec();
 function exAgainst(id,side,tSec){if(!id||!side)return null;const t=(tSec||nowSec())*1000;
   const q=EXW.rec.filter(r=>r.m===id&&r.s===-side&&t-r.t>=0&&t-r.t<=3600e3).sort((a,b)=>b.t-a.t)[0];if(q)return {q,ago:Math.round((t-q.t)/60000),kind:'fired'};
   const st=EXW.st[id];if(st&&st.s===-side&&nowSec()-st.t<=1800&&!(tSec&&tSec<nowSec()-1800))return {q:st,ago:0,kind:st.stage==='trigger'?'fired':'forming'};return null}
-/* v21.31 STRONG accumulation / distribution block: a new signal is skipped when an opposite setup with the reversal candle and
+/* v21.32 STRONG accumulation / distribution block: a new signal is skipped when an opposite setup with the reversal candle and
    at least 5 of the 7 checks closed within the last 60 minutes. Blocked signals are paper-tracked (would they have won?). */
 function exStrong(id,side,tClose){const q=EXW.rec.filter(r=>r.m===id&&r.s===-side&&r.sc>=5).map(r=>({...r,tc:Math.floor(r.t/1000)+300})).filter(r=>tClose-r.tc>=0&&tClose-r.tc<=3600).sort((a,b)=>b.tc-a.tc)[0];
   if(q)return {s:q.s,t:Math.floor(q.t/1000),sc:q.sc};const st=EXW.st[id];if(st&&st.strong&&st.s===-side&&tClose-(st.t+300)>=0&&tClose-(st.t+300)<=3600)return {s:st.s,t:st.t,sc:st.sc};return null}
@@ -5830,7 +5834,7 @@ function nwfList(){const n=(window.FEED||{}).news,seen=nwfSeen(),now=Date.now();
     if(g){g.ids.push(x.id);g.more++}else out.push({...x,w,ids:[x.id],more:0})}
   return out.filter(g=>!g.ids.every(id=>seen.has(id)))}
 function nwfSeenIds(ids){const s=nwfSeen();for(const i of ids)s.add(i);store.set('pt.nwfSeen',[...s].slice(-500));nwfRender()}
-// v21.31: flash news / big moves no longer pop up on screen (too many). The News tab blinks with a count until you open it.
+// v21.32: flash news / big moves no longer pop up on screen (too many). The News tab blinks with a count until you open it.
 function nwfRender(){if(PANE)return;const e=$('#nwFlash');if(e)e.hidden=true;
   window.__nwfN=ADM().flash===false?0:nwfList().length;try{newsBadge()}catch(x){}}
 addEventListener('paisa-feed',e=>{if(e.detail==='news'||e.detail==='moves')nwfRender()});setInterval(nwfRender,30000);setTimeout(nwfRender,3000);
@@ -6041,7 +6045,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#anzExp');if(b)e
 let booted=false;window.startApp=()=>{if(booted)return;booted=true;document.body.classList.remove('locked');boot();paneStart();setTimeout(backInit,1500)};
 window.appToast=(t,b,ms)=>{try{toast('info',t,b,'',null,ms||5000)}catch(e){}};
 </script>
-<script type="module" src="auth.js?v=21.31"></script>
+<script type="module" src="auth.js?v=21.32"></script>
 <script>
 // login background: drifting neural network with signal pulses, and a boot line. Stops as soon as you're signed in.
 (()=>{const cv=document.getElementById('lgNet');if(!cv)return;const g=cv.getContext('2d');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
