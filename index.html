@@ -123,6 +123,7 @@ main{flex:1;min-width:0;padding-block:10px 92px;padding-left:max(16px,env(safe-a
   main{padding-bottom:24px}
 }
 .view{display:flex;flex-direction:column;gap:10px;max-width:1500px;margin:0 auto}
+.fpbox{padding:10px}.fphd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.fpinfo{font:12.5px/1.5 var(--f-ui);color:var(--dim);margin-bottom:6px}.fpinfo b{color:var(--fg,#fff)}.fpinfo .up{color:var(--sbuy)}.fpinfo .dn{color:var(--ssell)}.fpReal{color:#6dffb0;font-weight:700}.fpEst{color:#ffb14d;font-weight:700}#fpCv{display:block;border-radius:10px;background:#0b0f1c}#chFp.on{border-color:var(--cyan);color:var(--cyan)}
 .tkbar{position:fixed;left:0;right:0;bottom:var(--navH,64px);z-index:19;display:flex;align-items:center;height:32px;background:rgba(12,16,30,.94);border-top:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer;overflow:hidden}
 .tkbar.brk{background:linear-gradient(90deg,#7a0f17,#b3121f);border-color:#ff5252;animation:tkPulse 1s ease-in-out infinite}
 @keyframes tkPulse{50%{background:linear-gradient(90deg,#9a1520,#d81b2a)}}
@@ -1312,7 +1313,7 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.34</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.35</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1377,6 +1378,7 @@ body:not(.locked) .login{display:none}
         <button class="btn ghost" id="chFit" title="Reset zoom and price scale">Fit</button>
         <button class="btn ghost" id="chFloat" title="Keep a small live chart on screen while you use other tabs">⧉ Float</button>
         <button class="btn ghost" id="chDraw" title="Draw trend lines, levels, zones, Fibonacci, notes">✏️ Draw</button>
+        <button class="btn ghost" id="chFp" title="Order flow footprint: who was aggressive in each candle">👣 Footprint</button>
         <div class="seg lay" id="chLay" role="group" aria-label="Charts on screen"><button data-n="1" title="One chart">1</button><button data-n="2" title="Two charts">2</button><button data-n="3" title="Three charts">3</button><button data-n="4" title="Four charts">4</button></div><button type="button" class="btn mwbtn" id="mwBtn" title="Multi window: several screens at once">⊞ Multi</button>
       </div>
       <div class="panel paform" id="paBox" hidden><span class="label">Alert when price reaches</span><input type="text" inputmode="decimal" id="paPrice"><button class="btn pri" id="paAdd">Add alert</button><div class="palist" id="paList" style="flex-basis:100%"></div></div>
@@ -1386,6 +1388,7 @@ body:not(.locked) .login{display:none}
       <div class="chstat" id="chStat" hidden></div>
       <div class="panel chartbox"><div id="chart"></div><div class="chmsg" id="chMsg">Loading chart…</div>
         <div class="chov"><div class="chovrow" id="chOvRow"></div><div class="chprice"><span class="px num" id="chPx">—</span><span class="chg num" id="chChg"></span></div></div></div>
+      <div class="panel fpbox" id="fpBox" hidden><div class="fphd"><b>👣 Footprint · order flow</b><div class="seg" id="fpTf"><button data-tf="1">1m</button><button data-tf="5">5m</button></div></div><div class="fpinfo" id="fpInfo"></div><canvas id="fpCv"></canvas></div>
       <div class="readout" id="chRead"></div>
       <div id="chFlow"></div>
       <div class="ovl" id="chOvl"></div>
@@ -1451,7 +1454,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.34 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.35 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div class="panel set">
@@ -1922,7 +1925,7 @@ let WATCH=store.get('pt.watch',null)||DEFAULT_WATCH.slice();
 const saveWatch=()=>store.set('pt.watch',WATCH);
 (()=>{let ch=false;for(const d of WATCH)if(d.src==='delta'&&DX_MIG[d.sym]){d.sym=DX_MIG[d.sym];ch=true}
   if(!CFG.bstk1){CFG.bstk1=1;store.set('pt.cfg',CFG);for(const id of ['d:ETHUSD','d:SPCXBUSD','d:ANTBUSD'])if(!WATCH.some(d=>d.id===id||d.sym===id.slice(2))){WATCH.push({...DEFAULT_WATCH.find(d=>d.id===id)});ch=true}}
-  // v21.34: MIDCAP NIFTY and BANKEX (spot + futures) for MACD cross alerts only, so their own trade signals start OFF
+  // v21.35: MIDCAP NIFTY and BANKEX (spot + futures) for MACD cross alerts only, so their own trade signals start OFF
   if(!CFG.mx2){CFG.mx2=1;store.set('pt.cfg',CFG);for(const id of ['u:NSE_INDEX|NIFTY MID SELECT','u:BSE_INDEX|BANKEX'])if(!WATCH.some(d=>d.id===id)){WATCH.push({...DEFAULT_WATCH.find(d=>d.id===id)});ch=true}
     for(const id of ['u:FUT|MIDCPNIFTY','u:FUT|BANKEX'])N50CFG[id]={...(N50CFG[id]||{}),sig:false};saveN50()}
   if(ch)saveWatch()})();
@@ -2207,7 +2210,7 @@ function connectDelta(){try{if(dws)dws.close()}catch(e){}const syms=deltaSyms();
   try{dws=new WebSocket('wss://socket.india.delta.exchange')}catch(e){return}
   dws.onopen=()=>{dwsTry=0;dws.send(JSON.stringify({type:'subscribe',payload:{channels:[{name:'v2/ticker',symbols:syms},{name:'all_trades',symbols:syms}]}}))};
   dws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}if(!m.symbol)return;const it=dInst(m.symbol);if(!it)return;
-    if(m.type==='all_trades'){if(tsFresh(m.timestamp)&&+m.price>0){dwsLast=Date.now();deltaLive(it,+m.price)}return}
+    if(m.type==='all_trades'){if(tsFresh(m.timestamp)&&+m.price>0){dwsLast=Date.now();deltaLive(it,+m.price);try{let ms=+m.timestamp;if(ms>1e15)ms/=1000;fpTrade(it.def.id,+m.price,+m.size,m.buyer_role==='taker'?1:-1,ms)}catch(e){}}return}
     if(m.type==='v2/ticker'){const ts=m.timestamp??m.time;if(tsFresh(ts)&&+(m.close||m.mark_price)>0){dwsLast=Date.now();deltaLive(it,+m.close||+m.mark_price)}}};
   dws.onclose=()=>{dws=null;setTimeout(connectDelta,Math.min(30000,2000*(++dwsTry)))};
   dws.onerror=()=>{}}
@@ -2759,6 +2762,7 @@ function renderReadout(it){const ind=S.chart.ind,b=S.chart.bars;if(!ind||!b.leng
       tip=`${x.s>0?'Bullish':'Bearish'} crossover on the ${T(x.t)} 5-min candle (confirmed ${T(x.tc)}), ${ag(x.age)} · ${tw===x.s?'with':'against'} the bigger trend`}
     else{txt='— no confirmed cross';tip='MACD has crossed back since the last confirmed crossover, or the last cross was too small to count (5m candles)'}
     h+=`<div class="kv mcx ${cl}"${sty} title="${tip}"><span class="label">MACD 5m</span><b class="num">${txt}</b></div>`}}
+  try{h+=fpChip(it)}catch(e){}
   if(tr&&!tr.opt){const rc=tr.risk||riskCheck(it,tr);h+=kv('Size',rc.qty!=null?`${rc.qty} ${rc.unit}`:'—',rc.verdict==='PASS'?'--sbuy':'--ssell')+kv('Risk check',rc.verdict,rc.verdict==='PASS'?'--sbuy':'--ssell');{const c=oddsCal(tr,it);if(c!=null)h+=kv('T1 before stop',Math.round(c*100)+'%',c>=.56?'--sbuy':c<=.44?'--ssell':null)}}
   if(tr&&tr.opt)h+=kv('Option signal',`BUY ${tr.strike} ${tr.type} @ ${fmtP(tr.entry)}`,'--sbuy')+kv('Live points',it.price?fmtPts(it.price-tr.entry):'—',it.price&&it.price>=tr.entry?'--sbuy':'--ssell')+kv('Per lot',it.price?`${it.price>=tr.entry?'+':'−'}₹${Math.round(Math.abs(it.price-tr.entry)*tr.lot).toLocaleString('en-IN')}`:'—',it.price&&it.price>=tr.entry?'--sbuy':'--ssell');
   else if(tr)h+=kv('Signal',`${tr.side>0?'BUY':'SELL'} @ ${fmtP(tr.entry)}`,tr.side>0?'--sbuy':'--ssell')+kv('Live points',it.price?fmtPts((it.price-tr.entry)*tr.side):'—',it.price&&(it.price-tr.entry)*tr.side>=0?'--sbuy':'--ssell')+kv('Live R',it.price?fmtR(markR(tr,it.price)):'—');
@@ -2818,7 +2822,109 @@ function macdX(it){if(!it||!it.b1||it.b1.length<250||it.def.opt)return null;cons
   // forming: on the still-open 5-min candle MACD is already on the other side of its signal line
   if(live){const dl=mc.m[n+1]-mc.g[n+1];if(!isNaN(dl)&&!isNaN(dn)&&Math.sign(dl)&&Math.sign(dl)!==Math.sign(dn))x.form=Math.sign(dl)}
   return x}
-/* 📺 LIVE NEWS TICKER (v21.34): a TV-style strip above the tab bar on every tab. High-impact headlines and big moves scroll by;
+/* 👣 ORDER FLOW · FOOTPRINT (v21.35)
+   Crypto + gold (Delta: BTC, ETH, XAUT): REAL footprint — every trade from Delta's live trade feed, buyer/seller marked by who was
+   the aggressor (the taker). NIFTY FUT / SENSEX FUT: ESTIMATED — Upstox does not say who was aggressive, so every ~3 s the new
+   volume is classed as buying or selling from where it traded (at/above the best offer = buy, at/below the best bid = sell, else
+   the price direction). Per 1-minute candle: buy × sell volume at each price, delta, POC, imbalances; CVD; absorption and delta
+   divergence markers. Every closed 5-min candle is logged with what the NEXT candle did, so the app can show whether it helps.
+   Works while the app is open (live feeds); history builds from the day it starts (kept on this device). */
+const FP_M={'d:BTCUSD':{n:'Bitcoin',real:1},'d:ETHUSD':{n:'Ethereum',real:1},'d:XAUTUSD':{n:'Gold (XAUT)',real:1},'u:FUT|NIFTY':{n:'NIFTY FUT',real:0},'u:FUT|SENSEX':{n:'SENSEX FUT',real:0}};
+const FP={d:{},on:false,tf:store.get('pt.fpTf',1),loaded:false,st:[],drawT:0,upT:0,up:{}};
+function fpNice(x){const p=Math.pow(10,Math.floor(Math.log10(x))),m=x/p;return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p}
+function fpBucket(id,px){const d=FP.d[id];if(d&&d.bk)return d.bk;return fpNice(px*0.00018)}
+function fpGet(id){return FP.d[id]=FP.d[id]||{bk:0,bars:[],cvd:0}}
+function fpTrade(id,px,q,side,ms){if(!FP_M[id]||!(px>0)||!(q>0))return;const d=fpGet(id);if(!d.bk)d.bk=fpBucket(id,px);
+  const t=Math.floor((ms||Date.now())/60000)*60;let b=d.bars[d.bars.length-1];
+  if(!b||b.t<t){if(b&&t-b.t>60*60*6)d.bars=[];b={t,o:px,h:px,l:px,c:px,b:0,s:0,lv:{}};d.bars.push(b);if(d.bars.length>900)d.bars.splice(0,d.bars.length-900);fpClosed(id)}
+  else if(b.t>t)return;
+  b.h=Math.max(b.h,px);b.l=Math.min(b.l,px);b.c=px;const k=Math.round(px/d.bk);const L=b.lv[k]||(b.lv[k]=[0,0]);
+  if(side>0){b.b+=q;L[1]+=q}else{b.s+=q;L[0]+=q}
+  if(FP.on&&S.view==='chart'&&S.chart.id===id&&Date.now()-FP.drawT>400){FP.drawT=Date.now();requestAnimationFrame(fpDraw)}}
+// NSE futures: estimated aggressor from quotes every ~3 s
+async function fpPollUp(){if(!CFG.token||Date.now()-FP.upT<2900)return;const ids=Object.keys(FP_M).filter(id=>!FP_M[id].real&&S.inst.has(id)&&mktOpen(S.inst.get(id).def));if(!ids.length)return;
+  FP.upT=Date.now();let q;try{q=await upQuotes(ids.map(id=>S.inst.get(id).def.key))}catch(e){return}
+  for(const id of ids){const it=S.inst.get(id),v=Object.values(q||{}).find(x=>x&&x.instrument_token===it.def.key)||(q||{})[it.def.key];if(!v)continue;
+    const px=+v.last_price,vol=+v.volume||0,bb=v.depth&&v.depth.buy&&v.depth.buy[0]?+v.depth.buy[0].price:0,ba=v.depth&&v.depth.sell&&v.depth.sell[0]?+v.depth.sell[0].price:0,u=FP.up[id]||{};
+    if(u.vol!=null&&vol>u.vol&&px>0){const side=ba&&px>=ba?1:bb&&px<=bb?-1:px>u.px?1:px<u.px?-1:(u.side||1);fpTrade(id,px,vol-u.vol,side,Date.now());u.side=side}
+    FP.up[id]={vol,px,side:u.side}}}
+// aggregate 1-min bars into tf-min bars
+function fpBars(id,tf){const d=FP.d[id];if(!d)return [];if(tf===1)return d.bars;const out=[];let cur=null;const S2=tf*60;
+  for(const b of d.bars){const t=Math.floor(b.t/S2)*S2;if(!cur||cur.t!==t){cur={t,o:b.o,h:b.h,l:b.l,c:b.c,b:0,s:0,lv:{}};out.push(cur)}cur.h=Math.max(cur.h,b.h);cur.l=Math.min(cur.l,b.l);cur.c=b.c;cur.b+=b.b;cur.s+=b.s;
+    for(const k in b.lv){const L=cur.lv[k]||(cur.lv[k]=[0,0]);L[0]+=b.lv[k][0];L[1]+=b.lv[k][1]}}return out}
+// signals on closed bars: absorption, delta divergence, stacked imbalances
+function fpMarks(bars){const out={};let cvd=0,cv=[];for(const b of bars){cvd+=b.b-b.s;cv.push(cvd)}
+  const vols=bars.map(b=>b.b+b.s);for(let i=0;i<bars.length;i++){const b=bars[i],v=vols[i],dl=b.b-b.s,dp=v?dl/v:0,av=vols.slice(Math.max(0,i-20),i).reduce((a,x)=>a+x,0)/Math.max(1,Math.min(20,i));const m=[];
+    if(i>=5&&v>=1.5*av&&dp<=-0.25&&b.c>=b.o)m.push(['ABS▲','Heavy selling but price did not fall — buyers absorbing',1]);
+    if(i>=5&&v>=1.5*av&&dp>=0.25&&b.c<=b.o)m.push(['ABS▼','Heavy buying but price did not rise — sellers absorbing',-1]);
+    if(i>=10){const ph=Math.max(...bars.slice(i-10,i).map(x=>x.h)),pl=Math.min(...bars.slice(i-10,i).map(x=>x.l)),ch=Math.max(...cv.slice(i-10,i)),cl=Math.min(...cv.slice(i-10,i));
+      if(b.h>ph&&cv[i]<ch)m.push(['DIV▼','New high but buying pressure (CVD) did not confirm — buyers tiring',-1]);
+      if(b.l<pl&&cv[i]>cl)m.push(['DIV▲','New low but selling pressure (CVD) did not confirm — sellers tiring',1])}
+    if(m.length)out[b.t]=m}return {marks:out,cv}}
+function fpImb(b,bk){const ks=Object.keys(b.lv).map(Number).sort((x,y)=>x-y),buy=new Set(),sell=new Set();
+  for(const k of ks){const L=b.lv[k],dn=b.lv[k-1],up=b.lv[k+1];if(dn&&L[1]>=3*Math.max(dn[0],1e-9)&&L[1]>0)buy.add(k);if(up&&L[0]>=3*Math.max(up[1],1e-9)&&L[0]>0)sell.add(k)}return {buy,sell}}
+// 5-min candle log: features + what the next candle did
+function fpClosed(id){const bars=fpBars(id,5);if(bars.length<3)return;const b=bars[bars.length-2],prev=bars[bars.length-3];if(b.t+300>nowSec())return;const key=id+'@'+b.t;if(FP.st.some(x=>x.k===key))return;
+  const v=b.b+b.s;if(!v)return;const dp=(b.b-b.s)/v,pos=b.h>b.l?(b.c-b.l)/(b.h-b.l):.5;const {marks}=fpMarks(bars.slice(0,-1).slice(-40));const mk=(marks[b.t]||[]).map(x=>x[0]);
+  for(const x of FP.st)if(x.m===id&&x.t===prev.t&&x.nx==null)x.nx=Math.sign(b.c-prev.c)||0;   // previous logged candle: did the next one go up?
+  FP.st.push({k:key,m:id,t:b.t,dp:+dp.toFixed(3),pos:+pos.toFixed(2),mk,nx:null});if(FP.st.length>3000)FP.st.splice(0,FP.st.length-3000);fpSave()}
+function fpStats(id){const a=FP.st.filter(x=>(!id||x.m===id)&&x.nx!=null);const g=(f,dir)=>{const r=a.filter(f);return r.length?{n:r.length,p:Math.round(100*r.filter(x=>x.nx===dir).length/r.length)}:null};
+  return [['Strong buying (delta ≥ +20%, close in top third)',g(x=>x.dp>=0.2&&x.pos>=0.67,1),'next candle up'],['Strong selling (delta ≤ −20%, close in bottom third)',g(x=>x.dp<=-0.2&&x.pos<=0.33,-1),'next candle down'],
+    ['Absorption ▲ (sellers absorbed)',g(x=>x.mk.includes('ABS▲'),1),'next candle up'],['Absorption ▼ (buyers absorbed)',g(x=>x.mk.includes('ABS▼'),-1),'next candle down'],
+    ['Divergence ▼ (new high, weak CVD)',g(x=>x.mk.includes('DIV▼'),-1),'next candle down'],['Divergence ▲ (new low, strong CVD)',g(x=>x.mk.includes('DIV▲'),1),'next candle up'],['Any candle (baseline)',g(()=>true,1),'next candle up']]}
+// storage (IndexedDB): footprints of the last 12 hours + the 5-min log
+let fpDB=null;function fpIdb(){return fpDB||(fpDB=new Promise((res,rej)=>{try{const r=indexedDB.open('paisa-fp',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))}
+async function fpPut(k,v){try{const db=await fpIdb();db.transaction('kv','readwrite').objectStore('kv').put(v,k)}catch(e){}}
+async function fpGetK(k){try{const db=await fpIdb();return await new Promise(res=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)})}catch(e){return null}}
+let fpSaveT=0;function fpSave(){if(Date.now()-fpSaveT<60000)return;fpSaveT=Date.now();const cut=nowSec()-12*3600;const d={};for(const id in FP.d)d[id]={bk:FP.d[id].bk,bars:FP.d[id].bars.filter(b=>b.t>=cut)};fpPut('bars',d);fpPut('st',FP.st)}
+async function fpLoad(){const d=await fpGetK('bars'),st=await fpGetK('st');if(d)for(const id in d){const cur=fpGet(id);const old=(d[id].bars||[]).filter(b=>!cur.bars.length||b.t<cur.bars[0].t);cur.bars=old.concat(cur.bars);if(!cur.bk)cur.bk=d[id].bk}if(Array.isArray(st))FP.st=st.concat(FP.st);FP.loaded=true}
+addEventListener('pagehide',()=>{fpSaveT=0;fpSave()});
+// ---------- drawing ----------
+function fpK(v){const a=Math.abs(v);return a>=1e7?(v/1e7).toFixed(1)+'Cr':a>=1e5?(v/1e5).toFixed(1)+'L':a>=1e3?(v/1e3).toFixed(a>=1e4?0:1)+'k':a>=10?Math.round(v)+'':a>=1?v.toFixed(1):v.toFixed(2)}
+function fpPx(v,bk){return (+v).toLocaleString('en-IN',{maximumFractionDigits:bk>=1?0:bk>=0.1?1:2,minimumFractionDigits:bk>=1?0:bk>=0.1?1:2})}
+function fpDraw(){const box=$('#fpBox');if(!box||box.hidden||!FP.on)return;const id=S.chart.id,M=FP_M[id];const cv=$('#fpCv'),info=$('#fpInfo');
+  if(!M){cv.hidden=true;info.innerHTML='Footprint works for <b>Bitcoin, Ethereum, Gold (XAUT)</b> (real trades) and <b>NIFTY FUT, SENSEX FUT</b> (estimated). Pick one of these in the chart.';return}
+  const d=FP.d[id],bars=fpBars(id,FP.tf);if(!bars.length){cv.hidden=true;info.innerHTML=`Collecting live trades for <b>${M.n}</b>… the first candle appears within a minute${M.real?'':' (NSE futures: only while the market is open and your Upstox token is set)'}. History builds from now on this device.`;return}
+  cv.hidden=false;const dpr=devicePixelRatio||1,W=box.clientWidth-2,H=Math.min(560,Math.max(360,innerHeight*0.55));cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  const axisW=74,foot=46,cvdH=46,top=18,colW=Math.max(86,Math.min(130,(W-axisW)/7)),nCol=Math.max(3,Math.floor((W-axisW)/colW)),vis=bars.slice(-nCol),{marks,cv:CV}=fpMarks(bars),cvv=CV.slice(-nCol);
+  let bk=d.bk*(FP.tf>=5?2:1);const lo=Math.min(...vis.map(b=>b.l)),hi=Math.max(...vis.map(b=>b.h));const plotH=H-top-foot-cvdH;let rows=Math.ceil((hi-lo)/bk)+1;while(plotH/rows<13&&rows>4){bk*=2;rows=Math.ceil((hi-lo)/bk)+1}
+  const rowH=Math.min(22,plotH/rows),k0=Math.floor(lo/bk),k1=Math.ceil(hi/bk),y=k=>top+(k1-k)*rowH;
+  const reb=b=>{if(bk===d.bk)return b.lv;const o={};for(const k in b.lv){const kk=Math.round(k*d.bk/bk);const L=o[kk]||(o[kk]=[0,0]);L[0]+=b.lv[k][0];L[1]+=b.lv[k][1]}return o};
+  let vmax=1;const LV=vis.map(b=>{const lv=reb(b);for(const k in lv)vmax=Math.max(vmax,lv[k][0]+lv[k][1]);return lv});
+  g.font='11px ui-monospace,Menlo,monospace';g.textBaseline='middle';
+  vis.forEach((b,ci)=>{const x0=ci*colW,lv=LV[ci],ks=Object.keys(lv).map(Number),imb=fpImb({lv},bk);let poc=null,pv=-1;for(const k of ks){const v=lv[k][0]+lv[k][1];if(v>pv){pv=v;poc=k}}
+    const up=b.c>=b.o;g.fillStyle=up?'rgba(0,230,118,.85)':'rgba(255,82,82,.85)';const yo=y(Math.round(b.o/bk)),yc=y(Math.round(b.c/bk));g.fillRect(x0+3,Math.min(yo,yc)-rowH/2,5,Math.max(3,Math.abs(yc-yo)+rowH));
+    g.fillRect(x0+5,y(Math.round(b.h/bk))-rowH/2,1,y(Math.round(b.l/bk))-y(Math.round(b.h/bk))+rowH);
+    for(const k of ks){const [sv,bv]=lv[k],yy=y(k),v=sv+bv,a=Math.min(.55,.08+.5*v/vmax),net=bv-sv;
+      g.fillStyle=net>=0?`rgba(0,200,120,${a})`:`rgba(255,70,70,${a})`;g.fillRect(x0+11,yy-rowH/2+0.5,colW-14,rowH-1);
+      if(k===poc){g.strokeStyle='#ffd54f';g.lineWidth=1.2;g.strokeRect(x0+11.5,yy-rowH/2+1,colW-15,rowH-2)}
+      if(rowH>=11){const half=x0+11+(colW-14)/2;g.textAlign='right';g.fillStyle=imb.sell.has(k)?'#ff8080':'#e6e9f2';g.font=(imb.sell.has(k)?'bold ':'')+'11px ui-monospace,Menlo,monospace';g.fillText(fpK(sv),half-6,yy);
+        g.textAlign='left';g.fillStyle=imb.buy.has(k)?'#6dffb0':'#e6e9f2';g.font=(imb.buy.has(k)?'bold ':'')+'11px ui-monospace,Menlo,monospace';g.fillText(fpK(bv),half+6,yy);g.fillStyle='rgba(255,255,255,.35)';g.textAlign='center';g.fillText('×',half,yy)}}
+    // footer: delta, volume, time
+    const dl=b.b-b.s,v=b.b+b.s,fy=H-foot-cvdH+6;g.textAlign='center';g.font='bold 12px ui-monospace,Menlo,monospace';g.fillStyle=dl>=0?'#6dffb0':'#ff8080';g.fillText('Δ '+(dl>=0?'+':'')+fpK(dl),x0+colW/2+4,fy+6);
+    g.font='11px ui-monospace,Menlo,monospace';g.fillStyle='#9aa3b8';g.font='10.5px ui-monospace,Menlo,monospace';g.fillText(fpK(v)+(v?` · ${Math.round(100*b.b/v)}%↑`:''),x0+colW/2+4,fy+20);g.fillText(istT(b.t*1000)+(b===bars[bars.length-1]?' · live':''),x0+colW/2+4,fy+34);
+    const mk=marks[b.t];if(mk){g.font='bold 11px system-ui';g.textAlign='center';mk.forEach((m,j)=>{g.fillStyle=m[2]>0?'#00e676':'#ff5252';g.fillText(m[0],x0+colW/2+4,top-8+j*0)})}
+    g.strokeStyle='rgba(255,255,255,.06)';g.beginPath();g.moveTo(x0+colW-1,top);g.lineTo(x0+colW-1,H-cvdH);g.stroke()});
+  // price axis + last price
+  g.textAlign='left';g.font='11px ui-monospace,Menlo,monospace';const step=Math.max(1,Math.ceil(16/rowH));for(let k=k1;k>=k0;k-=step){g.fillStyle='#8a93a8';g.fillText(fpPx(k*bk,bk),nCol*colW+6,y(k))}
+  const last=vis[vis.length-1],yl=y(Math.round(last.c/bk));g.strokeStyle='#4fc3f7';g.setLineDash([4,3]);g.beginPath();g.moveTo(0,yl);g.lineTo(nCol*colW,yl);g.stroke();g.setLineDash([]);g.fillStyle='#4fc3f7';g.fillRect(nCol*colW+2,yl-8,axisW-4,16);g.fillStyle='#001018';g.fillText(fpPx(last.c,bk),nCol*colW+5,yl);
+  // CVD strip
+  const cy0=H-cvdH+4,cy1=H-4,cmin=Math.min(...cvv),cmax=Math.max(...cvv),cyy=v=>cmax===cmin?(cy0+cy1)/2:cy1-(v-cmin)/(cmax-cmin)*(cy1-cy0);
+  g.strokeStyle='rgba(255,255,255,.1)';g.strokeRect(0.5,cy0-2,nCol*colW-1,cvdH-4);g.strokeStyle=cvv[cvv.length-1]>=cvv[0]?'#00e676':'#ff5252';g.lineWidth=2;g.beginPath();cvv.forEach((v,i)=>{const xx=i*colW+colW/2;i?g.lineTo(xx,cyy(v)):g.moveTo(xx,cyy(v))});g.stroke();g.lineWidth=1;
+  g.fillStyle='#9aa3b8';g.textAlign='left';g.fillText('CVD (running delta)',6,cy0+8);
+  // header info + stats
+  const lb=bars[bars.length-1],ld=lb.b-lb.s,lv=lb.b+lb.s,st=fpStats(id).filter(x=>x[1]);
+  info.innerHTML=`<b>${M.n}</b> · ${M.real?'<span class="fpReal">REAL trades (Delta)</span>':'<span class="fpEst">ESTIMATED from Upstox quotes</span>'} · current ${FP.tf}-min candle: <b class="${ld>=0?'up':'dn'}">Δ ${ld>=0?'+':''}${fpK(ld)}</b> (${lv?Math.round(100*lb.b/lv):0}% buying) · each cell = <span class="dn">sell</span> × <span class="up">buy</span> at that price · bold = 3× imbalance · yellow box = most traded price (POC)`
+    +(st.length?`<details class="ogd"><summary>Does it predict the next 5-min candle? <span>· ${M.n}, logged on this device</span></summary>${st.map(([n,r,w])=>`<div class="lbrow"><span>${n}</span><b>${r.p}% ${w} <small class="dim">(${r.n})</small></b></div>`).join('')}<div class="dim" style="font-size:12px">Compare each line with the baseline. Needs 50+ cases before it means much.</div></details>`:'')}
+function fpMode(on){FP.on=on;$('#fpBox').hidden=!on;$('#chFp').classList.toggle('on',on);store.set('pt.fpOn',on);if(on){if(!FP.loaded)fpLoad().then(fpDraw);fpDraw()}}
+function fpChip(it){const M=FP_M[it.def.id];if(!M||!FP.d[it.def.id])return '';const bars=fpBars(it.def.id,5);const b=bars[bars.length-2];if(!b)return '';const v=b.b+b.s;if(!v)return '';const dl=b.b-b.s,dp=dl/v;
+  return `<div class="kv ${dp>=0.1?'up':dp<=-0.1?'dn':''}" title="Last closed 5-min candle: ${M.real?'real':'estimated'} aggressive buying minus selling"><span class="label">Delta 5m${M.real?'':' (est.)'}</span><b class="num">${dp>=0.1?'▲ buyers':dp<=-0.1?'▼ sellers':'— balanced'} ${dl>=0?'+':''}${fpK(dl)} (${Math.round(100*b.b/v)}%)</b></div>`}
+setTimeout(()=>{fpLoad();const b=$('#chFp');if(b)b.onclick=()=>fpMode(!FP.on);if(store.get('pt.fpOn',false))fpMode(true);
+  document.querySelectorAll('#fpTf button').forEach(x=>x.onclick=()=>{FP.tf=+x.dataset.tf;store.set('pt.fpTf',FP.tf);document.querySelectorAll('#fpTf button').forEach(y=>y.classList.toggle('on',y===x));fpDraw()});
+  document.querySelectorAll('#fpTf button').forEach(y=>y.classList.toggle('on',+y.dataset.tf===FP.tf));
+  setInterval(()=>{fpPollUp();if(FP.on&&S.view==='chart')fpDraw();for(const id in FP_M)fpClosed(id)},3000);addEventListener('resize',()=>fpDraw())},1800);
+/* 📺 LIVE NEWS TICKER (v21.35): a TV-style strip above the tab bar on every tab. High-impact headlines and big moves scroll by;
    breaking news turns it red with a sound for 2 minutes. Each headline shows the expected 1-hour move for the markets it hits
    (range in points, lean, confidence) and the LIVE move since the headline (server feed/breaking). Tap for details. */
 const TK={sig:'',said:new Set(store.get('pt.tkSaid',[])),open:false};
@@ -3633,7 +3739,7 @@ async function gzTick(){if(GZ.busy)return;const run=gzWin()||(GZ.on&&istParts().
 setInterval(()=>{if(!document.hidden)gzTick()},5000);
 function gzMode(on){GZ.on=on;$('#gzBody').hidden=!on;if(!on)return;document.querySelectorAll('#oMode button').forEach(b=>b.classList.toggle('on',b.dataset.m==='gz'));
   for(const id of ['#oBody','#jpBody','#oIdx','#oExp','#oCalc'])$(id).hidden=true;$('#oUpd').textContent='';gzRender();gzTick()}
-/* v21.34 Options tab made simple: every panel starts with WHAT IT IS / WHAT TO DO NOW / TRACK RECORD, the tables move under "Details",
+/* v21.35 Options tab made simple: every panel starts with WHAT IT IS / WHAT TO DO NOW / TRACK RECORD, the tables move under "Details",
    and one expiry-day timeline ties 2 PM pressure → Jackpot → Expiry close together. */
 const OG_DOW={NIFTY:2,SENSEX:4};
 function ogExpToday(n){try{if(ecIsExp(n))return true}catch(e){}const g=(GZ.snaps[n]||{}).list;if(g&&g.length&&g[g.length-1].exp===ecToday())return true;try{const j=jpState(n);if(j&&j.expDay)return true}catch(e){}return false}
@@ -4087,7 +4193,7 @@ function renderLog2(){renderRunning();try{renderSwing()}catch(e){}const today=to
   $('#logPer').innerHTML=[[1,'Today'],[7,'7 days'],[30,'30 days']].map(([d,n])=>`<button class="${per===d?'on':''}" data-d="${d}">${n}</button>`).join('');
   $('#logPer').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.logPer=+b.dataset.d;renderLog()});
   const rows=LOG.filter(x=>Math.floor((x.t+IST)/86400)>today-per).sort((a,b)=>b.t-a.t);
-  // v21.34: the paper account first, and never hidden by an error further down this tab
+  // v21.35: the paper account first, and never hidden by an error further down this tab
   try{renderPaper(rows)}catch(e){const b=$('#paperBox');if(b)b.innerHTML=`<div class="panel pap off"><b>📒 Paper account</b> could not load: ${esc(String(e.message||e))}. Send this line to support.</div>`;console.error(e)}
   try{renderStats(rows)}catch(e){console.error('stats',e)}
   const done=rows.filter(r=>r.r!=null);const wins=done.filter(r=>r.r>0).length;const net=done.reduce((s,r)=>s+r.r,0);
@@ -5306,7 +5412,7 @@ function exScan(){if(ADM().exw===false)return;const now=nowSec();
 function exAgainst(id,side,tSec){if(!id||!side)return null;const t=(tSec||nowSec())*1000;
   const q=EXW.rec.filter(r=>r.m===id&&r.s===-side&&t-r.t>=0&&t-r.t<=3600e3).sort((a,b)=>b.t-a.t)[0];if(q)return {q,ago:Math.round((t-q.t)/60000),kind:'fired'};
   const st=EXW.st[id];if(st&&st.s===-side&&nowSec()-st.t<=1800&&!(tSec&&tSec<nowSec()-1800))return {q:st,ago:0,kind:st.stage==='trigger'?'fired':'forming'};return null}
-/* v21.34 STRONG accumulation / distribution block: a new signal is skipped when an opposite setup with the reversal candle and
+/* v21.35 STRONG accumulation / distribution block: a new signal is skipped when an opposite setup with the reversal candle and
    at least 5 of the 7 checks closed within the last 60 minutes. Blocked signals are paper-tracked (would they have won?). */
 function exStrong(id,side,tClose){const q=EXW.rec.filter(r=>r.m===id&&r.s===-side&&r.sc>=5).map(r=>({...r,tc:Math.floor(r.t/1000)+300})).filter(r=>tClose-r.tc>=0&&tClose-r.tc<=3600).sort((a,b)=>b.tc-a.tc)[0];
   if(q)return {s:q.s,t:Math.floor(q.t/1000),sc:q.sc};const st=EXW.st[id];if(st&&st.strong&&st.s===-side&&tClose-(st.t+300)>=0&&tClose-(st.t+300)<=3600)return {s:st.s,t:st.t,sc:st.sc};return null}
@@ -5894,7 +6000,7 @@ function nwfList(){const n=(window.FEED||{}).news,seen=nwfSeen(),now=Date.now();
     if(g){g.ids.push(x.id);g.more++}else out.push({...x,w,ids:[x.id],more:0})}
   return out.filter(g=>!g.ids.every(id=>seen.has(id)))}
 function nwfSeenIds(ids){const s=nwfSeen();for(const i of ids)s.add(i);store.set('pt.nwfSeen',[...s].slice(-500));nwfRender()}
-// v21.34: flash news / big moves no longer pop up on screen (too many). The News tab blinks with a count until you open it.
+// v21.35: flash news / big moves no longer pop up on screen (too many). The News tab blinks with a count until you open it.
 function nwfRender(){if(PANE)return;const e=$('#nwFlash');if(e)e.hidden=true;
   window.__nwfN=ADM().flash===false?0:nwfList().length;try{newsBadge()}catch(x){}}
 addEventListener('paisa-feed',e=>{if(e.detail==='news'||e.detail==='moves')nwfRender()});setInterval(nwfRender,30000);setTimeout(nwfRender,3000);
@@ -6105,7 +6211,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#anzExp');if(b)e
 let booted=false;window.startApp=()=>{if(booted)return;booted=true;document.body.classList.remove('locked');boot();paneStart();setTimeout(backInit,1500)};
 window.appToast=(t,b,ms)=>{try{toast('info',t,b,'',null,ms||5000)}catch(e){}};
 </script>
-<script type="module" src="auth.js?v=21.34"></script>
+<script type="module" src="auth.js?v=21.35"></script>
 <script>
 // login background: drifting neural network with signal pulses, and a boot line. Stops as soon as you're signed in.
 (()=>{const cv=document.getElementById('lgNet');if(!cv)return;const g=cv.getContext('2d');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
