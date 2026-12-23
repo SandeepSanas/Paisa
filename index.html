@@ -123,6 +123,21 @@ main{flex:1;min-width:0;padding-block:10px 92px;padding-left:max(16px,env(safe-a
   main{padding-bottom:24px}
 }
 .view{display:flex;flex-direction:column;gap:10px;max-width:1500px;margin:0 auto}
+.tkbar{position:fixed;left:0;right:0;bottom:var(--navH,64px);z-index:19;display:flex;align-items:center;height:32px;background:rgba(12,16,30,.94);border-top:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer;overflow:hidden}
+.tkbar.brk{background:linear-gradient(90deg,#7a0f17,#b3121f);border-color:#ff5252;animation:tkPulse 1s ease-in-out infinite}
+@keyframes tkPulse{50%{background:linear-gradient(90deg,#9a1520,#d81b2a)}}
+.tkTag{flex:none;padding:0 10px;height:100%;display:flex;align-items:center;font:800 11px var(--f-ui);letter-spacing:.08em;background:#ffb14d;color:#1a1200}
+.tkbar.brk .tkTag{background:#fff;color:#c4121f}
+.tkWin{flex:1;overflow:hidden;white-space:nowrap;position:relative}
+.tkRun{display:inline-block;padding-left:100%;white-space:nowrap;font:600 13px var(--f-ui);animation:tkScroll var(--tkD,40s) linear infinite}
+.tkRun span{margin-right:42px}.tkRun .up{color:#6dffb0}.tkRun .dn{color:#ff8a8a}.tkRun .dim{color:var(--dim);font-weight:400}
+@keyframes tkScroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.tksheet{position:fixed;left:8px;right:8px;bottom:calc(var(--navH,64px) + 38px);z-index:25;max-height:60vh;overflow:auto;padding:12px;border-radius:14px;background:rgba(14,18,34,.98);border:1px solid var(--line-hi);box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.tkItem{padding:9px 4px;border-bottom:1px solid rgba(255,255,255,.07);font:13px/1.45 var(--f-ui)}.tkItem b.t{font-size:14px}.tkItem .mk{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:12.5px}
+.tkItem .mk span{padding:3px 7px;border-radius:7px;background:rgba(255,255,255,.05)}
+body.tkOn main{padding-bottom:128px}
+@media (min-width:900px){.tkbar{left:0;bottom:0}.tksheet{bottom:40px;left:auto;width:520px}body.tkOn main{padding-bottom:48px}}
+
 .h2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0}
 .h2 h2{margin:0;font:700 20px/1.1 var(--f-ui);letter-spacing:.04em;text-wrap:balance}
 .h2 .sub{color:var(--dim);font-size:13px}
@@ -1297,7 +1312,7 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.33</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.34</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1315,6 +1330,8 @@ body:not(.locked) .login{display:none}
 
 <div class="stale" id="stale" role="status" hidden></div>
 <div class="shell">
+  <div id="tkBar" class="tkbar" hidden><span class="tkTag" id="tkTag">📰 NEWS</span><div class="tkWin"><div class="tkRun" id="tkRun"></div></div></div>
+  <div id="tkSheet" class="tksheet" hidden></div>
   <nav class="nav" id="nav">
     <button data-v="scan" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 18 6"/></svg>Scanner<span class="dot" id="navDot" hidden></span></button>
     <button data-v="chart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3v18M12 6v12M18 4v14"/><rect x="4" y="7" width="4" height="7" rx="1"/><rect x="10" y="9" width="4" height="5" rx="1"/><rect x="16" y="6" width="4" height="8" rx="1"/></svg>Chart</button>
@@ -1434,7 +1451,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.33 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.34 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div class="panel set">
@@ -1539,6 +1556,7 @@ body:not(.locked) .login{display:none}
           <div class="tg"><span>NIFTY 50 company results</span><label class="switch"><input type="checkbox" id="npNse"><span></span></label></div>
           <p class="note" style="margin:8px 0 2px"><b>MACD cross alerts (5-min)</b> — every confirmed cross pops up in the app until you close it, marked ✓ with or ⚠ against the bigger trend. Phone notifications (app closed) only for crosses with the bigger trend.</p>
           <div id="mxSet"></div>
+          <div id="tkSet"></div>
           <div class="btns"><button class="btn pri" id="npOn">Turn on</button><button class="btn" id="npTest">Send test</button><button class="btn ghost" id="npOff">Turn off</button><span class="msg" id="npMsg"></span></div>
           <p class="note">Each phone or tablet is turned on separately. On iPhone and iPad, add TradeBot to the Home Screen first and open it from there.</p>
           <div class="tg"><span>Pause new signals around big events</span><label class="switch"><input type="checkbox" id="sEvPause"><span></span></label></div>
@@ -1904,7 +1922,7 @@ let WATCH=store.get('pt.watch',null)||DEFAULT_WATCH.slice();
 const saveWatch=()=>store.set('pt.watch',WATCH);
 (()=>{let ch=false;for(const d of WATCH)if(d.src==='delta'&&DX_MIG[d.sym]){d.sym=DX_MIG[d.sym];ch=true}
   if(!CFG.bstk1){CFG.bstk1=1;store.set('pt.cfg',CFG);for(const id of ['d:ETHUSD','d:SPCXBUSD','d:ANTBUSD'])if(!WATCH.some(d=>d.id===id||d.sym===id.slice(2))){WATCH.push({...DEFAULT_WATCH.find(d=>d.id===id)});ch=true}}
-  // v21.33: MIDCAP NIFTY and BANKEX (spot + futures) for MACD cross alerts only, so their own trade signals start OFF
+  // v21.34: MIDCAP NIFTY and BANKEX (spot + futures) for MACD cross alerts only, so their own trade signals start OFF
   if(!CFG.mx2){CFG.mx2=1;store.set('pt.cfg',CFG);for(const id of ['u:NSE_INDEX|NIFTY MID SELECT','u:BSE_INDEX|BANKEX'])if(!WATCH.some(d=>d.id===id)){WATCH.push({...DEFAULT_WATCH.find(d=>d.id===id)});ch=true}
     for(const id of ['u:FUT|MIDCPNIFTY','u:FUT|BANKEX'])N50CFG[id]={...(N50CFG[id]||{}),sig:false};saveN50()}
   if(ch)saveWatch()})();
@@ -2271,7 +2289,7 @@ function unlockAudio(){if(!actx){try{actx=new (window.AudioContext||window.webki
 document.addEventListener('pointerdown',unlockAudio,{passive:true});
 function tone(seq){if(!CFG.sound||!actx)return;let t=actx.currentTime+0.02;for(const [f,d,type] of seq){const o=actx.createOscillator(),g=actx.createGain();o.type=type||'sine';o.frequency.value=f;
   g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.25,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+d+0.05);t+=d*0.9}}
-const SOUNDS={buy:[[660,.12],[880,.12],[1320,.22]],sell:[[1100,.12],[830,.12],[550,.24]],t1:[[1047,.1],[1319,.1],[1568,.25]],t2:[[1047,.08],[1319,.08],[1568,.08],[2093,.3]],stop:[[220,.25,'sawtooth'],[180,.35,'sawtooth']],info:[[880,.12]]};
+const SOUNDS={news:[[988,.1],[1319,.1],[988,.1],[1319,.28]],buy:[[660,.12],[880,.12],[1320,.22]],sell:[[1100,.12],[830,.12],[550,.24]],t1:[[1047,.1],[1319,.1],[1568,.25]],t2:[[1047,.08],[1319,.08],[1568,.08],[2093,.3]],stop:[[220,.25,'sawtooth'],[180,.35,'sawtooth']],info:[[880,.12]]};
 const VIBES={buy:[120,60,120],sell:[300,80,300],t1:[60,40,60,40,60],t2:[60,40,60,40,200],stop:[600],info:[80]};
 function vibe(k){if(CFG.vibe&&navigator.vibrate)try{navigator.vibrate(VIBES[k])}catch(e){}}
 function toast(stKey,title,body,detail,instId,ms){const [,col]=STATES[stKey]||['', '--cyan'];const el=document.createElement('div');el.className='toast';el.style.setProperty('--sc',`var(${col})`);
@@ -2800,6 +2818,48 @@ function macdX(it){if(!it||!it.b1||it.b1.length<250||it.def.opt)return null;cons
   // forming: on the still-open 5-min candle MACD is already on the other side of its signal line
   if(live){const dl=mc.m[n+1]-mc.g[n+1];if(!isNaN(dl)&&!isNaN(dn)&&Math.sign(dl)&&Math.sign(dl)!==Math.sign(dn))x.form=Math.sign(dl)}
   return x}
+/* 📺 LIVE NEWS TICKER (v21.34): a TV-style strip above the tab bar on every tab. High-impact headlines and big moves scroll by;
+   breaking news turns it red with a sound for 2 minutes. Each headline shows the expected 1-hour move for the markets it hits
+   (range in points, lean, confidence) and the LIVE move since the headline (server feed/breaking). Tap for details. */
+const TK={sig:'',said:new Set(store.get('pt.tkSaid',[])),open:false};
+const tkMode=()=>CFG.ticker||'all', tkSound=()=>CFG.tkSound!==false;
+function tkFmt(v){const a=Math.abs(v);return (v<0?'−':'+')+a.toLocaleString('en-IN',{maximumFractionDigits:a>=100?0:a>=1?2:4})}
+function tkRange(m){return m.loPts!=null?`±${Math.round(m.loPts).toLocaleString('en-IN')}–${Math.round(m.hiPts).toLocaleString('en-IN')} pts`:m.lo!=null?`±${m.lo}–${m.hi}%`:'—'}
+function tkList(){const F=window.FEED||{},now=Date.now(),out=[];
+  for(const x of ((F.breaking||{}).items||[]))if(now-x.t<6*3600000)out.push({k:'n',t:x.t,x});
+  for(const x of ((F.moves||{}).items||[]))if(now-x.t<2*3600000)out.push({k:'m',t:x.t,x});
+  out.sort((a,b)=>b.t-a.t);return tkMode()==='breaking'?out.filter(o=>o.k==='m'||o.x.flash):out}
+function tkMkLine(m,full){const ln=m.lean>0?'<b class="up">▲</b>':m.lean<0?'<b class="dn">▼</b>':'?';
+  const live=m.live?`<b class="${m.live.pts>=0?'up':'dn'}">${tkFmt(m.live.pts)} (${m.live.pct>=0?'+':''}${m.live.pct}%)</b>`:m.open===false?'<span class="dim">market closed</span>':'';
+  return full?`<span><b>${esc(m.name)}</b> · expected ${tkRange(m)} in 1 h ${ln} · ${m.conf} confidence${live?` · live since headline ${live}`:''}<br><small class="dim">${m.src==='rule'?'Expected range: typical move × news size (learns from history after 5 cases)':'Expected range from '+esc(m.src)}${m.m15!=null?` · after 15 min ${m.m15>=0?'+':''}${m.m15}%`:''}${m.m60!=null?` · after 60 min ${m.m60>=0?'+':''}${m.m60}%`:''}</small></span>`
+    :`${esc(m.k)} ${ln} exp ${tkRange(m)}${live?' · live '+live:''}`}
+function tkRender(){const bar=$('#tkBar');if(!bar)return;const on=tkMode()!=='off'&&!PANE;document.body.classList.toggle('tkOn',on);if(!on){bar.hidden=true;$('#tkSheet').hidden=true;return}
+  const nav=$('#nav');if(nav)document.documentElement.style.setProperty('--navH',(innerWidth>=900?0:nav.offsetHeight)+'px');
+  const L=tkList(),now=Date.now();bar.hidden=false;
+  const brk=L.find(o=>o.k==='n'&&o.x.flash&&now-Math.max(o.x.t,o.x.at||0)<120000&&now-o.x.t<15*60000);
+  bar.classList.toggle('brk',!!brk);$('#tkTag').textContent=brk?'🔴 BREAKING':L.length?'📰 LIVE NEWS':'📰 NEWS';
+  if(brk&&!TK.said.has(brk.x.id)){TK.said.add(brk.x.id);store.set('pt.tkSaid',[...TK.said].slice(-200));if(tkSound())try{tone(SOUNDS.news)}catch(e){}}
+  const html=L.length?L.slice(0,12).map(o=>o.k==='m'?`<span>⚡ <b class="${o.x.dir>0?'up':'dn'}">BIG MOVE · ${esc(o.x.name)} ${o.x.pct>0?'+':''}${o.x.pct.toFixed(2)}% in ${esc(o.x.win)}</b> <span class="dim">${istT(o.x.t)}</span></span>`
+      :`<span>${o.x.flash?'🔴 ':''}<b>${esc(o.x.title)}</b> <span class="dim">${esc(o.x.src||'')} · ${istT(o.x.t)}</span> ${(o.x.mks||[]).map(m=>' · '+tkMkLine(m,false)).join('')}</span>`).join('')
+    :'<span class="dim">No high-impact news in the last few hours. Breaking headlines and big moves appear here.</span>';
+  if(html!==TK.sig){TK.sig=html;const r=$('#tkRun');r.innerHTML=html;const len=r.textContent.length;r.style.setProperty('--tkD',Math.max(25,Math.min(240,len/6))+'s')}
+  if(TK.open)tkSheet()}
+function tkSheet(){const sh=$('#tkSheet');const L=tkList();
+  sh.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><b>📺 Live news &amp; impact</b><span><button class="btn ghost" data-tkm="${tkMode()==='all'?'breaking':'all'}">${tkMode()==='all'?'Breaking only':'Show all'}</button> <button class="btn ghost" data-tks>${tkSound()?'🔊 Sound on':'🔇 Sound off'}</button> <button class="btn ghost" data-tkx>✕</button></span></div>
+    <div class="dim" style="font-size:12px;margin-bottom:4px">"Expected" is a range from history, not a promise. "Live since headline" is the real move from the minute the headline came out. News feeds can arrive a few minutes after the price has already moved.</div>`
+    +(L.length?L.slice(0,15).map(o=>o.k==='m'?`<div class="tkItem">⚡ <b class="t">BIG MOVE · ${esc(o.x.name)} ${o.x.pct>0?'+':''}${o.x.pct.toFixed(2)}% in ${esc(o.x.win)}</b> <span class="dim">${istT(o.x.t)}</span><div class="dim">${esc(o.x.why||'')}</div></div>`
+      :`<div class="tkItem">${o.x.flash?'🔴 <b style="color:#ff6b6b">BREAKING</b> · ':''}<b class="t">${o.x.url?`<a href="${esc(o.x.url)}" target="_blank" rel="noopener">${esc(o.x.title)}</a>`:esc(o.x.title)}</b> <span class="dim">${esc(o.x.src||'')} · ${istT(o.x.t)}</span><div class="mk">${(o.x.mks||[]).map(m=>tkMkLine(m,true)).join('')}</div></div>`).join(''):'<div class="dim">Nothing yet.</div>');
+  sh.querySelector('[data-tkx]').onclick=e=>{e.stopPropagation();TK.open=false;sh.hidden=true};
+  sh.querySelector('[data-tks]').onclick=()=>{CFG.tkSound=!tkSound();saveCfg();tkSheet()};
+  sh.querySelector('[data-tkm]').onclick=e=>{CFG.ticker=e.target.dataset.tkm;saveCfg();TK.sig='';tkRender()}}
+function tkSettings(){const el=$('#tkSet');if(!el)return;const md=tkMode();
+  el.innerHTML=`<div class="label" style="margin-top:10px"><b>📺 Live news ticker</b> (strip above the tab bar)</div><div class="seg">${[['all','All high-impact'],['breaking','Breaking only'],['off','Off']].map(([k,n])=>`<button class="${md===k?'on':''}" data-tkset="${k}">${n}</button>`).join('')}</div>
+    <label class="row" style="gap:8px;margin-top:6px"><input type="checkbox" id="tkSnd" ${tkSound()?'checked':''}> Sound for breaking news</label>`;
+  el.querySelectorAll('[data-tkset]').forEach(b=>b.onclick=()=>{CFG.ticker=b.dataset.tkset;saveCfg();TK.sig='';tkSettings();tkRender()});
+  $('#tkSnd').onchange=e=>{CFG.tkSound=e.target.checked;saveCfg()}}
+addEventListener('paisa-feed',e=>{if(e.detail==='breaking'||e.detail==='moves')tkRender()});
+addEventListener('resize',()=>tkRender());
+setTimeout(()=>{const b=$('#tkBar');if(b)b.onclick=()=>{TK.open=!TK.open;$('#tkSheet').hidden=!TK.open;if(TK.open)tkSheet()};tkSettings();tkRender();setInterval(tkRender,30000)},1500);
 /* 🔔 MACD cross pop-ups: NIFTY / SENSEX / BANK NIFTY / MIDCAP NIFTY / BANKEX (spot + futures), Natural Gas, Bitcoin, XAUT, ETH.
    Every confirmed cross pops up, labelled with or against the bigger trend (phone notifications: with-trend only); crypto / gold quiet 11 pm–7 am.
    Stays on screen until you close it. The server sends the same as a phone notification when the app is closed. */
@@ -3573,7 +3633,7 @@ async function gzTick(){if(GZ.busy)return;const run=gzWin()||(GZ.on&&istParts().
 setInterval(()=>{if(!document.hidden)gzTick()},5000);
 function gzMode(on){GZ.on=on;$('#gzBody').hidden=!on;if(!on)return;document.querySelectorAll('#oMode button').forEach(b=>b.classList.toggle('on',b.dataset.m==='gz'));
   for(const id of ['#oBody','#jpBody','#oIdx','#oExp','#oCalc'])$(id).hidden=true;$('#oUpd').textContent='';gzRender();gzTick()}
-/* v21.33 Options tab made simple: every panel starts with WHAT IT IS / WHAT TO DO NOW / TRACK RECORD, the tables move under "Details",
+/* v21.34 Options tab made simple: every panel starts with WHAT IT IS / WHAT TO DO NOW / TRACK RECORD, the tables move under "Details",
    and one expiry-day timeline ties 2 PM pressure → Jackpot → Expiry close together. */
 const OG_DOW={NIFTY:2,SENSEX:4};
 function ogExpToday(n){try{if(ecIsExp(n))return true}catch(e){}const g=(GZ.snaps[n]||{}).list;if(g&&g.length&&g[g.length-1].exp===ecToday())return true;try{const j=jpState(n);if(j&&j.expDay)return true}catch(e){}return false}
@@ -4027,7 +4087,7 @@ function renderLog2(){renderRunning();try{renderSwing()}catch(e){}const today=to
   $('#logPer').innerHTML=[[1,'Today'],[7,'7 days'],[30,'30 days']].map(([d,n])=>`<button class="${per===d?'on':''}" data-d="${d}">${n}</button>`).join('');
   $('#logPer').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.logPer=+b.dataset.d;renderLog()});
   const rows=LOG.filter(x=>Math.floor((x.t+IST)/86400)>today-per).sort((a,b)=>b.t-a.t);
-  // v21.33: the paper account first, and never hidden by an error further down this tab
+  // v21.34: the paper account first, and never hidden by an error further down this tab
   try{renderPaper(rows)}catch(e){const b=$('#paperBox');if(b)b.innerHTML=`<div class="panel pap off"><b>📒 Paper account</b> could not load: ${esc(String(e.message||e))}. Send this line to support.</div>`;console.error(e)}
   try{renderStats(rows)}catch(e){console.error('stats',e)}
   const done=rows.filter(r=>r.r!=null);const wins=done.filter(r=>r.r>0).length;const net=done.reduce((s,r)=>s+r.r,0);
@@ -5246,7 +5306,7 @@ function exScan(){if(ADM().exw===false)return;const now=nowSec();
 function exAgainst(id,side,tSec){if(!id||!side)return null;const t=(tSec||nowSec())*1000;
   const q=EXW.rec.filter(r=>r.m===id&&r.s===-side&&t-r.t>=0&&t-r.t<=3600e3).sort((a,b)=>b.t-a.t)[0];if(q)return {q,ago:Math.round((t-q.t)/60000),kind:'fired'};
   const st=EXW.st[id];if(st&&st.s===-side&&nowSec()-st.t<=1800&&!(tSec&&tSec<nowSec()-1800))return {q:st,ago:0,kind:st.stage==='trigger'?'fired':'forming'};return null}
-/* v21.33 STRONG accumulation / distribution block: a new signal is skipped when an opposite setup with the reversal candle and
+/* v21.34 STRONG accumulation / distribution block: a new signal is skipped when an opposite setup with the reversal candle and
    at least 5 of the 7 checks closed within the last 60 minutes. Blocked signals are paper-tracked (would they have won?). */
 function exStrong(id,side,tClose){const q=EXW.rec.filter(r=>r.m===id&&r.s===-side&&r.sc>=5).map(r=>({...r,tc:Math.floor(r.t/1000)+300})).filter(r=>tClose-r.tc>=0&&tClose-r.tc<=3600).sort((a,b)=>b.tc-a.tc)[0];
   if(q)return {s:q.s,t:Math.floor(q.t/1000),sc:q.sc};const st=EXW.st[id];if(st&&st.strong&&st.s===-side&&tClose-(st.t+300)>=0&&tClose-(st.t+300)<=3600)return {s:st.s,t:st.t,sc:st.sc};return null}
@@ -5834,7 +5894,7 @@ function nwfList(){const n=(window.FEED||{}).news,seen=nwfSeen(),now=Date.now();
     if(g){g.ids.push(x.id);g.more++}else out.push({...x,w,ids:[x.id],more:0})}
   return out.filter(g=>!g.ids.every(id=>seen.has(id)))}
 function nwfSeenIds(ids){const s=nwfSeen();for(const i of ids)s.add(i);store.set('pt.nwfSeen',[...s].slice(-500));nwfRender()}
-// v21.33: flash news / big moves no longer pop up on screen (too many). The News tab blinks with a count until you open it.
+// v21.34: flash news / big moves no longer pop up on screen (too many). The News tab blinks with a count until you open it.
 function nwfRender(){if(PANE)return;const e=$('#nwFlash');if(e)e.hidden=true;
   window.__nwfN=ADM().flash===false?0:nwfList().length;try{newsBadge()}catch(x){}}
 addEventListener('paisa-feed',e=>{if(e.detail==='news'||e.detail==='moves')nwfRender()});setInterval(nwfRender,30000);setTimeout(nwfRender,3000);
@@ -6045,7 +6105,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#anzExp');if(b)e
 let booted=false;window.startApp=()=>{if(booted)return;booted=true;document.body.classList.remove('locked');boot();paneStart();setTimeout(backInit,1500)};
 window.appToast=(t,b,ms)=>{try{toast('info',t,b,'',null,ms||5000)}catch(e){}};
 </script>
-<script type="module" src="auth.js?v=21.33"></script>
+<script type="module" src="auth.js?v=21.34"></script>
 <script>
 // login background: drifting neural network with signal pulses, and a boot line. Stops as soon as you're signed in.
 (()=>{const cv=document.getElementById('lgNet');if(!cv)return;const g=cv.getContext('2d');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
