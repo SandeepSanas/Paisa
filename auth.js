@@ -21,7 +21,7 @@ window.__fbReady = true;
 
 const $ = id => document.getElementById(id);
 const PANE = new URLSearchParams(location.search).has('pane');   // a window inside Multi window (the main app does syncing, push and updates)
-const MAIN_KEYS = ['pt.cfg','pt.watch','pt.n50cfg','pt.icol','pt.ovl','pt.zoom','pt.lab','pt.palerts','pt.olock','pt.draw','pt.macdp','pt.sbpos','pt.pbook','pt.pledg','pt.logclr'];
+const MAIN_KEYS = ['pt.cfg','pt.watch','pt.n50cfg','pt.icol','pt.ovl','pt.zoom','pt.lab','pt.palerts','pt.olock','pt.draw','pt.macdp','pt.sbpos','pt.pbook','pt.pledg','pt.logclr','pt.jrnl'];
 const LOG_KEYS = ['pt.log','pt.lablog'];
 let cur = null, dirtyMain = false, dirtyLogs = false, tMain = null, tLogs = null, pushing = false;
 const last = { main: '', logs: '', secrets: '' };
@@ -152,7 +152,7 @@ function wireAccount(u) {
 }
 
 /* ---------------- market feeds written by the Paisa server ---------------- */
-const FEEDS = ['swing', 'swingx', 'expclose', 'gzone', 'dswing', 'oisess', 'breaking', 'fii', 'futures', 'signals', 'news', 'releases', 'calendar', 'macro', 'moves', 'nse', 'status', 'config'];
+const FEEDS = ['swing', 'swingx', 'expclose', 'gzone', 'oisess', 'breaking', 'fii', 'futures', 'signals', 'news', 'releases', 'calendar', 'macro', 'moves', 'nse', 'status', 'config'];
 window.FEED = window.FEED || {};
 let unsubs = [];
 const ADMIN_EMAIL = 'sanassandeep507@gmail.com';   // the database rule allows only this login to change admin/switches
@@ -174,7 +174,7 @@ let labUnsubs = [];
 window.paisaLab = on => {
   if (!on) { for (const u of labUnsubs) try { u(); } catch (e) {} labUnsubs = []; return; }
   if (labUnsubs.length || !unsubs.length) return;
-  for (const n of ['lab', 'labhist', 'labx', 'labhistx', 'kronos', 'kronoshist']) labUnsubs.push(onSnapshot(doc(db, 'feed', n), snap => { window.FEED[n] = snap.exists() ? snap.data() : null; window.dispatchEvent(new CustomEvent('paisa-feed', { detail: n })); }, () => {}));
+  for (const n of ['lab', 'labhist', 'labx', 'labhistx']) labUnsubs.push(onSnapshot(doc(db, 'feed', n), snap => { window.FEED[n] = snap.exists() ? snap.data() : null; window.dispatchEvent(new CustomEvent('paisa-feed', { detail: n })); }, () => {}));
 };
 
 /* ---------------- push notifications ---------------- */
@@ -224,6 +224,8 @@ window.paisaPush = {
   async test() { return call('test'); },
 };
 window.paisaRefresh = () => call('refresh');
+// one-off read of a server feed document (large ones that should not be live-listened, e.g. footprint recordings)
+window.paisaFeedGet = async n => { if (!cur) return null; const d = await getDoc(doc(db, 'feed', String(n))); return d.exists() ? d.data() : null; };
 // Upstox through the Paisa server (used only when the browser's own request is refused)
 let upFn = null;
 window.paisaUpstox = async (path, token) => {
