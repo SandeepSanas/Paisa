@@ -615,6 +615,9 @@ button.nwblink{animation:nwBlink 1.1s ease-in-out infinite}button.nwblink .dot{b
 .mxh{display:flex;justify-content:space-between;align-items:center}.mxp.up .mxh b{color:var(--sbuy)}.mxp.dn .mxh b{color:var(--ssell)}.mxh button{background:none;border:0;color:var(--text);font-size:16px;padding:2px 6px;cursor:pointer}
 .mxb{display:flex;gap:10px;align-items:center;margin-top:5px}.mxb button,.mxall{border:1px solid var(--line-hi);background:var(--raise);color:var(--text);border-radius:8px;padding:4px 10px;font:600 12px var(--f-ui)}.mxall{align-self:center}
 .kv.mcx.up{border-color:var(--sbuy);box-shadow:0 0 0 1px var(--sbuy) inset}.kv.mcx.up b{color:var(--sbuy)}.kv.mcx.dn{border-color:var(--ssell);box-shadow:0 0 0 1px var(--ssell) inset}.kv.mcx.dn b{color:var(--ssell)}
+.opk{margin:6px 0;padding:7px 10px;border-radius:10px;border:1px solid rgba(41,231,255,.35);background:rgba(41,231,255,.06);font:500 12.5px var(--f-ui)}.opk>summary{cursor:pointer;font-weight:700;list-style:none}.opk>summary::-webkit-details-marker{display:none}
+.opkr{margin-top:7px;padding:7px 9px;border-radius:9px;background:var(--well)}.opkh{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}.opkg,.opkn{margin-top:4px;color:var(--dim)}.opkn{color:var(--text)}.opkn.dim{color:var(--dim);font-size:11.5px}
+.opkl{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:4px}.opk .btn{margin-top:7px;padding:5px 10px;font-size:12px}
 .stalechip{margin:6px 0;padding:7px 10px;border-radius:10px;border:1px solid #ffc24d;background:rgba(255,194,77,.12);font:600 12.5px var(--f-ui);color:#ffc24d}
 .dlt{font:700 11px ui-monospace,Menlo,monospace;padding:1px 5px;border-radius:6px;border:1px solid var(--line);color:var(--dim);vertical-align:1px}.dlt.up{color:var(--sbuy);border-color:var(--sbuy)}.dlt.dn{color:var(--ssell);border-color:var(--ssell)}
 .kv.mcx.pend b{color:#ffc24d}.kv.mcx.none b{color:var(--dim)}
@@ -1321,7 +1324,7 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.37</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.38</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1463,7 +1466,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.37 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.38 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div class="panel set">
@@ -2204,7 +2207,7 @@ function checkWicks(it,quiet){if(!it.active&&it.pend){const nowM=Math.floor(nowS
   for(const x of it.b1){if(x.t<from||x.t<=(tr.wickT||0)||x.t>=nowM)continue;tr.wickT=x.t;applyMove(it,x.h,x.l,quiet,x.o);if(!it.active)break}
   if(it.active)upsertLog(it.active)}
 function closeActive(it,status){const tr=it.active;if(!tr)return;tr.r=markR(tr,it.price);tr.status=status;tr.closedAt=nowSec();upsertLog(tr);it.lastClosed=tr;it.active=null}
-function upsertLog(tr){const row={okey:tr.okey||null,id:tr.id,src:tr.src,risk:tr.risk,odds:tr.odds,inst:tr.inst,name:tr.name,tf:tr.tf,strong:!!tr.strong,opt:tr.opt,ck:tr.ck||null,fillT:tr.fillT||null,lot:tr.lot||null,srv:!!tr.srv,side:tr.side,dist:tr.dist,closedAt:tr.closedAt,slCur:tr.slCur,entryT:tr.entryT,wickT:tr.wickT,bars:tr.bars,state:tr.state,score:tr.score,entry:tr.entry,sl:tr.sl,t1:tr.t1,t2:tr.t2,t:tr.t,status:tr.status,r:tr.r,bR:tr.bR,lk:tr.lk,recovered:!!tr.recovered,exAg:tr.exAg??null,mcx:tr.mcx??null,exOpp:tr.exOpp||null,chop:tr.chop??null,dlt:tr.dlt??null,stale:tr.stale||null};
+function upsertLog(tr){const row={okey:tr.okey||null,id:tr.id,src:tr.src,risk:tr.risk,odds:tr.odds,inst:tr.inst,name:tr.name,tf:tr.tf,strong:!!tr.strong,opt:tr.opt,ck:tr.ck||null,fillT:tr.fillT||null,lot:tr.lot||null,srv:!!tr.srv,side:tr.side,dist:tr.dist,closedAt:tr.closedAt,slCur:tr.slCur,entryT:tr.entryT,wickT:tr.wickT,bars:tr.bars,state:tr.state,score:tr.score,entry:tr.entry,sl:tr.sl,t1:tr.t1,t2:tr.t2,t:tr.t,status:tr.status,r:tr.r,bR:tr.bR,lk:tr.lk,recovered:!!tr.recovered,exAg:tr.exAg??null,mcx:tr.mcx??null,exOpp:tr.exOpp||null,chop:tr.chop??null,dlt:tr.dlt??null,stale:tr.stale||null,ctx:tr.ctx??null};
   const i=LOG.findIndex(x=>x.id===tr.id);if(i>=0)LOG[i]=row;else LOG.push(row);saveLog();if(S.view==='log')renderLog()}
 
 function rerunAll(){for(const it of S.inst.values()){it.active=null;it.lastClosed=null;engine(it,true);markDirty(it)}if(S.view==='chart')loadChart()}
@@ -2435,7 +2438,7 @@ function renderCard(it){if(it.def.opt)return;const grid=$('#grid');let el=docume
   const ev=it.eng&&it.eng.last;const view=ev&&ev.view;
   const score=cs.tr?cs.tr.score:(view?view.score:0);const stars=Math.round((score||0)*5);
   if(cs.pend){const p=cs.pend,up=p.side>0;var lvSetup=`<div class="setupln"><b>${up?'Buy':'Sell'} at ${fmtP(p.lim)}</b> if price ${up?'dips':'bounces'} there by <b>${istT(p.until*1000)}</b>. Otherwise no trade.</div><div class="lv"><div class="e"><span>${up?'BUY':'SELL'} AT</span><b class="num">${fmtP(p.lim)}</b></div><div class="s"><span>STOP</span><b class="num">${fmtP(p.sl)}</b></div><div class="a"><span>T1</span><b class="num">${fmtP(p.t1)}</b></div><div class="b"><span>T2</span><b class="num">${fmtP(p.t2)}</b></div></div>${p.basis!=null?`<div class="idxeq">Index ≈ ${up?'buy':'sell'} at <b>${fmtP(p.lim-p.basis)}</b> · SL <b>${fmtP(p.sl-p.basis)}</b> · T1 <b>${fmtP(p.t1-p.basis)}</b></div>`:''}`}
-  let lv='';if(cs.tr){const tr=cs.tr;const extra=it.active===tr?staleTag(tr)+riskHTML(it,tr,true)+oddsHTML(tr,it):'';lv=extra+`<div class="lv"><div class="e"><span>ENTRY</span><b class="num">${fmtP(tr.entry)}</b></div><div class="s"><span>STOP</span><b class="num">${fmtP(tr.status==='t1'?tr.entry:tr.sl)}</b></div><div class="a"><span>T1</span><b class="num">${fmtP(tr.t1)}</b></div><div class="b"><span>T2</span><b class="num">${fmtP(tr.t2)}</b></div></div>${tr.basis!=null?`<div class="idxeq">Index ≈ entry <b>${fmtP(tr.entry-tr.basis)}</b> · SL <b>${fmtP(tr.sl-tr.basis)}</b> · T1 <b>${fmtP(tr.t1-tr.basis)}</b> · T2 <b>${fmtP(tr.t2-tr.basis)}</b> <span>(futures ${tr.basis>=0?'+':''}${fmtP(tr.basis)})</span></div>`:''}`}
+  let lv='';if(cs.tr){const tr=cs.tr;const extra=it.active===tr?staleTag(tr)+opkHTML(it,tr)+riskHTML(it,tr,true)+oddsHTML(tr,it):'';lv=extra+`<div class="lv"><div class="e"><span>ENTRY</span><b class="num">${fmtP(tr.entry)}</b></div><div class="s"><span>STOP</span><b class="num">${fmtP(tr.status==='t1'?tr.entry:tr.sl)}</b></div><div class="a"><span>T1</span><b class="num">${fmtP(tr.t1)}</b></div><div class="b"><span>T2</span><b class="num">${fmtP(tr.t2)}</b></div></div>${tr.basis!=null?`<div class="idxeq">Index ≈ entry <b>${fmtP(tr.entry-tr.basis)}</b> · SL <b>${fmtP(tr.sl-tr.basis)}</b> · T1 <b>${fmtP(tr.t1-tr.basis)}</b> · T2 <b>${fmtP(tr.t2-tr.basis)}</b> <span>(futures ${tr.basis>=0?'+':''}${fmtP(tr.basis)})</span></div>`:''}`}
   let checks='';if(view&&ev.state!=='warm'){const c=view.ck;const ar=ev.trend>0?'▲':ev.trend<0?'▼':'—';
     const ckS=(k,txt)=>`<span class="ck ${c[k]===null?'na':c[k]?'ok':'no'}">${txt}</span>`;
     checks=`<div class="checks"><span class="ck ${ev.trend!==0?(ev.trend>0?'ok':'no'):''}">HTF ${ar}</span>${ckS('ema','EMA')}${ckS('vwap','VWAP')}${ckS('st','ST')}${ckS('rsi','RSI '+(ev.rsi|0))}${ckS('adx','ADX '+(ev.adx|0))}${ckS('vol','VOL')}</div>`}
@@ -4179,7 +4182,9 @@ function renderOpt(){const an=S.opt.an;if(!an){$('#oBody').innerHTML='<div class
   if(OLOCK&&OLOCK.ix===ix.n&&['open','t1'].includes(OLOCK.status)&&mst&&(OLOCK.type==='CE'?1:-1)!==mst.side)
     h=`<div class="panel plan" style="border-color:var(--wall);padding:10px 12px"><b style="color:var(--wall)">⚠ CONFLICT</b> <span class="note" style="display:inline">The tracked ${OLOCK.ix} ${OLOCK.strike} ${OLOCK.type} goes against the live ${mst.name} ${mst.side>0?'BUY':'SELL'} signal. Consider exiting it rather than adding to it.</span></div>`+h;
   // 1. live scanner signal on the index, if any
-  if(tr){const sp=optionPlan(an,tr);if(sp){const sc=tr.side>0?'--sbuy':'--ssell';
+  const opIt=tr&&[...S.inst.values()].find(i=>i.active===tr);const opH=opIt?opkHTML(opIt,tr,true):'';
+  if(opH)h+=`<div class="panel plan"><div class="verdict"><span class="label">Live scanner signal on ${ix.n} · option picker</span></div>${opH}</div>`;
+  else if(tr){const sp=optionPlan(an,tr);if(sp){const sc=tr.side>0?'--sbuy':'--ssell';
     h+=`<div class="panel plan" style="border-color:color-mix(in srgb,var(${sc}) 60%,transparent)"><div class="verdict"><span class="label">Live scanner signal on ${ix.n}</span>${sp.wall?`<span class="pill" style="--sc:var(--wall);margin:0">OI WALL ${sp.wall}</span>`:''}</div>
       ${sp.cands.map(c=>row(c)).join('')}<p class="note">Index levels: entry ${fmtP(tr.entry)} · stop ${fmtP(tr.sl)} · T1 ${fmtP(tr.t1)} · T2 ${fmtP(tr.t2)}.</p></div>`}}
   // 2. OI-based plan, always shown
@@ -4231,7 +4236,7 @@ function renderStats(rows){const done=rows.filter(r=>r.r!=null);if(done.length<3
   const grp=(keyFn)=>{const m=new Map();for(const r of done){const k=keyFn(r);const g=m.get(k)||{n:0,w:0,R:0};g.n++;if(r.r>0)g.w++;g.R+=r.r;m.set(k,g)}return [...m.entries()].sort((a,b)=>b[1].R-a[1].R)};
   const tbl=(title,arr)=>`<div class="panel" style="padding:8px"><div class="label" style="margin:2px 4px 6px">${title}</div><div class="oiwrap"><table class="wtab"><thead><tr><th></th><th>Trades</th><th>Win</th><th>Net R</th><th>Avg R</th></tr></thead><tbody>${arr.map(([k,g])=>`<tr><td><b>${esc(k)}</b></td><td class="t">${g.n}</td><td class="t">${Math.round(g.w/g.n*100)}%</td><td class="t" style="color:var(${g.R>=0?'--sbuy':'--ssell'})">${fmtR(g.R)}</td><td class="t">${fmtR(g.R/g.n)}</td></tr>`).join('')}</tbody></table></div></div>`;
   $('#logStats').innerHTML=`<div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))">${tbl('By market',grp(r=>r.name))}${tbl('By signal strength',grp(r=>r.opt?(r.src==='confirm'?'Options confirmation':'Option plan'):r.strong?'STRONG':'Normal'))}${(()=>{const D=done.filter(r=>r.dlt&&r.dlt.v!=null);if(!D.length)return '';const m=new Map();for(const r of D){const k=r.dlt.v>0?'Δ✓ order flow agreed':r.dlt.v<0?'Δ✗ order flow against':'Δ– neutral';const g=m.get(k)||{n:0,w:0,R:0};g.n++;if(r.r>0)g.w++;g.R+=r.r;m.set(k,g)}
-    return tbl('By order flow before the signal (tag only · 40+ trades needed)',[...m.entries()].sort((a,b)=>a[0].localeCompare(b[0])))})()}${oddsCheckHTML(done)}${tbl('By hour (IST)',grp(r=>{const hh=new Date((r.t+IST)*1000).getUTCHours();return String(hh).padStart(2,'0')+':00'}).sort((a,b)=>a[0].localeCompare(b[0])))}</div>
+    return tbl('By order flow before the signal (tag only · 40+ trades needed)',[...m.entries()].sort((a,b)=>a[0].localeCompare(b[0])))})()}${oddsCheckHTML(done)}${opkStatsHTML()}${cxStatsHTML(done,tbl)}${tbl('By hour (IST)',grp(r=>{const hh=new Date((r.t+IST)*1000).getUTCHours();return String(hh).padStart(2,'0')+':00'}).sort((a,b)=>a[0].localeCompare(b[0])))}</div>
    <p class="note">Statistics only cover closed paper trades. A market or hour needs 20+ trades before its numbers mean much.</p>`}
 function renderRunning(){const box=$('#logRun');if(!box)return;const its=[...S.inst.values()].filter(i=>i.active&&['open','t1'].includes(i.active.status)&&!sigOff(i.def));
   const sets=[...S.inst.values()].filter(i=>!i.active&&i.pend&&nowSec()<i.pend.until&&!sigOff(i.def));
@@ -4263,7 +4268,7 @@ function renderLog2(){renderRunning();try{renderSwing()}catch(e){}const today=to
   if(!shown.length){$('#logList').innerHTML='<div class="empty">Nothing in this group. Tap the box again to show all.</div>';return}
   $('#logList').innerHTML=shown.map(r=>{const k=r.r==null?(r.status==='t1'?'t1':r.state):r.status;const [lab,col]=STATES[k]||STATES.wait;
     return `<div class="logrow" role="button" tabindex="0" style="--sc:var(${col})" data-i="${esc(r.inst)}" data-id="${esc(r.id)}" title="Tap for details"><span class="pill" style="margin:0">${r.r==null&&r.status!=='t1'?(r.side>0?'BUY':'SELL'):lab}</span>
-     <div class="meta"><b>${esc(r.name)}</b> ${dlChip(r)}${r.stale?'<span class="dlt dn" title="Prices looked frozen when this signal fired">⚠ stale</span>':''}${r.recovered?' <span class="tm">(found on load)</span>':''}<div>E ${fmtP(r.entry)} · SL ${fmtP(r.sl)} · T1 ${fmtP(r.t1)} · T2 ${fmtP(r.t2)}</div>${paperOn()&&paperSel(r)?`<div class="tm">${(()=>{const v=paperRs(r);return v==null?'':`Paper ${v>=0?'+':'−'}₹${Math.abs(Math.round(v)).toLocaleString('en-IN')}${PBOOK()[r.id]?' · booked':r.r==null&&!paperR(r)?' · live':''}`})()}</div>`:''}</div>
+     <div class="meta"><b>${esc(r.name)}</b> ${dlChip(r)}${cxChip(r)}${r.stale?'<span class="dlt dn" title="Prices looked frozen when this signal fired">⚠ stale</span>':''}${r.recovered?' <span class="tm">(found on load)</span>':''}<div>E ${fmtP(r.entry)} · SL ${fmtP(r.sl)} · T1 ${fmtP(r.t1)} · T2 ${fmtP(r.t2)}</div>${paperOn()&&paperSel(r)?`<div class="tm">${(()=>{const v=paperRs(r);return v==null?'':`Paper ${v>=0?'+':'−'}₹${Math.abs(Math.round(v)).toLocaleString('en-IN')}${PBOOK()[r.id]?' · booked':r.r==null&&!paperR(r)?' · live':''}`})()}</div>`:''}</div>
      <div><div class="r" style="color:var(${r.r==null?'--cyan':r.r>=0?'--sbuy':'--ssell'})">${r.r==null?livePtsLog(r):fmtPts(r.r*(r.dist||0))+' pts'}</div><div class="tm">${r.r==null?'open':fmtR(r.r)}</div>${r.r!=null&&r.r<=0&&r.bR>0?`<div class="tm">best +${r.bR.toFixed(1)}R</div>`:''}<div class="tm">${fmtT(r.t+(r.tf||CFG.tf)*60)}</div></div></div>`}).join('');
   $('#logList').querySelectorAll('.logrow').forEach(e=>e.onclick=()=>sigDetail(e.dataset.id))}
 /* ---------- 📓 My real trades: journal + risk guard for the live test (v21.36) ----------
@@ -4271,7 +4276,7 @@ function renderLog2(){renderRunning();try{renderSwing()}catch(e){}const today=to
    level: when one is reached the panel locks for the day and warns you. It cannot stop your broker — the discipline is yours.
    Each trade can be linked to the app signal it followed, so 'following the app' can be compared with 'my own idea'.
    Saved on this device and synced to your account (pt.jrnl). Charges are an estimate — edit them from your contract note. */
-const JDEF={cap:10000,dl:1500,mx:3,stop:7000,start:0};
+const JDEF={cap:100000,rp:1,dl:3000,mx:3,stop:10000,start:0};
 const JR=()=>{const j=store.get('pt.jrnl',{});return {set:{...JDEF,...(j.set||{})},tr:Array.isArray(j.tr)?j.tr:[]}};
 const jrSave=j=>store.set('pt.jrnl',{set:j.set,tr:j.tr.slice(-800)});
 const JLOT={SENSEX:20,NIFTY:65,BANKNIFTY:30,MIDCPNIFTY:120,BANKEX:30};
@@ -4291,8 +4296,8 @@ function renderJournal(){const box=$('#jrBox');if(!box)return;const j=JR(),st=jr
   const stat=st.stop?'<span class="jst stp">⛔ TEST STOPPED</span>':st.lock?'<span class="jst lk">🔒 LOCKED TODAY</span>':'<span class="jst">🟢 OK to trade</span>';
   const today=LOG.filter(r=>Math.floor((r.t+IST)/86400)===todayKey()).sort((a,b)=>b.t-a.t).slice(0,25);
   const c=JRU.calc,lot=JLOT[c.ix]||+c.lot||1,e=+c.e,sl=+c.sl,rpl=e>0&&sl>=0&&e>sl?(e-sl)*lot+jrChg('CE',e*lot,sl*lot):null,left=Math.max(0,S2.dl+Math.min(0,st.dayNet)),capL=st.net+S2.cap;
-  const nRisk=rpl?Math.floor(left/rpl):0,nCap=e>0?Math.floor(capL/(e*lot)):0,nOk=Math.max(0,Math.min(nRisk,nCap));
-  const calc=rpl?`<div class="jrcalc">1 lot = ${lot} qty · risk per lot <b>₹${Math.round(rpl).toLocaleString('en-IN')}</b> (incl. ~charges) · cost per lot <b>₹${Math.round(e*lot).toLocaleString('en-IN')}</b><br>Loss you can still take today: <b>₹${Math.round(left).toLocaleString('en-IN')}</b> · money in the test: <b>₹${Math.round(capL).toLocaleString('en-IN')}</b><br>${nOk>=1?`✅ You can take <b>${nOk} lot${nOk>1?'s':''}</b>. With 1 lot the worst case is −₹${Math.round(rpl).toLocaleString('en-IN')}.`:`❌ <b>Not even 1 lot fits</b> — ${nRisk<1?'the stop is too far for today\'s remaining limit':'not enough money in the test'}. Skip this trade or use a closer stop.`}</div>`:'<div class="jrcalc dim">Type the option price and your stop price to see how many lots fit your limits.</div>';
+  const rpRs=capL*S2.rp/100,nRp=rpl?Math.floor(rpRs/rpl):0,nRisk=rpl?Math.floor(left/rpl):0,nCap=e>0?Math.floor(capL/(e*lot)):0,nOk=Math.max(0,Math.min(nRisk,nCap,nRp));
+  const calc=rpl?`<div class="jrcalc">1 lot = ${lot} qty · risk per lot <b>₹${Math.round(rpl).toLocaleString('en-IN')}</b> (incl. ~charges) · cost per lot <b>₹${Math.round(e*lot).toLocaleString('en-IN')}</b><br>Risk per trade (${S2.rp}%): <b>₹${Math.round(rpRs).toLocaleString('en-IN')}</b> · loss room left today: <b>₹${Math.round(left).toLocaleString('en-IN')}</b> · capital now: <b>₹${Math.round(capL).toLocaleString('en-IN')}</b><br>${nOk>=1?`✅ You can take <b>${nOk} lot${nOk>1?'s':''}</b>. With 1 lot the worst case is −₹${Math.round(rpl).toLocaleString('en-IN')}.`:`❌ <b>Not even 1 lot fits</b> — ${nRp<1?'the stop is too far for your risk per trade':nRisk<1?'the stop is too far for today\'s remaining limit':'not enough capital'}. Skip this trade or use a closer stop.`}</div>`:'<div class="jrcalc dim">Type the option price and your stop price to see how many lots fit your limits.</div>';
   const ed=JRU.edit||{};const row=t=>{const p=jrPnl(t),d=new Date(t.at+IST*1000).toISOString();return `<div class="jrt"><div class="w"><b>${esc(t.ix)} ${esc(t.kind)}${t.strike?' '+esc(t.strike):''} · ${t.dir}</b> ${t.sig?'<span class="dlt up" title="Followed an app signal">📡 app</span>':'<span class="dlt" title="Own idea">💭 own</span>'}${t.late?' <span class="dlt dn" title="Logged after the lock">⚠ after lock</span>':''}<br><span class="dim">${d.slice(8,10)}/${d.slice(5,7)} ${d.slice(11,16)} · ${t.lots}×${t.lot} · ${t.entry} → ${t.exit==null||t.exit===''?'open':t.exit} · charges ₹${t.chg||0}${t.note?' · '+esc(t.note):''}</span></div><span class="p" style="color:var(${p==null?'--cyan':p>=0?'--sbuy':'--ssell'})">${p==null?'open':rs(p)}</span><button class="btn ghost" data-jre="${t.id}">${t.exit==null||t.exit===''?'Close':'Edit'}</button></div>`};
   box.innerHTML=`<details class="panel jr" ${JRU.open?'open':''}><summary>📓 My real trades ${stat}<span class="dim" style="font-weight:500">Today ${st.tt.length}/${S2.mx} · ${rs(st.dayNet)} · Test ${rs(st.net)}</span></summary>
    ${st.why?`<div class="jrlock">${st.stop?'⛔':'🔒'} ${st.why}</div>`:''}
@@ -4312,7 +4317,7 @@ function renderJournal(){const box=$('#jrBox');if(!box)return;const j=JR(),st=jr
    <div class="pap-m"><span>Trades <b>${closed.length}</b></span><span>Win rate <b>${closed.length?Math.round(100*w/closed.length)+'%':'—'}</b></span><span>Net after charges <b style="color:var(${st.net>=0?'--sbuy':'--ssell'})">${rs(st.net)}</b></span><span>Following app <b>${fol.length?fol.length+' · '+rs(sum(fol)):'—'}</b></span><span>Own ideas <b>${own.length?own.length+' · '+rs(sum(own)):'—'}</b></span></div>
    ${st.T.slice().sort((a,b)=>b.at-a.at).slice(0,30).map(row).join('')||'<p class="note">No real trades logged yet.</p>'}
    <div class="jrh">My limits</div>
-   <div class="jrg"><label>Test money ₹<input id="jsCap" type="number" value="${S2.cap}"></label><label>Daily loss limit ₹<input id="jsDl" type="number" value="${S2.dl}"></label><label>Max trades a day<input id="jsMx" type="number" value="${S2.mx}"></label><label>Stop the test at total loss ₹<input id="jsSt" type="number" value="${S2.stop}"></label></div>
+   <div class="jrg"><label>Trading capital ₹<input id="jsCap" type="number" value="${S2.cap}"></label><label>Risk per trade %<input id="jsRp" type="number" step="0.25" value="${S2.rp}"></label><label>Daily loss limit ₹<input id="jsDl" type="number" value="${S2.dl}"></label><label>Max trades a day<input id="jsMx" type="number" value="${S2.mx}"></label><label>Stop trading at total loss ₹<input id="jsSt" type="number" value="${S2.stop}"></label></div>
    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn ghost" id="jsSave">Save limits</button><button class="btn ghost" id="jsNew">Start a new test (tap twice)</button></div>
    <p class="note">The app never places these trades — you log them after you trade. When a limit is reached the panel locks and warns you; it cannot stop your broker, so the discipline is yours. Charges are an estimate (brokerage ₹20 a side, STT, exchange, GST, stamp) — edit them from your contract note.</p></details>`;
   const d=box.querySelector('details');d.ontoggle=()=>{JRU.open=d.open};
@@ -4330,8 +4335,155 @@ function renderJournal(){const box=$('#jrBox');if(!box)return;const j=JR(),st=jr
     renderJournal()};
   if(ed.id){let arm=0;$('#jrCancel').onclick=()=>{JRU.edit=null;renderJournal()};$('#jrDel').onclick=()=>{if(Date.now()-arm>4000){arm=Date.now();$('#jrMsg').textContent='Tap Delete again to remove this trade.';return}const J=JR();J.tr=J.tr.filter(t=>t.id!==ed.id);jrSave(J);JRU.edit=null;renderJournal()}}
   box.querySelectorAll('[data-jre]').forEach(b=>b.onclick=()=>{const t=JR().tr.find(x=>x.id===b.dataset.jre);if(!t)return;JRU.edit={...t};JRU.open=true;renderJournal();const x=$('#jrX');if(x){x.scrollIntoView({block:'center',behavior:'smooth'});x.focus()}});
-  $('#jsSave').onclick=()=>{const J=JR();J.set={...J.set,cap:Math.max(0,+$('#jsCap').value||JDEF.cap),dl:Math.max(1,+$('#jsDl').value||JDEF.dl),mx:Math.max(1,Math.round(+$('#jsMx').value||JDEF.mx)),stop:Math.max(1,+$('#jsSt').value||JDEF.stop)};jrSave(J);renderJournal()};
+  $('#jsSave').onclick=()=>{const J=JR();J.set={...J.set,cap:Math.max(0,+$('#jsCap').value||JDEF.cap),rp:Math.min(10,Math.max(0.1,+$('#jsRp').value||JDEF.rp)),dl:Math.max(1,+$('#jsDl').value||JDEF.dl),mx:Math.max(1,Math.round(+$('#jsMx').value||JDEF.mx)),stop:Math.max(1,+$('#jsSt').value||JDEF.stop)};jrSave(J);renderJournal()};
   let arm2=0;$('#jsNew').onclick=()=>{if(Date.now()-arm2>4000){arm2=Date.now();$('#jsNew').textContent='Tap again: old trades stay saved but stop counting';return}const J=JR();J.set.start=Date.now();jrSave(J);renderJournal()}}
+/* ---------- 🎯 OPTION PICKER (v21.38) for NIFTY / SENSEX signals — information + paper check only, never places orders ----------
+   For each live STRONG NIFTY / SENSEX signal (spot or futures) and on the Options tab: the best option to buy, from Upstox's option chain.
+   • Expiry: the nearest weekly, or the next one when 2 days or less are left (time decay).
+   • Strike: |delta| 0.40–0.60 (closest to 0.5) among LIQUID strikes (buy/sell gap ≤ 2% (min ₹1), OI ≥ 25% of the typical strike, traded today).
+     Alternative: a cheaper strike further out, |delta| 0.25–0.45.
+   • Greeks from Upstox; if missing, worked out here with Black-Scholes (marked 'estimated').
+   • Stop / T1 / T2 in PREMIUM ₹: today's premium moved by delta + gamma for the index distance to the signal's stop / T1 / T2, minus about an hour
+     of time decay (theta). Estimates — the paper check below measures how close they really were.
+   • Lots: risk per trade (Trading capital × Risk %, 📓 journal limits) ÷ max loss per lot (incl. charges), also capped by capital and today's loss room.
+   Paper check (pt.opk): each pick is remembered; when the index signal reaches T1 / closes, the option's real 1-minute price at that moment is fetched
+   and compared with the estimate. 'If every pick were taken' net ₹ per lot is shown in Stats. */
+const OPK={ch:{},busy:{},err:{},pk:{},log:store.get('pt.opk',[])};
+const OPK_IX=id=>({'u:NSE_INDEX|Nifty 50':'NIFTY','u:FUT|NIFTY':'NIFTY','u:BSE_INDEX|SENSEX':'SENSEX','u:FUT|SENSEX':'SENSEX'})[id]||null;
+const opkSave=()=>store.set('pt.opk',OPK.log.slice(-400));
+// nPdf (normal density) is defined with nCdf above
+function bsGreeks(S0,K,T,v,call){if(!(T>0&&v>0&&S0>0))return null;const s=v*Math.sqrt(T),d1=(Math.log(S0/K)+s*s/2)/s;
+  return {delta:call?nCdf(d1):nCdf(d1)-1,gamma:nPdf(d1)/(S0*s),theta:-(S0*nPdf(d1)*v)/(2*Math.sqrt(T))/365,vega:S0*nPdf(d1)*Math.sqrt(T)/100}}
+function bsIV(S0,K,T,px,call){if(!(px>0&&T>0))return 0;let lo=0.01,hi=3;for(let i=0;i<60;i++){const m=(lo+hi)/2;if(bsPrice(S0,K,T,m,call)>px)hi=m;else lo=m}return (lo+hi)/2}
+function opkDte(exp){return Math.round((Date.parse(exp+'T15:30:00+05:30')-Date.now())/86400000*10)/10}
+async function opkExp(n){await ecExpiries();const L=(EC.exp[n]||[]);if(!L.length)return null;const d0=(Date.parse(L[0]+'T00:00:00+05:30')-Date.parse(ecToday()+'T00:00:00+05:30'))/86400000;return d0<=2&&L[1]?L[1]:L[0]}
+async function opkChain(n,exp){const k=n+'|'+exp,c=OPK.ch[k];if(c&&Date.now()-c.at<30000)return c;if(OPK.busy[k])return c||null;OPK.busy[k]=1;
+  try{const ix=optIx(n);const j=await jget(`${UAPI}/v2/option/chain?instrument_key=${encodeURIComponent(ix.key)}&expiry_date=${exp}`,upHeaders());
+    const T=Math.max(0.5,opkDte(exp))/365;const rows=(j.data||[]).filter(r=>r.call_options&&r.put_options).map(r=>{const spot=+r.underlying_spot_price||0,K=+r.strike_price;
+      const one=(o,call)=>{const m=o.market_data||{},g=o.option_greeks||{};const ltp=+m.ltp||0,bid=+m.bid_price||0,ask=+m.ask_price||0;let G={delta:+g.delta||0,gamma:+g.gamma||0,theta:+g.theta||0,vega:+g.vega||0,iv:+g.iv||0},est=false;
+        if(!G.delta&&ltp>0&&spot>0){const iv=bsIV(spot,K,T,ltp,call),b=bsGreeks(spot,K,T,iv,call);if(b){G={...b,iv:iv*100};est=true}}
+        return {key:o.instrument_key,ltp,bid,ask,oi:+m.oi||0,vol:+m.volume||0,...G,est}};
+      return {k:K,spot,ce:one(r.call_options,true),pe:one(r.put_options,false)}}).sort((a,b)=>a.k-b.k);
+    const v={at:Date.now(),rows,spot:rows.length?rows[0].spot:0,exp};OPK.ch[k]=v;OPK.err[n]=null;return v}
+  catch(e){OPK.err[n]=e.message||String(e);return c||null}finally{OPK.busy[k]=0}}
+function opkChoose(ch,side){const ty=side>0?'ce':'pe';if(!ch||!ch.rows.length)return null;const spot=ch.spot;
+  const near=ch.rows.slice().sort((a,b)=>Math.abs(a.k-spot)-Math.abs(b.k-spot)).slice(0,17);const ois=near.map(r=>r[ty].oi).sort((a,b)=>a-b),med=ois[ois.length>>1]||0;
+  const L=near.map(r=>({k:r.k,o:r[ty]})).filter(x=>x.o.ltp>0).map(x=>{const o=x.o,spr=o.ask>0&&o.bid>0?o.ask-o.bid:null;
+    return {...x,d:Math.abs(o.delta),spr,liq:spr!=null&&spr<=Math.max(1,0.02*o.ltp)&&o.oi>=0.25*med&&o.vol>0}});
+  const ok=L.filter(x=>x.liq);const pool=ok.length?ok:L;
+  const band=pool.filter(x=>x.d>=0.4&&x.d<=0.6);const pref=(band.length?band:pool).slice().sort((a,b)=>Math.abs(a.d-0.5)-Math.abs(b.d-0.5)||a.o.ltp-b.o.ltp)[0];if(!pref)return null;
+  const otm=x=>side>0?x.k>pref.k:x.k<pref.k;const alt=pool.filter(x=>otm(x)&&x.d>=0.25&&x.d<=0.45).sort((a,b)=>Math.abs(a.d-0.35)-Math.abs(b.d-0.35))[0]||null;
+  return {pref,alt,anyLiq:ok.length>0}}
+// premium after an index move x (points, + = in the trade's favour) and h hours of time decay
+function opkPrem(o,x,h){const d=Math.abs(o.delta)||0.5,g=o.gamma||0;const ch=x>=0?Math.min(d*x+0.5*g*x*x,x):-Math.min(Math.max(d*-x-0.5*g*x*x,0),o.ltp);return Math.max(0.05,o.ltp+ch+(o.theta||0)/6.25*h)}
+function opkLevels(c,tr,P,lot,side){const o=c.o,slI=tr.status==='t1'?tr.entry:(tr.slCur||tr.sl);const dS=Math.max(0,(P-slI)*side),d1=(tr.t1-P)*side,d2=(tr.t2-P)*side;
+  const entry=o.ask>0?o.ask:o.ltp,sl=opkPrem(o,-dS,1),t1=d1>0?opkPrem(o,d1,0.75):null,t2=opkPrem(o,Math.max(0,d2),1.5);
+  const lossL=Math.max(0,(entry-sl)*lot)+jrChg('CE',entry*lot,sl*lot);return {k:c.k,type:side>0?'CE':'PE',key:o.key,entry,mid:o.bid>0&&o.ask>0?(o.bid+o.ask)/2:o.ltp,sl,t1,t2,lossL,o,d:c.d,liq:c.liq,spr:c.spr}}
+function opkLots(lv,lot){const j=JR(),S2=j.set,st=jrState(j);const cap=S2.cap+Math.min(0,st.net),byRisk=Math.floor(cap*S2.rp/100/lv.lossL),byCap=Math.floor(cap/(lv.entry*lot)),left=Math.max(0,S2.dl+Math.min(0,st.dayNet)),byDay=Math.floor(left/lv.lossL);
+  return {n:Math.max(0,Math.min(byRisk,byCap,byDay)),byRisk,byCap,byDay,riskRs:cap*S2.rp/100,lock:st.lock||st.stop}}
+async function opkFor(it,tr,force){const n=OPK_IX(it.def.id);if(!n||!tr||!CFG.token)return null;const cur=OPK.pk[tr.id];if(cur&&!force&&Date.now()-cur.at<30000)return cur;
+  try{const exp=await opkExp(n);if(!exp)return null;const ch=await opkChain(n,exp);const pick=opkChoose(ch,tr.side);if(!pick)return null;const lot=EC.lot[n]||(n==='SENSEX'?20:65);
+    const P=it.price||tr.entry;const a=opkLevels(pick.pref,tr,P,lot,tr.side),b=pick.alt?opkLevels(pick.alt,tr,P,lot,tr.side):null;
+    const v={at:Date.now(),n,exp,dte:opkDte(exp),lot,spot:ch.spot,P,a,b,anyLiq:pick.anyLiq,status:tr.status};OPK.pk[tr.id]=v;
+    if(!OPK.log.some(x=>x.id===tr.id)&&['open','setup'].includes(tr.status)){OPK.log.push({id:tr.id,n,exp,lot,side:tr.side,at:nowSec(),strong:!!tr.strong,k:a.k,type:a.type,key:a.key,entry:+a.entry.toFixed(2),sl:+a.sl.toFixed(2),t1:a.t1!=null?+a.t1.toFixed(2):null,t2:+a.t2.toFixed(2),ev:{}});opkSave()}
+    markDirty(it);return v}catch(e){OPK.err[n]=e.message;return null}}
+const opkRs=x=>'₹'+(Math.round(x*10)/10).toLocaleString('en-IN');
+function opkLine(lv,lot,head){const o=lv.o;return `<div class="opkr"><div class="opkh"><b>${head}: ${lv.k} ${lv.type}</b> <span>buy ≈ ${opkRs(lv.entry)}${lv.mid&&Math.abs(lv.mid-lv.entry)>=0.5?` (mid ${opkRs(lv.mid)})`:''}</span>${lv.liq?'':'<i class="dlt dn">thin</i>'}</div>
+  <div class="opkg">Delta ${lv.d.toFixed(2)} · Theta −${opkRs(Math.abs(o.theta)/6.25)}/hour · IV ${o.iv?o.iv.toFixed(1)+'%':'—'}${o.est?' · <i title="Upstox sent no Greeks: worked out here">estimated</i>':''}${lv.spr!=null?` · gap ${opkRs(lv.spr)}`:''}</div>
+  <div class="opkl"><span>Stop <b style="color:var(--ssell)">${opkRs(lv.sl)}</b></span>${lv.t1!=null?`<span>T1 <b style="color:var(--sbuy)">${opkRs(lv.t1)}</b></span>`:''}<span>T2 <b style="color:var(--sbuy)">${opkRs(lv.t2)}</b></span><span>Max loss <b>${opkRs(Math.round(lv.lossL))}</b>/lot</span></div></div>`}
+function opkHTML(it,tr,full){const n=OPK_IX(it.def.id);if(!n||!tr||tr.opt)return '';if(!full&&!tr.strong)return '';if(!['open','setup','t1'].includes(tr.status))return '';
+  if(!CFG.token)return full?'<div class="opk"><p class="note">🎯 Option picker needs your Upstox token (Settings).</p></div>':'';
+  const v=OPK.pk[tr.id];if(!v){opkFor(it,tr);return `<div class="opk"><p class="note">🎯 Finding the best ${n} option…${OPK.err[n]?' ('+esc(OPK.err[n])+')':''}</p></div>`}
+  if(Date.now()-v.at>30000)opkFor(it,tr);
+  const L=opkLots(v.a,v.lot),late=tr.status==='t1';
+  const sum=`🎯 ${n} ${v.a.k} ${v.a.type} ≈ ${opkRs(v.a.entry)} · stop ${opkRs(v.a.sl)} · max loss ${opkRs(Math.round(v.a.lossL))}/lot · ${late?'T1 already hit':L.lock?'🔒 limits reached':L.n?L.n+' lot'+(L.n===1?'':'s')+' fit':'too big for your risk'}`;
+  const body=`${late?'<div class="stalechip">T1 already reached — a fresh option entry now is late. Manage the open one; don\'t start a new one.</div>':''}
+   ${opkLine(v.a,v.lot,'Preferred')}${v.b?opkLine(v.b,v.lot,'Cheaper'):''}
+   <div class="opkn">${L.lock?'🔒 Your 📓 journal limits are reached for today — no new trade.':L.n>=1?`✅ <b>${L.n} lot${L.n>1?'s':''}</b> of ${v.lot} qty fit your limits (risk per trade ${opkRs(Math.round(L.riskRs))}).`:`❌ Not even 1 lot of the preferred strike fits your risk per trade (${opkRs(Math.round(L.riskRs))})${v.b&&opkLots(v.b,v.lot).n>=1?' — the cheaper one fits':''}. Skip, or raise risk % in 📓 My limits.`}</div>
+   <div class="opkn dim">Expiry ${v.exp} (${v.dte<1?'today':Math.round(v.dte)+' days'}) · index levels: stop ${fmtP(tr.status==='t1'?tr.entry:(tr.slCur||tr.sl))} · T1 ${fmtP(tr.t1)} · T2 ${fmtP(tr.t2)}. Premium levels are estimates (delta, gamma, ~1 h of decay).${v.anyLiq?'':' ⚠ No strike passed the liquidity check right now.'} Information only.</div>
+   <button class="btn ghost" data-opkj="${esc(tr.id)}">📓 Log this in my journal</button>`;
+  return `<details class="opk" ${full?'open':''} onclick="event.stopPropagation()"><summary>${sum}</summary>${body}</details>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-opkj]');if(!b)return;e.stopPropagation();const v=OPK.pk[b.dataset.opkj];if(!v)return;
+  JRU.edit={sig:b.dataset.opkj,ix:v.n,kind:v.a.type,strike:String(v.a.k),dir:'BUY',lots:Math.max(1,opkLots(v.a,v.lot).n||1),lot:v.lot,entry:+v.a.entry.toFixed(2),note:`App pick · stop ₹${v.a.sl.toFixed(1)} · T1 ₹${(v.a.t1||v.a.t2).toFixed(1)}`};
+  JRU.open=true;show('log');setTimeout(()=>{const x=$('#jrBox');if(x)x.scrollIntoView({block:'start',behavior:'smooth'})},300)},true);
+// keep picks fresh for live signals; record the option's real price when the index signal hits T1 / closes
+async function opkTick(){if(!CFG.token)return;for(const it of S.inst.values()){const tr=it.active;if(tr&&tr.strong&&OPK_IX(it.def.id)&&['open','setup'].includes(tr.status))await opkFor(it,tr)}
+  const now=nowSec();let ch=false;
+  for(const r of OPK.log){if(r.done||now-r.at>4*86400){if(!r.done){r.done=1;ch=true}continue}const row=LOG.find(x=>x.id===r.id);if(!row)continue;
+    if(!r.ev.t1&&['t1','t2','be'].includes(row.status)){const it=S.inst.get(row.inst);r.ev.t1={t:it&&it.active&&it.active.id===r.id&&row.status==='t1'?now:(row.closedAt||now),live:!!(it&&it.active&&it.active.id===r.id)};ch=true}
+    if(!r.ev.end&&row.closedAt&&row.r!=null){r.ev.end={t:row.closedAt,st:row.status};ch=true}
+    for(const k of ['t1','end']){const e=r.ev[k];if(e&&e.px==null&&now-e.t>=90&&(!e.tries||e.tries<4)){e.tries=(e.tries||0)+1;try{e.px=await opkPxAt(r.key,e.t)}catch(x){}ch=true}}
+    if(r.ev.end&&r.ev.end.px!=null&&(r.ev.t1?r.ev.t1.px!=null:true))r.done=1}
+  if(ch)opkSave()}
+async function opkPxAt(key,t){const k=encodeURIComponent(key),day=ymdIST(t*1000);const url=day===ecToday()?`${UAPI}/v3/historical-candle/intraday/${k}/minutes/1`:`${UAPI}/v3/historical-candle/${k}/minutes/1/${day}/${day}`;
+  const rows=upRows(await upGet(url)).sort((a,b)=>a.t-b.t);let px=null;for(const x of rows){if(x.t<=t-60)px=x.c;else break}return px}
+setInterval(()=>{try{if(nseOpen()||OPK.log.some(r=>!r.done))opkTick()}catch(e){}},20000);
+// Stats: how close were the premium estimates, and what would every pick have made (per lot, after charges)?
+function opkStatsHTML(){const R=OPK.log.filter(r=>r.ev&&r.ev.end&&r.ev.end.px!=null);if(R.length<3)return OPK.log.length?`<div class="panel" style="padding:8px"><div class="label" style="margin:2px 4px 6px">🎯 Option picker check</div><p class="note" style="margin:0 4px">${OPK.log.length} pick${OPK.log.length>1?'s':''} recorded; results appear after 3 finish.</p></div>`:'';
+  const g={stop:[],t1:[],t2:[]};let net=0,w=0;
+  for(const r of R){const e=r.ev.end,st=e.st;if(st==='stop')g.stop.push([r.sl,e.px]);if(st==='t2')g.t2.push([r.t2,e.px]);if(r.ev.t1&&r.ev.t1.px!=null&&r.t1!=null)g.t1.push([r.t1,r.ev.t1.px]);
+    const exitPx=r.ev.t1&&r.ev.t1.px!=null&&st!=='stop'?(r.ev.t1.px+e.px)/2:e.px;const p=(exitPx-r.entry)*r.lot-jrChg('CE',r.entry*r.lot,exitPx*r.lot);net+=p;if(p>0)w++}
+  const row=(lab,a)=>{if(!a.length)return '';const est=a.reduce((s,x)=>s+x[0],0)/a.length,act=a.reduce((s,x)=>s+x[1],0)/a.length,err=a.reduce((s,x)=>s+Math.abs(x[1]-x[0])/Math.max(1,x[0]),0)/a.length;
+    return `<tr><td><b>${lab}</b></td><td class="t">${a.length}</td><td class="t">${opkRs(est)}</td><td class="t">${opkRs(act)}</td><td class="t" style="color:var(${err<=0.15?'--sbuy':'--ssell'})">${Math.round(err*100)}%</td></tr>`};
+  return `<div class="panel" style="padding:8px"><div class="label" style="margin:2px 4px 6px">🎯 Option picker check · estimated vs real premium</div><div class="oiwrap"><table class="wtab"><thead><tr><th>When</th><th>Picks</th><th>Estimated</th><th>Really</th><th>Avg miss</th></tr></thead><tbody>${row('At stop',g.stop)}${row('At T1',g.t1)}${row('At T2',g.t2)}</tbody></table></div>
+   <p class="note" style="margin:6px 4px 0">If every pick had been bought (1 lot, half booked at T1): <b style="color:var(${net>=0?'--sbuy':'--ssell'})">${opkRs(Math.round(net))}</b> after charges over ${R.length} picks · ${Math.round(100*w/R.length)}% winners. Real 1-minute option prices from Upstox. Needs 20+ picks before trusting it.</p></div>`}
+/* ---------- 🏷 SIGNAL CONTEXT TAGS (v21.38) — TAGS ONLY, they never block or change a signal ----------
+   For every NIFTY / SENSEX signal (spot or futures), at the signal candle's close (T):
+   • OI:    futures price and open interest over the 15 min before T → Long buildup (price ↑ OI ↑), Short buildup (↓ ↑), Short covering (↑ ↓),
+            Long unwinding (↓ ↓). Agrees with a BUY: long buildup / short covering; with a SELL: short buildup / long unwinding.
+   • Basis: futures premium over spot, change over those 15 min (rising helps a BUY, falling helps a SELL; under 0.01% = flat).
+   • Day:   what the day looks like so far (spot, from 9:15): early (first 45 min) / trend / range / wild / normal, using the move's efficiency
+            (|close − open| ÷ high-low) and the range so far vs the last 10 days' average daily range.
+   • Prev day: price vs yesterday's high / low — beyond it in the trade's direction ('with'), inside, or beyond it against the trade.
+   Data: Upstox public 1-minute candles (futures carry OI) + daily candles. Older signals (≈ 2 weeks) are filled in too.
+   Futures data exists only for the current contract, so signals before the last monthly rollover stay untagged. */
+const CX={d:{},at:{}};
+const cxN=id=>OPK_IX(id);
+function cxFutKey(n){const fid=n==='NIFTY'?'u:FUT|NIFTY':'u:FUT|SENSEX';const it=S.inst.get(fid);if(it&&it.def.key)return it.def.key;const f=((window.FEED||{}).futures||{}).items||[];const x=f.find(x=>x.id===fid);return x?x.key:null}
+const cxRows=j=>((j&&j.data&&j.data.candles)||[]).map(r=>({t:Math.floor(Date.parse(r[0])/1000),o:+r[1],h:+r[2],l:+r[3],c:+r[4],oi:+r[6]||0}));
+async function cxSeries(key,days){const k=encodeURIComponent(key),now=Date.now();const m=new Map();
+  const rs=await Promise.allSettled([upGet(`${UAPI}/v3/historical-candle/intraday/${k}/minutes/1`),upGet(`${UAPI}/v3/historical-candle/${k}/minutes/1/${ymdIST(now-86400000)}/${ymdIST(now-days*86400000)}`)]);
+  if(rs.every(r=>r.status==='rejected'))throw rs[0].reason;for(const r of rs)if(r.status==='fulfilled')for(const x of cxRows(r.value))m.set(x.t,x);return [...m.values()].sort((a,b)=>a.t-b.t)}
+async function cxData(n){const c=CX.d[n];if(c&&Date.now()-c.at<120000)return c;if(CX.at[n]&&Date.now()-CX.at[n]<60000)return c||null;CX.at[n]=Date.now();
+  const sk=optIx(n).key,fk=cxFutKey(n),now=Date.now();
+  const [sp,fu,dd]=await Promise.allSettled([cxSeries(sk,16),fk?cxSeries(fk,16):Promise.resolve([]),upGet(`${UAPI}/v3/historical-candle/${encodeURIComponent(sk)}/days/1/${ymdIST(now-86400000)}/${ymdIST(now-45*86400000)}`)]);
+  if(sp.status==='rejected')return c||null;
+  const v={at:Date.now(),spot:sp.value,fut:fu.status==='fulfilled'?fu.value:[],days:dd.status==='fulfilled'?cxRows(dd.value).map(x=>({d:ymdIST(x.t*1000),h:x.h,l:x.l})).sort((a,b)=>a.d<b.d?-1:1):[]};
+  // today's and recent days' ranges from the 1-minute spot candles too (daily history may lag a day)
+  const byD=new Map();for(const x of v.spot){const d=ymdIST(x.t*1000);const g=byD.get(d)||{d,h:-Infinity,l:Infinity};g.h=Math.max(g.h,x.h);g.l=Math.min(g.l,x.l);byD.set(d,g)}
+  for(const g of byD.values())if(!v.days.some(x=>x.d===g.d))v.days.push(g);v.days.sort((a,b)=>a.d<b.d?-1:1);CX.d[n]=v;return v}
+function cxAt(arr,t){let lo=0,hi=arr.length-1,b=null;while(lo<=hi){const m=(lo+hi)>>1;if(arr[m].t<=t){b=arr[m];lo=m+1}else hi=m-1}return b}
+function cxTag(D,side,T){const out={};const day=ymdIST(T*1000),d0=Date.parse(day+'T09:15:00+05:30')/1000;
+  const sameDay=x=>x&&ymdIST(x.t*1000)===day;
+  const f1=cxAt(D.fut,T-60),f0=cxAt(D.fut,T-60-900),s1=cxAt(D.spot,T-60),s0=cxAt(D.spot,T-60-900);
+  if(sameDay(f1)&&sameDay(f0)&&f0.oi>0&&f1.oi>0){const dp=f1.c-f0.c,doi=(f1.oi-f0.oi)/f0.oi,pf=Math.abs(dp)>=0.0002*f1.c?Math.sign(dp):0,of=Math.abs(doi)>=0.001?Math.sign(doi):0;
+    const k=!pf||!of?'flat':pf>0&&of>0?'LB':pf<0&&of>0?'SB':pf>0?'SC':'LU';const a=k==='flat'?0:(['LB','SC'].includes(k)?1:-1)*side;out.oi={k,a,dp:+dp.toFixed(1),doi:+(doi*100).toFixed(2)}}
+  if(sameDay(f1)&&sameDay(f0)&&sameDay(s1)&&sameDay(s0)){const b1=f1.c-s1.c,b0=f0.c-s0.c,db=b1-b0,k=Math.abs(db)<0.0001*s1.c?'flat':db>0?'up':'down';out.bs={k,a:k==='flat'?0:(k==='up'?1:-1)*side,b:+b1.toFixed(1),d:+db.toFixed(1)}}
+  if(sameDay(s1)){const S0=D.spot.filter(x=>x.t>=d0&&x.t<=T-60);if(S0.length){const o=S0[0].o,hi=Math.max(...S0.map(x=>x.h)),lo=Math.min(...S0.map(x=>x.l)),rg=hi-lo,eff=rg>0?Math.abs(s1.c-o)/rg:0;
+      const prev=D.days.filter(x=>x.d<day).slice(-10),avg=prev.length?prev.reduce((a,x)=>a+(x.h-x.l),0)/prev.length:0,mins=(T-d0)/60,ratio=avg?rg/avg:0;
+      out.day=mins<45?'early':!avg?null:ratio>=1.3?'wild':eff>=0.55&&ratio>=0.5?'trend':eff<=0.3||ratio<0.35?'range':'normal';
+      const pd=prev[prev.length-1];if(pd&&pd.h>pd.l){const pos=s1.c>pd.h?1:s1.c<pd.l?-1:0;out.pd={k:pos>0?'above':pos<0?'below':'inside',a:pos*side}}}}
+  return Object.keys(out).length?out:null}
+async function cxTagAll(){const now=nowSec();const need={};
+  const todo=[];for(const it of S.inst.values()){const tr=actOf(it);if(tr&&!tr.opt&&tr.side&&tr.ctx==null&&cxN(tr.inst||it.def.id))todo.push({o:tr,it})}
+  for(const r of LOG)if(r.ctx==null&&r.side&&!r.opt&&cxN(r.inst)&&now-r.t<16*86400)todo.push({o:r});
+  const ready=todo.filter(x=>now>=x.o.t+(x.o.tf||CFG.tf||5)*60+90);if(!ready.length)return;
+  for(const x of ready)need[cxN(x.o.inst||x.it.def.id)]=1;const D={};for(const n in need){try{D[n]=await cxData(n)}catch(e){}}
+  let ch=0;for(const x of ready){const o=x.o,n=cxN(o.inst||x.it.def.id),d=D[n];if(!d)continue;const T=o.t+(o.tf||CFG.tf||5)*60;const g=cxTag(d,o.side,T);
+    if(g)o.ctx=g;else if(now-T>3*3600)o.ctx={na:1};else continue;ch++;if(x.it){try{upsertLog(o)}catch(e){}}}
+  if(ch){saveLog();if(S.view==='log')renderLog()}}
+setInterval(()=>{try{cxTagAll()}catch(e){}},60000);setTimeout(()=>{try{cxTagAll()}catch(e){}},9000);
+const CX_OI={LB:'Long buildup',SB:'Short buildup',SC:'Short covering',LU:'Long unwinding',flat:'OI flat'};
+const CX_DAY={early:'Early (first 45 min)',trend:'Trend day',range:'Range day',wild:'Wild day',normal:'Normal day'};
+const cxChip=r=>{const c=r.ctx;if(!c||c.na)return '';const p=[];if(c.oi)p.push((c.oi.a>0?'✓':c.oi.a<0?'✗':'–')+c.oi.k);if(c.day)p.push(c.day);
+  return p.length?`<span class="dlt ${c.oi&&c.oi.a>0?'up':c.oi&&c.oi.a<0?'dn':''}" title="Tags only · OI: ${c.oi?CX_OI[c.oi.k]+' ('+c.oi.dp+' pts, OI '+c.oi.doi+'%)':'—'} · basis: ${c.bs?c.bs.k+' ('+c.bs.d+' pts)':'—'} · day: ${c.day?CX_DAY[c.day]:'—'} · prev day: ${c.pd?c.pd.k:'—'}">${p.join(' · ')}</span>`:''};
+function cxStatsHTML(done,tbl){const D=done.filter(r=>r.ctx&&!r.ctx.na);if(D.length<3)return '';
+  const grp=f=>{const m=new Map();for(const r of D){const k=f(r);if(k==null)continue;const g=m.get(k)||{n:0,w:0,R:0};g.n++;if(r.r>0)g.w++;g.R+=r.r;m.set(k,g)}return [...m.entries()].sort((a,b)=>a[0].localeCompare(b[0]))};
+  const ag=a=>a>0?'✓ ':a<0?'✗ ':'– ';
+  return tbl('By OI before the signal (tags only)',grp(r=>r.ctx.oi?ag(r.ctx.oi.a)+CX_OI[r.ctx.oi.k]:null))
+    +tbl('By futures premium (basis)',grp(r=>r.ctx.bs?ag(r.ctx.bs.a)+'premium '+(r.ctx.bs.k==='flat'?'flat':r.ctx.bs.k==='up'?'rising':'falling'):null))
+    +tbl('By day type',grp(r=>r.ctx.day?CX_DAY[r.ctx.day]:null))
+    +tbl("By yesterday's high / low",grp(r=>r.ctx.pd?(r.ctx.pd.a>0?'✓ beyond it, with the trade':r.ctx.pd.a<0?'✗ beyond it, against the trade':'– inside yesterday\'s range'):null))}
 /* ---------- paper trading: your own amount and quantity per segment, only the markets you choose ---------- */
 const PDEF={on:false,cap:100000,usd:88,chg:0,q:{opt:1,idx:1,stk:10,mcx:1,btc:0.01,dlt:1,us:1},sel:null,since:0};
 const PSEG={opt:['Index options','lots'],idx:['Index & index futures','lots'],stk:['Indian stocks','shares'],mcx:['MCX commodities','lots'],btc:['Crypto (Bitcoin)','coins'],dlt:['Gold & Oil (Delta)','qty'],us:['US stocks & US30','qty']};
