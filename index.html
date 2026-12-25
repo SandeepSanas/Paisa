@@ -615,6 +615,14 @@ button.nwblink{animation:nwBlink 1.1s ease-in-out infinite}button.nwblink .dot{b
 .mxh{display:flex;justify-content:space-between;align-items:center}.mxp.up .mxh b{color:var(--sbuy)}.mxp.dn .mxh b{color:var(--ssell)}.mxh button{background:none;border:0;color:var(--text);font-size:16px;padding:2px 6px;cursor:pointer}
 .mxb{display:flex;gap:10px;align-items:center;margin-top:5px}.mxb button,.mxall{border:1px solid var(--line-hi);background:var(--raise);color:var(--text);border-radius:8px;padding:4px 10px;font:600 12px var(--f-ui)}.mxall{align-self:center}
 .kv.mcx.up{border-color:var(--sbuy);box-shadow:0 0 0 1px var(--sbuy) inset}.kv.mcx.up b{color:var(--sbuy)}.kv.mcx.dn{border-color:var(--ssell);box-shadow:0 0 0 1px var(--ssell) inset}.kv.mcx.dn b{color:var(--ssell)}
+.scx-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+.scx-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 34px);mask-image:linear-gradient(90deg,transparent,#000 34px)}
+.scx-l.scx-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent)}
+.scxh{position:relative}.scxh>.scxa{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--panel-solid,#0b1122);color:var(--cyan);font:700 15px/24px var(--f-ui);text-align:center;cursor:pointer;opacity:.92;padding:0}
+.scxh>.scxa,.scxk>.scxa{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--panel-solid,#0b1122);color:var(--cyan);font:700 15px/24px var(--f-ui);text-align:center;cursor:pointer;opacity:.92;padding:0}
+.scxa.r{right:0}.scxa.l{left:0}
+#toTop{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--navH,64px) + 48px + env(safe-area-inset-bottom));z-index:24;width:40px;height:40px;opacity:.9;border-radius:50%;border:1px solid rgba(41,231,255,.5);background:var(--panel-solid,#0b1122);color:var(--cyan);font:700 18px var(--f-ui);box-shadow:0 4px 14px rgba(0,0,0,.4);cursor:pointer}
+@media (hover:hover) and (pointer:fine){html{scrollbar-width:thin;scrollbar-color:rgba(41,231,255,.45) transparent}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(41,231,255,.38);border-radius:8px;border:2px solid transparent;background-clip:padding-box}::-webkit-scrollbar-thumb:hover{background-color:rgba(41,231,255,.6)}::-webkit-scrollbar-track{background:transparent}}
 .opk{margin:6px 0;padding:7px 10px;border-radius:10px;border:1px solid rgba(41,231,255,.35);background:rgba(41,231,255,.06);font:500 12.5px var(--f-ui)}.opk>summary{cursor:pointer;font-weight:700;list-style:none}.opk>summary::-webkit-details-marker{display:none}
 .opkr{margin-top:7px;padding:7px 9px;border-radius:9px;background:var(--well)}.opkh{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}.opkg,.opkn{margin-top:4px;color:var(--dim)}.opkn{color:var(--text)}.opkn.dim{color:var(--dim);font-size:11.5px}
 .opkl{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:4px}.opk .btn{margin-top:7px;padding:5px 10px;font-size:12px}
@@ -1324,7 +1332,7 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.38</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.39</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1466,7 +1474,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.38 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.39 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div class="panel set">
@@ -2976,11 +2984,17 @@ const TK={sig:'',said:new Set(store.get('pt.tkSaid',[])),open:false};
 const tkMode=()=>CFG.ticker||'all', tkSound=()=>CFG.tkSound!==false;
 function tkFmt(v){const a=Math.abs(v);return (v<0?'−':'+')+a.toLocaleString('en-IN',{maximumFractionDigits:a>=100?0:a>=1?2:4})}
 function tkRange(m){return m.loPts!=null?`±${Math.round(m.loPts).toLocaleString('en-IN')}–${Math.round(m.hiPts).toLocaleString('en-IN')} pts`:m.lo!=null?`±${m.lo}–${m.hi}%`:'—'}
+/* v21.39: opinion / preview / weekly pieces are not breaking news (they stay in the News tab); normal headlines show for 2 h, flash ones 4 h;
+   a market's expected move is shown only while that market is open (NIFTY / SENSEX: NSE hours; others as the server reports). */
+const TK_OPIN=/^(why|what|how|is|are|will|should|can|could|does|do|where|when)\b|\?\s*$|\[\s*week|\b(week ahead|weekly|week in review|this week|next week|outlook|preview|explained|explainer|what to watch|things to (watch|know)|key levels|stocks to (buy|watch)|top picks|opinion|analysis|column|podcast|live updates|live blog|recap|wrap[- ]?up|guide|explainer|don'?t let|lessons|year[- ]end|predictions?|forecast for 20\d\d)\b/i;
+const tkMkOpen=m=>(m.k==='NIFTY'||m.k==='SENSEX')?nseOpen():m.open!==false;
+const tkAgo=t=>{const m=Math.max(0,Math.round((Date.now()-t)/60000));return m<1?'just now':m<60?m+'m ago':Math.floor(m/60)+'h '+(m%60)+'m ago'};
 function tkList(){const F=window.FEED||{},now=Date.now(),out=[];
-  for(const x of ((F.breaking||{}).items||[]))if(now-x.t<6*3600000)out.push({k:'n',t:x.t,x});
+  for(const x of ((F.breaking||{}).items||[]))if(now-x.t<(x.flash?4:2)*3600000&&!TK_OPIN.test(x.title||''))out.push({k:'n',t:x.t,x});
   for(const x of ((F.moves||{}).items||[]))if(now-x.t<2*3600000)out.push({k:'m',t:x.t,x});
   out.sort((a,b)=>b.t-a.t);return tkMode()==='breaking'?out.filter(o=>o.k==='m'||o.x.flash):out}
-function tkMkLine(m,full){const ln=m.lean>0?'<b class="up">▲</b>':m.lean<0?'<b class="dn">▼</b>':'?';
+function tkMkLine(m,full){const ln=m.lean>0?'<b class="up">▲</b>':m.lean<0?'<b class="dn">▼</b>':'<b title="direction unclear">↕ either way</b>';
+  if(!tkMkOpen(m))return full?`<span class="dim"><b>${esc(m.name)}</b> · market closed now — no expected move until it opens</span>`:'';
   const live=m.live?`<b class="${m.live.pts>=0?'up':'dn'}">${tkFmt(m.live.pts)} (${m.live.pct>=0?'+':''}${m.live.pct}%)</b>`:m.open===false?'<span class="dim">market closed</span>':'';
   return full?`<span><b>${esc(m.name)}</b> · expected ${tkRange(m)} in 1 h ${ln} · ${m.conf} confidence${live?` · live since headline ${live}`:''}<br><small class="dim">${m.src==='rule'?'Expected range: typical move × news size (learns from history after 5 cases)':'Expected range from '+esc(m.src)}${m.m15!=null?` · after 15 min ${m.m15>=0?'+':''}${m.m15}%`:''}${m.m60!=null?` · after 60 min ${m.m60>=0?'+':''}${m.m60}%`:''}</small></span>`
     :`${esc(m.k)} ${ln} exp ${tkRange(m)}${live?' · live '+live:''}`}
@@ -2990,16 +3004,17 @@ function tkRender(){const bar=$('#tkBar');if(!bar)return;const on=tkMode()!=='of
   const brk=L.find(o=>o.k==='n'&&o.x.flash&&now-Math.max(o.x.t,o.x.at||0)<120000&&now-o.x.t<15*60000);
   bar.classList.toggle('brk',!!brk);$('#tkTag').textContent=brk?'🔴 BREAKING':L.length?'📰 LIVE NEWS':'📰 NEWS';
   if(brk&&!TK.said.has(brk.x.id)){TK.said.add(brk.x.id);store.set('pt.tkSaid',[...TK.said].slice(-200));if(tkSound())try{tone(SOUNDS.news)}catch(e){}}
-  const html=L.length?L.slice(0,12).map(o=>o.k==='m'?`<span>⚡ <b class="${o.x.dir>0?'up':'dn'}">BIG MOVE · ${esc(o.x.name)} ${o.x.pct>0?'+':''}${o.x.pct.toFixed(2)}% in ${esc(o.x.win)}</b> <span class="dim">${istT(o.x.t)}</span></span>`
-      :`<span>${o.x.flash?'🔴 ':''}<b>${esc(o.x.title)}</b> <span class="dim">${esc(o.x.src||'')} · ${istT(o.x.t)}</span> ${(o.x.mks||[]).map(m=>' · '+tkMkLine(m,false)).join('')}</span>`).join('')
-    :'<span class="dim">No high-impact news in the last few hours. Breaking headlines and big moves appear here.</span>';
+  const html=L.length?L.slice(0,12).map(o=>o.k==='m'?`<span>⚡ <b class="${o.x.dir>0?'up':'dn'}">BIG MOVE · ${esc(o.x.name)} ${o.x.pct>0?'+':''}${o.x.pct.toFixed(2)}% in ${esc(o.x.win)}</b> <span class="dim">${tkAgo(o.x.t)}</span></span>`
+      :`<span>${o.x.flash?'🔴 ':''}<b>${esc(o.x.title)}</b> <span class="dim">${esc(o.x.src||'')} · ${tkAgo(o.x.t)}</span> ${(o.x.mks||[]).map(m=>tkMkLine(m,false)).filter(Boolean).map(t=>' · '+t).join('')}</span>`).join('')
+    :'<span class="dim">No high-impact news in the last 2 hours. Breaking headlines and big moves appear here.</span>';
   if(html!==TK.sig){TK.sig=html;const r=$('#tkRun');r.innerHTML=html;const len=r.textContent.length;r.style.setProperty('--tkD',Math.max(25,Math.min(240,len/6))+'s')}
   if(TK.open)tkSheet()}
+setInterval(()=>{try{TK.sig='';tkRender()}catch(e){}},60000);
 function tkSheet(){const sh=$('#tkSheet');const L=tkList();
   sh.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><b>📺 Live news &amp; impact</b><span><button class="btn ghost" data-tkm="${tkMode()==='all'?'breaking':'all'}">${tkMode()==='all'?'Breaking only':'Show all'}</button> <button class="btn ghost" data-tks>${tkSound()?'🔊 Sound on':'🔇 Sound off'}</button> <button class="btn ghost" data-tkx>✕</button></span></div>
-    <div class="dim" style="font-size:12px;margin-bottom:4px">"Expected" is a range from history, not a promise. "Live since headline" is the real move from the minute the headline came out. News feeds can arrive a few minutes after the price has already moved.</div>`
-    +(L.length?L.slice(0,15).map(o=>o.k==='m'?`<div class="tkItem">⚡ <b class="t">BIG MOVE · ${esc(o.x.name)} ${o.x.pct>0?'+':''}${o.x.pct.toFixed(2)}% in ${esc(o.x.win)}</b> <span class="dim">${istT(o.x.t)}</span><div class="dim">${esc(o.x.why||'')}</div></div>`
-      :`<div class="tkItem">${o.x.flash?'🔴 <b style="color:#ff6b6b">BREAKING</b> · ':''}<b class="t">${o.x.url?`<a href="${esc(o.x.url)}" target="_blank" rel="noopener">${esc(o.x.title)}</a>`:esc(o.x.title)}</b> <span class="dim">${esc(o.x.src||'')} · ${istT(o.x.t)}</span><div class="mk">${(o.x.mks||[]).map(m=>tkMkLine(m,true)).join('')}</div></div>`).join(''):'<div class="dim">Nothing yet.</div>');
+    <div class="dim" style="font-size:12px;margin-bottom:4px">"Expected" is a range from history, not a promise. "Live since headline" is the real move from the minute the headline came out. News feeds can arrive a few minutes after the price has already moved. Opinion / weekly pieces are left out (see the News tab); headlines leave the strip after 2 h (breaking ones after 4 h).</div>`
+    +(L.length?L.slice(0,15).map(o=>o.k==='m'?`<div class="tkItem">⚡ <b class="t">BIG MOVE · ${esc(o.x.name)} ${o.x.pct>0?'+':''}${o.x.pct.toFixed(2)}% in ${esc(o.x.win)}</b> <span class="dim">${istT(o.x.t)} · ${tkAgo(o.x.t)}</span><div class="dim">${esc(o.x.why||'')}</div></div>`
+      :`<div class="tkItem">${o.x.flash?'🔴 <b style="color:#ff6b6b">BREAKING</b> · ':''}<b class="t">${o.x.url?`<a href="${esc(o.x.url)}" target="_blank" rel="noopener">${esc(o.x.title)}</a>`:esc(o.x.title)}</b> <span class="dim">${esc(o.x.src||'')} · ${istT(o.x.t)} · ${tkAgo(o.x.t)}</span><div class="mk">${(o.x.mks||[]).map(m=>tkMkLine(m,true)).join('')}</div></div>`).join(''):'<div class="dim">Nothing yet.</div>');
   sh.querySelector('[data-tkx]').onclick=e=>{e.stopPropagation();TK.open=false;sh.hidden=true};
   sh.querySelector('[data-tks]').onclick=()=>{CFG.tkSound=!tkSound();saveCfg();tkSheet()};
   sh.querySelector('[data-tkm]').onclick=e=>{CFG.ticker=e.target.dataset.tkm;saveCfg();TK.sig='';tkRender()}}
@@ -4484,6 +4499,21 @@ function cxStatsHTML(done,tbl){const D=done.filter(r=>r.ctx&&!r.ctx.na);if(D.len
     +tbl('By futures premium (basis)',grp(r=>r.ctx.bs?ag(r.ctx.bs.a)+'premium '+(r.ctx.bs.k==='flat'?'flat':r.ctx.bs.k==='up'?'rising':'falling'):null))
     +tbl('By day type',grp(r=>r.ctx.day?CX_DAY[r.ctx.day]:null))
     +tbl("By yesterday's high / low",grp(r=>r.ctx.pd?(r.ctx.pd.a>0?'✓ beyond it, with the trade':r.ctx.pd.a<0?'✗ beyond it, against the trade':'– inside yesterday\'s range'):null))}
+
+/* v21.39 scroll hints: Android/iOS browsers only show scrollbars while a finger is moving, so sideways areas (filter chips, market strip,
+   news tabs, tables) fade at the edge that has more content, with a small ‹ › button; long pages get a ⬆ back-to-top button. */
+const SCX_SEL='.strip,#filters,.nwtabs,.oiwrap';
+function scxOne(el){const max=el.scrollWidth-el.clientWidth;const can=max>6&&el.clientWidth>0,L=can&&el.scrollLeft>4,R=can&&el.scrollLeft<max-4;
+  el.classList.toggle('scx-l',L);el.classList.toggle('scx-r',R);const host=el.parentElement;if(!host)return;
+  if(!el.__scx&&can){el.__scx=1;if(getComputedStyle(host).position==='static')host.classList.add('scxh');else host.classList.add('scxk');for(const d of ['l','r']){const b=document.createElement('button');b.type='button';b.className='scxa '+d;b.textContent=d==='l'?'‹':'›';b.setAttribute('aria-label',d==='l'?'Scroll left':'Scroll right');
+      b.onclick=e=>{e.stopPropagation();el.scrollBy({left:(d==='l'?-1:1)*Math.max(120,el.clientWidth*0.7),behavior:'smooth'})};b.hidden=true;el.__b=el.__b||{};el.__b[d]=b;host.appendChild(b)}}
+  if(el.__b){const hb=el.getBoundingClientRect(),hh=host.getBoundingClientRect();for(const d of ['l','r']){const b=el.__b[d];if(!b.isConnected)host.appendChild(b);b.hidden=!(d==='l'?L:R);b.style.top=(hb.top-hh.top+hb.height/2)+'px'}}}
+function scxScan(){try{document.querySelectorAll(SCX_SEL).forEach(el=>{if(el.offsetParent!==null)scxOne(el)})}catch(e){}}
+document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.nodeType===1&&t.matches&&t.matches(SCX_SEL))scxOne(t)},true);
+addEventListener('resize',()=>setTimeout(scxScan,100));setInterval(scxScan,1500);
+(()=>{const b=document.createElement('button');b.id='toTop';b.type='button';b.textContent='⬆';b.title='Back to top';b.setAttribute('aria-label','Back to top');b.hidden=true;
+  b.onclick=()=>scrollTo({top:0,behavior:'smooth'});const up=()=>{b.hidden=!(scrollY>window.innerHeight*1.2)};addEventListener('scroll',up,{passive:true});
+  (document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>{document.body.appendChild(b);up()})})();
 /* ---------- paper trading: your own amount and quantity per segment, only the markets you choose ---------- */
 const PDEF={on:false,cap:100000,usd:88,chg:0,q:{opt:1,idx:1,stk:10,mcx:1,btc:0.01,dlt:1,us:1},sel:null,since:0};
 const PSEG={opt:['Index options','lots'],idx:['Index & index futures','lots'],stk:['Indian stocks','shares'],mcx:['MCX commodities','lots'],btc:['Crypto (Bitcoin)','coins'],dlt:['Gold & Oil (Delta)','qty'],us:['US stocks & US30','qty']};
