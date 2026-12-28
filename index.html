@@ -623,6 +623,7 @@ button.nwblink{animation:nwBlink 1.1s ease-in-out infinite}button.nwblink .dot{b
 .scxa.r{right:0}.scxa.l{left:0}
 #toTop{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--navH,64px) + 48px + env(safe-area-inset-bottom));z-index:24;width:40px;height:40px;opacity:.9;border-radius:50%;border:1px solid rgba(41,231,255,.5);background:var(--panel-solid,#0b1122);color:var(--cyan);font:700 18px var(--f-ui);box-shadow:0 4px 14px rgba(0,0,0,.4);cursor:pointer}
 @media (hover:hover) and (pointer:fine){html{scrollbar-width:thin;scrollbar-color:rgba(41,231,255,.45) transparent}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(41,231,255,.38);border-radius:8px;border:2px solid transparent;background-clip:padding-box}::-webkit-scrollbar-thumb:hover{background-color:rgba(41,231,255,.6)}::-webkit-scrollbar-track{background:transparent}}
+.cr{padding:10px 12px;margin-bottom:10px;border-color:rgba(255,194,77,.35)}.cr>summary{cursor:pointer;font:600 13.5px var(--f-ui);list-style:none}.cr>summary::-webkit-details-marker{display:none}.crrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:6px 2px;border-bottom:1px solid var(--line);font:500 12.5px var(--f-ui)}
 .opk{margin:6px 0;padding:7px 10px;border-radius:10px;border:1px solid rgba(41,231,255,.35);background:rgba(41,231,255,.06);font:500 12.5px var(--f-ui)}.opk>summary{cursor:pointer;font-weight:700;list-style:none}.opk>summary::-webkit-details-marker{display:none}
 .opkr{margin-top:7px;padding:7px 9px;border-radius:9px;background:var(--well)}.opkh{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}.opkg,.opkn{margin-top:4px;color:var(--dim)}.opkn{color:var(--text)}.opkn.dim{color:var(--dim);font-size:11.5px}
 .opkl{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:4px}.opk .btn{margin-top:7px;padding:5px 10px;font-size:12px}
@@ -1332,7 +1333,7 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.39</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.40</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1474,7 +1475,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.39 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.40 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div class="panel set">
@@ -2988,10 +2989,11 @@ function tkRange(m){return m.loPts!=null?`±${Math.round(m.loPts).toLocaleString
    a market's expected move is shown only while that market is open (NIFTY / SENSEX: NSE hours; others as the server reports). */
 const TK_OPIN=/^(why|what|how|is|are|will|should|can|could|does|do|where|when)\b|\?\s*$|\[\s*week|\b(week ahead|weekly|week in review|this week|next week|outlook|preview|explained|explainer|what to watch|things to (watch|know)|key levels|stocks to (buy|watch)|top picks|opinion|analysis|column|podcast|live updates|live blog|recap|wrap[- ]?up|guide|explainer|don'?t let|lessons|year[- ]end|predictions?|forecast for 20\d\d)\b/i;
 const tkMkOpen=m=>(m.k==='NIFTY'||m.k==='SENSEX')?nseOpen():m.open!==false;
-const tkAgo=t=>{const m=Math.max(0,Math.round((Date.now()-t)/60000));return m<1?'just now':m<60?m+'m ago':Math.floor(m/60)+'h '+(m%60)+'m ago'};
+const tkAgo=t=>{const m=Math.max(0,Math.round((Date.now()-t)/60000));return m<1?'just now':m<60?m+'m ago':m<1440?Math.floor(m/60)+'h '+(m%60)+'m ago':Math.floor(m/1440)+'d ago'};
 function tkList(){const F=window.FEED||{},now=Date.now(),out=[];
   for(const x of ((F.breaking||{}).items||[]))if(now-x.t<(x.flash?4:2)*3600000&&!TK_OPIN.test(x.title||''))out.push({k:'n',t:x.t,x});
   for(const x of ((F.moves||{}).items||[]))if(now-x.t<2*3600000)out.push({k:'m',t:x.t,x});
+  for(const x of ((((F.breaking||{}).cat)||{}).items||[]))if(now-x.at<2*3600000)out.push({k:'c',t:x.at+3600000*24,x:{...x,flash:true,t:x.at}});   // radar alerts first
   out.sort((a,b)=>b.t-a.t);return tkMode()==='breaking'?out.filter(o=>o.k==='m'||o.x.flash):out}
 function tkMkLine(m,full){const ln=m.lean>0?'<b class="up">▲</b>':m.lean<0?'<b class="dn">▼</b>':'<b title="direction unclear">↕ either way</b>';
   if(!tkMkOpen(m))return full?`<span class="dim"><b>${esc(m.name)}</b> · market closed now — no expected move until it opens</span>`:'';
@@ -3001,10 +3003,10 @@ function tkMkLine(m,full){const ln=m.lean>0?'<b class="up">▲</b>':m.lean<0?'<b
 function tkRender(){const bar=$('#tkBar');if(!bar)return;const on=tkMode()!=='off'&&!PANE;document.body.classList.toggle('tkOn',on);if(!on){bar.hidden=true;$('#tkSheet').hidden=true;return}
   const nav=$('#nav');if(nav)document.documentElement.style.setProperty('--navH',(innerWidth>=900?0:nav.offsetHeight)+'px');
   const L=tkList(),now=Date.now();bar.hidden=false;
-  const brk=L.find(o=>o.k==='n'&&o.x.flash&&now-Math.max(o.x.t,o.x.at||0)<120000&&now-o.x.t<15*60000);
+  const brk=L.find(o=>(o.k==='n'||o.k==='c')&&o.x.flash&&now-Math.max(o.x.t,o.x.at||0)<120000&&now-o.x.t<15*60000);
   bar.classList.toggle('brk',!!brk);$('#tkTag').textContent=brk?'🔴 BREAKING':L.length?'📰 LIVE NEWS':'📰 NEWS';
   if(brk&&!TK.said.has(brk.x.id)){TK.said.add(brk.x.id);store.set('pt.tkSaid',[...TK.said].slice(-200));if(tkSound())try{tone(SOUNDS.news)}catch(e){}}
-  const html=L.length?L.slice(0,12).map(o=>o.k==='m'?`<span>⚡ <b class="${o.x.dir>0?'up':'dn'}">BIG MOVE · ${esc(o.x.name)} ${o.x.pct>0?'+':''}${o.x.pct.toFixed(2)}% in ${esc(o.x.win)}</b> <span class="dim">${tkAgo(o.x.t)}</span></span>`
+  const html=L.length?L.slice(0,12).map(o=>o.k==='c'?`<span>🚨 <b>₿ CATALYST · ${esc(CR_DET[o.x.det]||o.x.det)}:</b> <b>${esc(o.x.title)}</b> · ${crLean(o.x.lean)}${o.x.live?` · live <b class="${o.x.live.pct>=0?'up':'dn'}">${o.x.live.pct>=0?'+':''}${o.x.live.pct}%</b>`:''} <span class="dim">${tkAgo(o.x.at)}</span></span>`:o.k==='m'?`<span>⚡ <b class="${o.x.dir>0?'up':'dn'}">BIG MOVE · ${esc(o.x.name)} ${o.x.pct>0?'+':''}${o.x.pct.toFixed(2)}% in ${esc(o.x.win)}</b> <span class="dim">${tkAgo(o.x.t)}</span></span>`
       :`<span>${o.x.flash?'🔴 ':''}<b>${esc(o.x.title)}</b> <span class="dim">${esc(o.x.src||'')} · ${tkAgo(o.x.t)}</span> ${(o.x.mks||[]).map(m=>tkMkLine(m,false)).filter(Boolean).map(t=>' · '+t).join('')}</span>`).join('')
     :'<span class="dim">No high-impact news in the last 2 hours. Breaking headlines and big moves appear here.</span>';
   if(html!==TK.sig){TK.sig=html;const r=$('#tkRun');r.innerHTML=html;const len=r.textContent.length;r.style.setProperty('--tkD',Math.max(25,Math.min(240,len/6))+'s')}
@@ -3013,7 +3015,7 @@ setInterval(()=>{try{TK.sig='';tkRender()}catch(e){}},60000);
 function tkSheet(){const sh=$('#tkSheet');const L=tkList();
   sh.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><b>📺 Live news &amp; impact</b><span><button class="btn ghost" data-tkm="${tkMode()==='all'?'breaking':'all'}">${tkMode()==='all'?'Breaking only':'Show all'}</button> <button class="btn ghost" data-tks>${tkSound()?'🔊 Sound on':'🔇 Sound off'}</button> <button class="btn ghost" data-tkx>✕</button></span></div>
     <div class="dim" style="font-size:12px;margin-bottom:4px">"Expected" is a range from history, not a promise. "Live since headline" is the real move from the minute the headline came out. News feeds can arrive a few minutes after the price has already moved. Opinion / weekly pieces are left out (see the News tab); headlines leave the strip after 2 h (breaking ones after 4 h).</div>`
-    +(L.length?L.slice(0,15).map(o=>o.k==='m'?`<div class="tkItem">⚡ <b class="t">BIG MOVE · ${esc(o.x.name)} ${o.x.pct>0?'+':''}${o.x.pct.toFixed(2)}% in ${esc(o.x.win)}</b> <span class="dim">${istT(o.x.t)} · ${tkAgo(o.x.t)}</span><div class="dim">${esc(o.x.why||'')}</div></div>`
+    +(L.length?L.slice(0,15).map(o=>o.k==='c'?`<div class="tkItem">🚨 <b style="color:#ff6b6b">₿ CATALYST</b> · <b class="t">${esc(CR_DET[o.x.det]||o.x.det)}</b> <span class="dim">${istT(o.x.at)} · ${tkAgo(o.x.at)}</span><div>${esc(o.x.title)}</div><div class="dim">${crLean(o.x.lean)} · ${esc(o.x.note||'')}</div></div>`:o.k==='m'?`<div class="tkItem">⚡ <b class="t">BIG MOVE · ${esc(o.x.name)} ${o.x.pct>0?'+':''}${o.x.pct.toFixed(2)}% in ${esc(o.x.win)}</b> <span class="dim">${istT(o.x.t)} · ${tkAgo(o.x.t)}</span><div class="dim">${esc(o.x.why||'')}</div></div>`
       :`<div class="tkItem">${o.x.flash?'🔴 <b style="color:#ff6b6b">BREAKING</b> · ':''}<b class="t">${o.x.url?`<a href="${esc(o.x.url)}" target="_blank" rel="noopener">${esc(o.x.title)}</a>`:esc(o.x.title)}</b> <span class="dim">${esc(o.x.src||'')} · ${istT(o.x.t)} · ${tkAgo(o.x.t)}</span><div class="mk">${(o.x.mks||[]).map(m=>tkMkLine(m,true)).join('')}</div></div>`).join(''):'<div class="dim">Nothing yet.</div>');
   sh.querySelector('[data-tkx]').onclick=e=>{e.stopPropagation();TK.open=false;sh.hidden=true};
   sh.querySelector('[data-tks]').onclick=()=>{CFG.tkSound=!tkSound();saveCfg();tkSheet()};
@@ -6151,8 +6153,30 @@ function nseHTML(){const n=FD().nse;if(!n)return `<div class="nwempty">${FD().ne
   const ch=[['all','All'],['n50','NIFTY 50'],['res','Results']];
   const items=(n.items||[]).filter(x=>NW.nse==='all'||(NW.nse==='n50'?x.n50:x.res)).slice(0,80);
   return `<div class="nwbar">${ch.map(([k,t])=>`<button class="chip ${NW.nse===k?'on':''}" data-nse="${k}">${t}</button>`).join('')}</div>`+(items.length?`<div class="nwl">${items.map(x=>`<a class="nwr ${x.n50&&x.res?'i3':''}" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="tm">${istT(x.t)}<small>${agoTx(x.t)}</small></span><span><span class="tt">${esc(x.co)}</span><span class="mt"><span>${esc(x.text)}</span>${x.res?'<span class="mtag imp3">Results</span>':''}${x.n50?'<span class="mtag">NIFTY 50</span>':''}</span></span></a>`).join('')}</div>`:'<div class="nwempty">Nothing for this filter in the last 3 days.</div>')}
+/* ---------- ₿ BTC CATALYST RADAR (v21.40) — server field feed/breaking.cat (catalyst.js). Information only. ----------
+   Six detectors watching official sources: Fed press releases (unscheduled / emergency), SEC filings of mega-companies (bitcoin mentions),
+   USDT/USDC prices (de-peg), headlines (sovereign buying, bank panic) and Delta BTC funding + open interest (squeeze). Alerts arrive ~1 min after
+   the event; they cannot come before it. */
+const CR_DET={fed:'🏛 Fed emergency action',sec:'📄 Mega-company bitcoin filing',stable:'💵 Stablecoin de-peg',sovereign:'🏳 Sovereign / government buying',bank:'🏦 Bank panic',squeeze:'🧨 Squeeze'};
+const crData=()=>(((window.FEED||{}).breaking||{}).cat)||null;
+const crLean=l=>l>0?'<b class="up">likely ▲ Bitcoin</b>':l<0?'<b class="dn">likely ▼ Bitcoin</b>':'<b>↕ big move possible either way</b>';
+function crHTML(){const c=crData();if(!c)return `<details class="panel cr"><summary>₿ BTC Catalyst Radar <span class="dim">· waiting for the server</span></summary><p class="note">Appears a minute after the server update is deployed.</p></details>`;
+  const now=Date.now(),items=c.items||[],recent=items.filter(x=>now-x.at<2*3600000),st=c.status||{},sq=c.sq,stb=c.stable;
+  const ok=k=>st[k]===false?'<span class="dn" title="source not reachable right now">⚠</span>':'<span class="up">✓</span>';
+  const last=k=>{const x=items.find(i=>i.det===k);return x?`last alert ${tkAgo(x.at)}`:'quiet'};
+  const sqTxt=sq?`funding ${sq.fr!=null?(sq.fr>=0?'+':'')+(+sq.fr).toFixed(3)+'%':'—'} · open interest 24 h ${sq.oiG!=null?(sq.oiG>=0?'+':'')+sq.oiG+'%':'—'} → <b class="${sq.risk==='normal'?'':'dn'}">${sq.risk==='normal'?'normal':sq.risk.toUpperCase()+' '+(sq.side>0?'(many shorts: squeeze UP risk)':'(many longs: flush DOWN risk)')}</b>`:'—';
+  const rows=[['fed',ok('fed')],['sec',ok('sec')],['stable',ok('stable')+(stb?` <span class="dim">USDT $${stb.USDT?(+stb.USDT).toFixed(4):'—'} · USDC $${stb.USDC?(+stb.USDC).toFixed(4):'—'}</span>`:'')],['sovereign',ok('news')],['bank',ok('news')],['squeeze',ok('squeeze')+` <span class="dim">${sqTxt}</span>`]]
+    .map(([k,h])=>`<div class="crrow"><span>${CR_DET[k]}</span><span>${h} <span class="dim">${last(k)}</span></span></div>`).join('');
+  const list=items.slice(0,10).map(x=>`<div class="tkItem">🚨 <b>${esc(CR_DET[x.det]||x.det)}</b> <span class="dim">${istT(x.at)} · ${tkAgo(x.at)}</span><div class="t">${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:esc(x.title)}</div>
+    <div class="dim">${crLean(x.lean)}${x.live?` · Bitcoin since alert <b class="${x.live.pct>=0?'up':'dn'}">${x.live.pts>=0?'+':''}${x.live.pts.toLocaleString('en-US')} (${x.live.pct>=0?'+':''}${x.live.pct}%)</b>`:''}${x.m15!=null?` · after 15 min ${x.m15>=0?'+':''}${x.m15}%`:''}${x.m60!=null?` · after 60 min ${x.m60>=0?'+':''}${x.m60}%`:''}<br><small>${esc(x.note||'')} · source: ${esc(x.src||'')}</small></div></div>`).join('');
+  const head=recent.length?`<b class="dn">🔴 ${recent.length} alert${recent.length>1?'s':''} in the last 2 h</b>`:sq&&sq.risk!=='normal'?`<b style="color:#ffc24d">🟡 squeeze risk ${sq.risk}</b>`:'<b class="up">🟢 quiet</b>';
+  return `<details class="panel cr" ${recent.length||CFG.crOpen?'open':''} data-cr><summary>₿ BTC Catalyst Radar · ${head}</summary>${rows}
+    ${list?`<div class="jrh">Alerts (last 7 days)</div>${list}`:'<p class="note">No catalyst alerts in the last 7 days.</p>'}
+    <p class="note">Watches official sources every minute and alerts ~1 minute <b>after</b> an event — nothing can warn before it happens. These events are rare (a few a year). Direction is a guide from past cases, not a promise; check the live price before acting. Information only.</p></details>`}
+addEventListener('paisa-feed',e=>{if(e.detail==='breaking'&&S.view==='news')renderNews()});
 function renderNews(){if(S.view!=='news')return;nwTabs();const f=FD();const b=$('#nwBody');
-  b.innerHTML=NW.tab==='head'?headHTML():NW.tab==='data'?dataHTML():NW.tab==='cal'?calHTML():NW.tab==='fii'?fiiHTML():NW.tab==='risk'?riskHTML2():nseHTML();
+  b.innerHTML=crHTML()+(NW.tab==='head'?headHTML():NW.tab==='data'?dataHTML():NW.tab==='cal'?calHTML():NW.tab==='fii'?fiiHTML():NW.tab==='risk'?riskHTML2():nseHTML());
+  {const d=b.querySelector('[data-cr]');if(d)d.ontoggle=()=>{CFG.crOpen=d.open;saveCfg()}}
   b.querySelectorAll('[data-fiip]').forEach(x=>x.onclick=()=>{NW.fiiP=x.dataset.fiip;renderNews()});
   b.querySelectorAll('[data-mk]').forEach(x=>x.onclick=()=>{NW.mk=x.dataset.mk;renderNews()});
   b.querySelectorAll('[data-imp]').forEach(x=>x.onclick=()=>{NW.imp=!NW.imp;renderNews()});
@@ -6352,6 +6376,7 @@ const ADM_ROWS=[
  ['Other server strategies','swing','Swing desk + BTC SWING','keep','slow (4-hour); BTC SELL 10 Nov +6.4R'],
  ['Other server strategies','expclose','Expiry close recorder','keep','builds the history for the Expiry close panel'],
  ['Other server strategies','fprec','Footprint recorder 24/7 (Bitcoin, Ethereum, Gold)','keep','new · feeds the order-flow tags · ≈ ₹900 a month server cost'],
+ ['Other server strategies','catalyst','₿ BTC Catalyst Radar (Fed, SEC filings, stablecoins, sovereign, bank panic, squeeze)','keep','new · alerts on rare big Bitcoin events · tiny server cost'],
  ['5-minute signals','sig.crypto','Bitcoin','off','159 trades · −0.62R a trade after fees'],
  ['5-minute signals','sig.gold','Gold · XAUT','off','132 trades · −0.32R'],
  ['5-minute signals','sig.oil','US Oil','off','124 trades · −0.46R'],
