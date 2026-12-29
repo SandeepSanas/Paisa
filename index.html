@@ -624,6 +624,10 @@ button.nwblink{animation:nwBlink 1.1s ease-in-out infinite}button.nwblink .dot{b
 #toTop{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--navH,64px) + 48px + env(safe-area-inset-bottom));z-index:24;width:40px;height:40px;opacity:.9;border-radius:50%;border:1px solid rgba(41,231,255,.5);background:var(--panel-solid,#0b1122);color:var(--cyan);font:700 18px var(--f-ui);box-shadow:0 4px 14px rgba(0,0,0,.4);cursor:pointer}
 @media (hover:hover) and (pointer:fine){html{scrollbar-width:thin;scrollbar-color:rgba(41,231,255,.45) transparent}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(41,231,255,.38);border-radius:8px;border:2px solid transparent;background-clip:padding-box}::-webkit-scrollbar-thumb:hover{background-color:rgba(41,231,255,.6)}::-webkit-scrollbar-track{background:transparent}}
 .cr{padding:10px 12px;margin-bottom:10px;border-color:rgba(255,194,77,.35)}.cr>summary{cursor:pointer;font:600 13.5px var(--f-ui);list-style:none}.cr>summary::-webkit-details-marker{display:none}.crrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:6px 2px;border-bottom:1px solid var(--line);font:500 12.5px var(--f-ui)}
+.fprd{position:absolute;z-index:5;padding:8px 10px;border-radius:10px;background:rgba(8,12,28,.92);border:1px solid rgba(255,255,255,.18);font:500 12px var(--f-ui);line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.45);pointer-events:auto}
+.fprd>b{font-size:13px}.fprd.mini .fprW,.fprd.mini .fprF,.fprd.mini details{display:none}.fprd{cursor:pointer}.fprS{font:600 11px ui-monospace,Menlo,monospace;color:#ffd54f;margin-left:4px}.fprW{margin-top:4px}.fprW>div{margin-top:2px}.fprF{margin-top:5px;font-size:11px;color:#b8c0d8}.fprd details summary{cursor:pointer;font-size:11px;color:var(--cyan);margin-top:4px}
+.fprd.blink.up{border-color:#22e39a;animation:fprUp 1.1s ease-in-out infinite}.fprd.blink.dn{border-color:#ff4d6d;animation:fprDn 1.1s ease-in-out infinite}
+@keyframes fprUp{0%,100%{box-shadow:0 0 0 0 rgba(34,227,154,.0)}50%{box-shadow:0 0 0 4px rgba(34,227,154,.55);background:rgba(10,60,40,.95)}}@keyframes fprDn{0%,100%{box-shadow:0 0 0 0 rgba(255,77,109,0)}50%{box-shadow:0 0 0 4px rgba(255,77,109,.55);background:rgba(70,14,24,.95)}}
 .opk{margin:6px 0;padding:7px 10px;border-radius:10px;border:1px solid rgba(41,231,255,.35);background:rgba(41,231,255,.06);font:500 12.5px var(--f-ui)}.opk>summary{cursor:pointer;font-weight:700;list-style:none}.opk>summary::-webkit-details-marker{display:none}
 .opkr{margin-top:7px;padding:7px 9px;border-radius:9px;background:var(--well)}.opkh{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}.opkg,.opkn{margin-top:4px;color:var(--dim)}.opkn{color:var(--text)}.opkn.dim{color:var(--dim);font-size:11.5px}
 .opkl{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:4px}.opk .btn{margin-top:7px;padding:5px 10px;font-size:12px}
@@ -1333,7 +1337,7 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.41</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.42</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1408,7 +1412,7 @@ body:not(.locked) .login{display:none}
       <div class="chstat" id="chStat" hidden></div>
       <div class="panel chartbox"><div id="chart"></div><div class="chmsg" id="chMsg">Loading chart…</div>
         <div class="chov"><div class="chovrow" id="chOvRow"></div><div class="chprice"><span class="px num" id="chPx">—</span><span class="chg num" id="chChg"></span></div></div></div>
-      <div class="panel fpbox" id="fpBox" hidden><div class="fphd"><b>👣 Footprint · order flow</b><div class="seg" id="fpTf"><button data-tf="1">1m</button><button data-tf="5">5m</button></div></div><div class="fpinfo" id="fpInfo"></div><canvas id="fpCv"></canvas></div>
+      <div class="panel fpbox" id="fpBox" hidden style="position:relative"><div id="fpRd" class="fprd" hidden></div><div class="fphd"><b>👣 Footprint · order flow</b><div class="seg" id="fpTf"><button data-tf="1">1m</button><button data-tf="5">5m</button></div></div><div class="fpinfo" id="fpInfo"></div><canvas id="fpCv"></canvas></div>
       <div class="readout" id="chRead"></div>
       <div id="chFlow"></div>
       <div class="ovl" id="chOvl"></div>
@@ -1476,7 +1480,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.41 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.42 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div class="panel set">
@@ -2893,7 +2897,7 @@ function fpImb(b,bk){const ks=Object.keys(b.lv).map(Number).sort((x,y)=>x-y),buy
 function fpClosed(id){const bars=fpBars(id,5);if(bars.length<3)return;const b=bars[bars.length-2],prev=bars[bars.length-3];if(b.t+300>nowSec())return;const key=id+'@'+b.t;if(FP.st.some(x=>x.k===key))return;
   const v=b.b+b.s;if(!v)return;const dp=(b.b-b.s)/v,pos=b.h>b.l?(b.c-b.l)/(b.h-b.l):.5;const {marks}=fpMarks(bars.slice(0,-1).slice(-40));const mk=(marks[b.t]||[]).map(x=>x[0]);
   for(const x of FP.st)if(x.m===id&&x.t===prev.t&&x.nx==null)x.nx=Math.sign(b.c-prev.c)||0;   // previous logged candle: did the next one go up?
-  FP.st.push({k:key,m:id,t:b.t,dp:+dp.toFixed(3),pos:+pos.toFixed(2),mk,nx:null});if(FP.st.length>3000)FP.st.splice(0,FP.st.length-3000);fpSave()}
+  const rd=fpRead(bars.slice(0,-1),bars.length-2,(FP.d[id]||{}).bk||1,FP_ROUND[id]);FP.st.push({k:key,m:id,t:b.t,dp:+dp.toFixed(3),pos:+pos.toFixed(2),mk,nx:null,rd:rd?rd.dir:0,rs:rd?rd.str:0,rc:rd?rd.codes:[]});if(FP.st.length>3000)FP.st.splice(0,FP.st.length-3000);fpSave()}
 function fpStats(id){const a=fpLog(id).st.filter(x=>x.nx!=null);const g=(f,dir)=>{const r=a.filter(f);return r.length?{n:r.length,p:Math.round(100*r.filter(x=>x.nx===dir).length/r.length)}:null};
   return [['Strong buying (delta ≥ +20%, close in top third)',g(x=>x.dp>=0.2&&x.pos>=0.67,1),'next candle up'],['Strong selling (delta ≤ −20%, close in bottom third)',g(x=>x.dp<=-0.2&&x.pos<=0.33,-1),'next candle down'],
     ['Absorption ▲ (sellers absorbed)',g(x=>x.mk.includes('ABS▲'),1),'next candle up'],['Absorption ▼ (buyers absorbed)',g(x=>x.mk.includes('ABS▼'),-1),'next candle down'],
@@ -2920,7 +2924,7 @@ function fpDraw(){const box=$('#fpBox');if(!box||box.hidden||!FP.on)return;const
   const reb=b=>{if(bk===d.bk)return b.lv;const o={};for(const k in b.lv){const kk=Math.round(k*d.bk/bk);const L=o[kk]||(o[kk]=[0,0]);L[0]+=b.lv[k][0];L[1]+=b.lv[k][1]}return o};
   let vmax=1;const LV=vis.map(b=>{const lv=reb(b);for(const k in lv)vmax=Math.max(vmax,lv[k][0]+lv[k][1]);return lv});
   g.font='11px ui-monospace,Menlo,monospace';g.textBaseline='middle';
-  vis.forEach((b,ci)=>{const x0=ci*colW,lv=LV[ci],ks=Object.keys(lv).map(Number),imb=fpImb({lv},bk);let poc=null,pv=-1;for(const k of ks){const v=lv[k][0]+lv[k][1];if(v>pv){pv=v;poc=k}}
+  const occ=[];vis.forEach((b,ci)=>{const x0=ci*colW,lv=LV[ci],ks=Object.keys(lv).map(Number),imb=fpImb({lv},bk);occ.push({x0,x1:x0+colW,y0:y(Math.max(b.h/bk,...ks))-rowH/2-14,y1:y(Math.min(b.l/bk,...ks))+rowH/2});let poc=null,pv=-1;for(const k of ks){const v=lv[k][0]+lv[k][1];if(v>pv){pv=v;poc=k}}
     const up=b.c>=b.o;g.fillStyle=up?'rgba(0,230,118,.85)':'rgba(255,82,82,.85)';const yo=y(Math.round(b.o/bk)),yc=y(Math.round(b.c/bk));g.fillRect(x0+3,Math.min(yo,yc)-rowH/2,5,Math.max(3,Math.abs(yc-yo)+rowH));
     g.fillRect(x0+5,y(Math.round(b.h/bk))-rowH/2,1,y(Math.round(b.l/bk))-y(Math.round(b.h/bk))+rowH);
     for(const k of ks){const [sv,bv]=lv[k],yy=y(k),v=sv+bv,a=Math.min(.55,.08+.5*v/vmax),net=bv-sv;
@@ -2940,10 +2944,86 @@ function fpDraw(){const box=$('#fpBox');if(!box||box.hidden||!FP.on)return;const
   const cy0=H-cvdH+4,cy1=H-4,cmin=Math.min(...cvv),cmax=Math.max(...cvv),cyy=v=>cmax===cmin?(cy0+cy1)/2:cy1-(v-cmin)/(cmax-cmin)*(cy1-cy0);
   g.strokeStyle='rgba(255,255,255,.1)';g.strokeRect(0.5,cy0-2,nCol*colW-1,cvdH-4);g.strokeStyle=cvv[cvv.length-1]>=cvv[0]?'#00e676':'#ff5252';g.lineWidth=2;g.beginPath();cvv.forEach((v,i)=>{const xx=i*colW+colW/2;i?g.lineTo(xx,cyy(v)):g.moveTo(xx,cyy(v))});g.stroke();g.lineWidth=1;
   g.fillStyle='#9aa3b8';g.textAlign='left';g.fillText('CVD (running delta)',6,cy0+8);
+  try{const bw=Math.min(300,nCol*colW-12),bh=150,yb=H-foot-cvdH-bh-4,cand=[{x:6,y:top},{x:nCol*colW-bw-6,y:top},{x:6,y:yb},{x:nCol*colW-bw-6,y:yb}];
+    const ov=c=>occ.reduce((a,o)=>a+Math.max(0,Math.min(o.x1,c.x+bw)-Math.max(o.x0,c.x))*Math.max(0,Math.min(o.y1,c.y+bh)-Math.max(o.y0,c.y)),0),free=cand.map(c=>[ov(c),c]).sort((a,b)=>a[0]-b[0])[0][1];const b5=fpBars(id,5);
+    fpRdBox(id,M,b5,d.bk,{x:free.x+cv.offsetLeft,y:free.y+cv.offsetTop});$('#fpRd').style.maxWidth=bw+'px'}catch(e){console.error('fpRd',e)}
   // header info + stats
   const lb=bars[bars.length-1],ld=lb.b-lb.s,lv=lb.b+lb.s,st=fpStats(id).filter(x=>x[1]);
   info.innerHTML=`<b>${M.n}</b> · ${M.real?'<span class="fpReal">REAL trades (Delta)</span>':'<span class="fpEst">ESTIMATED from Upstox quotes</span>'} · current ${FP.tf}-min candle: <b class="${ld>=0?'up':'dn'}">Δ ${ld>=0?'+':''}${fpK(ld)}</b> (${lv?Math.round(100*lb.b/lv):0}% buying) · each cell = <span class="dn">sell</span> × <span class="up">buy</span> at that price · bold = 3× imbalance · yellow box = most traded price (POC)`
     +(st.length?`<details class="ogd"><summary>Does it predict the next 5-min candle? <span>· ${M.n}, ${fpLog(id).src==='srv'?'recorded 24/7 on the server':'logged on this device'}</span></summary>${st.map(([n,r,w])=>`<div class="lbrow"><span>${n}</span><b>${r.p}% ${w} <small class="dim">(${r.n})</small></b></div>`).join('')}<div class="dim" style="font-size:12px">Compare each line with the baseline. Needs 50+ cases before it means much.</div></details>`:'')}
+/* FOOTPRINT READ — the 6 order-flow rules + location, applied to 5-minute footprint candles (bars with lv = {level: [sell, buy]}).
+   Returns the lean for the NEXT 5 minutes: dir +1 up / −1 down / 0 no clear read, strength 1–5 and the reasons.
+   1 Absorption · 2 POC position · 3 Trapped traders · 4 Thin extreme · 5 Stacked imbalances · 6 Effort vs result · + Location */
+function fpRead(bars, i, bk, roundStep) {
+  const b = bars[i]; if (!b || i < 2 || !b.lv) return null; const v = b.b + b.s; if (!v) return null;
+  const ks = Object.keys(b.lv).map(Number).sort((x, y) => x - y); if (ks.length < 3) return null;
+  const R = [], add = (c, w, t) => R.push({ c, w, t }), px = k => k * bk, cv = k => b.lv[k][0] + b.lv[k][1];
+  const fmt = x => (+x).toLocaleString('en-US', { maximumFractionDigits: bk < 1 ? 1 : 0 });
+  const K = x => { const a = Math.abs(x); return a >= 1e5 ? (a / 1e5).toFixed(1) + 'L' : a >= 1e3 ? (a / 1e3).toFixed(a >= 1e4 ? 0 : 1) + 'k' : String(Math.round(a)); };
+  const prev = bars.slice(Math.max(0, i - 10), i), avgR = Math.max(bk, prev.reduce((a, x) => a + (x.h - x.l), 0) / Math.max(1, prev.length));
+  const rng = b.h - b.l, mid = (b.h + b.l) / 2, up = b.c > b.o, dn = b.c < b.o, dp = (b.b - b.s) / v;
+  // 1 absorption: heavy selling at the low but the candle closed up (and the mirror)
+  const lo2 = ks.slice(0, 2), hi2 = ks.slice(-2), sLow = lo2.reduce((a, k) => a + b.lv[k][0], 0), bHigh = hi2.reduce((a, k) => a + b.lv[k][1], 0);
+  if (sLow >= 0.25 * v && b.c >= mid && b.c >= b.o) add('A', 2, `Sellers absorbed at ${fmt(px(lo2[0]))}: ${K(sLow)} sold at the low, price held`);
+  else if (bHigh >= 0.25 * v && b.c <= mid && b.c <= b.o) add('A', -2, `Buyers absorbed at ${fmt(px(hi2[1]))}: ${K(bHigh)} bought at the high, price held down`);
+  else if (dp <= -0.2 && up) add('A', 1, `Sellers hit (${Math.round(dp * 100)}% delta) yet the candle closed green — hidden buyer`);
+  else if (dp >= 0.2 && dn) add('A', -1, `Buyers hit (+${Math.round(dp * 100)}% delta) yet the candle closed red — hidden seller`);
+  // 2 where the most-traded price (POC) sits inside the candle
+  let poc = ks[0]; for (const k of ks) if (cv(k) > cv(poc)) poc = k; const pp = rng > 0 ? (px(poc) - b.l) / rng : 0.5;
+  if (up && pp <= 0.35) add('P', 1, `Volume built low in a green candle (${fmt(px(poc))}) — healthy buying`);
+  else if (up && pp >= 0.7) add('P', -1, `Most buying happened at the high (${fmt(px(poc))}) — late buyers at risk`);
+  else if (dn && pp >= 0.65) add('P', -1, `Volume built high in a red candle (${fmt(px(poc))}) — healthy selling`);
+  else if (dn && pp <= 0.3) add('P', 1, `Most selling happened at the low (${fmt(px(poc))}) — late sellers at risk`);
+  // 3 trapped traders: price is now beyond where the previous candle's heavy one-sided trading happened
+  const p = bars[i - 1], pks = p && p.lv ? Object.keys(p.lv).map(Number).sort((x, y) => x - y) : [], pv = p ? p.b + p.s : 0;
+  if (pks.length >= 3 && pv) { const pH = pks.slice(-2), pL = pks.slice(0, 2), bH = pH.reduce((a, k) => a + p.lv[k][1], 0), sL = pL.reduce((a, k) => a + p.lv[k][0], 0);
+    if (bH >= 0.25 * pv && b.c < px(pH[0])) add('T', -1.5, `Last candle's buyers (${K(bH)} at ${fmt(px(pH[0]))}+) are trapped — price is below them`);
+    else if (sL >= 0.25 * pv && b.c > px(pL[1])) add('T', 1.5, `Last candle's sellers (${K(sL)} at ${fmt(px(pL[1]))}−) are trapped — price is above them`); }
+  // 4 thin extreme: the push ran out of participants
+  const top = ks[ks.length - 1], bot = ks[0];
+  if (up && cv(top) <= 0.03 * v && b.lv[top][0] === 0) add('X', -0.5, `Buying dried up at the top (${fmt(px(top))})`);
+  else if (dn && cv(bot) <= 0.03 * v && b.lv[bot][1] === 0) add('X', 0.5, `Selling dried up at the bottom (${fmt(px(bot))})`);
+  // 5 stacked imbalances (diagonal 3×) on 3+ levels in a row
+  let run = 0, best = { n: 0, at: 0 }, runS = 0, bestS = { n: 0, at: 0 };
+  for (const k of ks) { const L = b.lv[k], dnL = b.lv[k - 1], upL = b.lv[k + 1];
+    if (dnL && L[1] > 0 && L[1] >= 3 * Math.max(dnL[0], 1e-9)) { run++; if (run > best.n) best = { n: run, at: k - run + 1 }; } else run = 0;
+    if (upL && L[0] > 0 && L[0] >= 3 * Math.max(upL[1], 1e-9)) { runS++; if (runS > bestS.n) bestS = { n: runS, at: k }; } else runS = 0; }
+  if (best.n >= 3 && b.c >= px(best.at)) add('I', 1, `Stacked buying on ${best.n} levels from ${fmt(px(best.at))} — support`);
+  else if (bestS.n >= 3 && b.c <= px(bestS.at)) add('I', -1, `Stacked selling on ${bestS.n} levels down to ${fmt(px(bestS.at))} — resistance`);
+  // 6 effort vs result
+  const body = Math.abs(b.c - b.o);
+  if (Math.abs(dp) >= 0.3 && body <= 0.25 * avgR) add('E', -Math.sign(dp), `Big ${dp > 0 ? 'buying' : 'selling'} (${dp > 0 ? '+' : ''}${Math.round(dp * 100)}%) but price hardly moved — that side is being absorbed`);
+  else if (Math.abs(dp) >= 0.3 && body >= 0.8 * avgR && Math.sign(b.c - b.o) === Math.sign(dp)) add('E', 0.5 * Math.sign(dp), `Strong ${dp > 0 ? 'buying' : 'selling'} with real follow-through`);
+  let S = R.reduce((a, r) => a + r.w, 0);
+  // location: earlier POCs, recent range high / low, round numbers
+  if (S) { const lv = [], near = Math.max(bk, 0.15 * avgR);
+    for (const x of bars.slice(Math.max(0, i - 12), i)) { const xk = x.lv ? Object.keys(x.lv).map(Number) : []; let pk = null, pvv = -1; for (const k of xk) { const t = x.lv[k][0] + x.lv[k][1]; if (t > pvv) { pvv = t; pk = k; } } if (pk != null) lv.push([px(pk), 'earlier POC']); }
+    const win = bars.slice(Math.max(0, i - 48), i); if (win.length) { lv.push([Math.max(...win.map(x => x.h)), 'recent high']); lv.push([Math.min(...win.map(x => x.l)), 'recent low']); }
+    if (roundStep) lv.push([Math.round(b.c / roundStep) * roundStep, 'round number']);
+    const hit = lv.find(([L]) => Math.abs(b.c - L) <= near || (S > 0 ? Math.abs(b.l - L) <= near : Math.abs(b.h - L) <= near));
+    if (hit) { S *= 1.3; R.push({ c: 'L', w: 0, t: `At a level: ${hit[1]} ${fmt(hit[0])}` }); } }
+  const dir = S >= 1.5 ? 1 : S <= -1.5 ? -1 : 0, str = Math.min(5, Math.round(Math.abs(S)));
+  return { dir, str: dir ? Math.max(1, str) : 0, S: Math.round(S * 100) / 100, why: R.sort((a, x) => Math.abs(x.w) - Math.abs(a.w)), codes: R.filter(r => r.w).map(r => r.c + (r.w > 0 ? '+' : '-')) };
+}
+
+/* v21.42 · 🔮 FOOTPRINT READ box — the 6 order-flow rules + location (fpRead) on the running 5-min candle = lean for the next 5 minutes.
+   Blinks only when strong (4–5 of 5). Its real hit rate comes from the 24/7 server log (BTC / ETH / Gold) or this device's log (NIFTY / SENSEX FUT). */
+const FP_ROUND={'d:BTCUSD':500,'d:ETHUSD':10,'d:XAUTUSD':10,'u:FUT|NIFTY':100,'u:FUT|SENSEX':500};
+function fpRdStats(id){const a=fpLog(id).st.filter(x=>x.nx!=null&&x.rd!==undefined),r=a.filter(x=>x.rd),s4=r.filter(x=>x.rs>=4),hit=L=>L.length?Math.round(100*L.filter(x=>x.nx===x.rd).length/L.length):null;
+  const rules={};for(const x of a)for(const c of (x.rc||[])){const g=rules[c]||(rules[c]={n:0,h:0});g.n++;if(x.nx===(c.endsWith('+')?1:-1))g.h++}
+  return {n:r.length,p:hit(r),n4:s4.length,p4:hit(s4),all:a.length,rules}}
+const FP_RNM={A:'Absorption',P:'POC position',T:'Trapped traders',X:'Thin extreme',I:'Stacked imbalances',E:'Effort vs result'};
+function fpRdBox(id,M,bars5,bk,free){const el=$('#fpRd');if(!el)return;if(!bars5||bars5.length<3){el.hidden=true;return}
+  const i=bars5.length-1,r=fpRead(bars5,i,bk,FP_ROUND[id]),st=fpRdStats(id),left=Math.max(0,Math.floor(300-(nowSec()-bars5[i].t)));
+  const prev=fpRead(bars5,i-1,bk,FP_ROUND[id]),pres=prev&&prev.dir?(Math.sign(bars5[i].c-bars5[i-1].c)===prev.dir?'✓':'✗'):'';
+  const head=!r||!r.dir?'<b>⚪ No clear read</b>':`<b class="${r.dir>0?'up':'dn'}">${r.dir>0?'🟢 NEXT 5 MIN: UP':'🔴 NEXT 5 MIN: DOWN'}</b> <span class="fprS">${'●'.repeat(r.str)}${'○'.repeat(5-r.str)} ${r.str}/5</span>`;
+  const why=r&&r.why.length?r.why.slice(0,3).map(w=>`<div>${w.w>0?'✓ ':w.w<0?'✓ ':'📍 '}${esc(w.t)}</div>`).join(''):'<div class="dim">The rules disagree or nothing stands out — most candles are like this.</div>';
+  const rate=st.n>=20?`Right <b>${st.p}%</b> of ${st.n} past reads${st.n4>=10?` · strong ones <b>${st.p4}%</b> (${st.n4})`:''}`:`Building its track record (${st.n} scored reads so far)`;
+  const rules=Object.entries(st.rules).filter(([,g])=>g.n>=10).sort((a,b)=>b[1].n-a[1].n).map(([c,g])=>`<div class="lbrow"><span>${FP_RNM[c[0]]||c} ${c.endsWith('+')?'▲':'▼'}</span><b>${Math.round(100*g.h/g.n)}% <small class="dim">(${g.n})</small></b></div>`).join('');
+  el.className='fprd'+(r&&r.dir&&r.str>=4?' blink '+(r.dir>0?'up':'dn'):'');el.hidden=false;
+  el.innerHTML=`${head}<div class="fprW">${why}</div><div class="fprF">${M.real?'':'⚠ estimated data, lower trust · '}candle closes in ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}${pres?` · last read ${pres}`:''}<br>${rate}</div>${rules?`<details><summary>Each rule's record</summary>${rules}</details>`:''}<div class="fprF dim">Information only — not a trade signal on its own.</div>`;
+  if(FP.rdMini)el.classList.add('mini');el.onclick=e=>{if(e.target.closest('details'))return;FP.rdMini=!FP.rdMini;el.classList.toggle('mini',FP.rdMini)};
+  if(free){el.style.left=free.x+'px';el.style.top=free.y+'px'}}
 function fpMode(on){FP.on=on;$('#fpBox').hidden=!on;$('#chFp').classList.toggle('on',on);store.set('pt.fpOn',on);if(on){if(!FP.loaded)fpLoad().then(fpDraw);fpDraw()}}
 /* v21.36 · 24/7 server recording (Bitcoin, Ethereum, Gold): the server listens to Delta's trade feed all day and night
    (feed/fp_<SYM> = last 12 h of 1-min footprint candles, feed/fpstats = 5-min log with what the next candle did).
@@ -3893,12 +3973,12 @@ function ofRender(){const b=$('#ofBody');if(!b||b.hidden)return;const n=OF.ix,F=
   if(!OF.F){b.innerHTML=tabs+`<div class="panel"><p class="note">Loading the OI flow from the server… (needs the server update with <b>oiflow</b> deployed; it records every 5 minutes on market days)</p></div>`;ofWire();return}
   if(!days.length){b.innerHTML=tabs+`<div class="panel"><p class="note">No ${n} OI readings yet. ${esc(OF.F.note||'')}</p></div>`;ofWire();return}
   if(!OF.day||!days.some(d=>d.d===OF.day))OF.day=days[days.length-1].d;const day=days.find(d=>d.d===OF.day);
-  const L=F.live,lastK=day.pts.length-1,rg=day.reg[lastK],rgTx=r=>r>0?'<b class="up">🟢 BULL</b>':r<0?'<b class="dn">🔴 BEAR</b>':'<b style="color:#ffc24d">🟡 CHOPPY</b>';
+  const ld=days[days.length-1],L=F.live,lastK=ld.pts.length-1,rg=ld.reg[lastK],rgTx=r=>r>0?'<b class="up">🟢 BULL</b>':r<0?'<b class="dn">🔴 BEAR</b>':'<b style="color:#ffc24d">🟡 CHOPPY</b>';
   const sim=ofSim(n,cfg.trail,cfg.lots),o=sim.open,lastEv=(OF.E[n]||[]).slice(-1)[0];
-  const live=`<div class="panel"><div class="crrow"><span>Now (${esc(day.d)} ${day.pts[lastK]?hmTx(day.pts[lastK][0]):''})</span><span>${rgTx(rg)} · Diff ${day.pts[lastK][1].toLocaleString('en-IN')}K · spot ${day.pts[lastK][2].toLocaleString('en-IN')}</span></div>
+  const live=`<div class="panel"><div class="crrow"><span>Now (${esc(ld.d)} ${ld.pts[lastK]?hmTx(ld.pts[lastK][0]):''})</span><span>${rgTx(rg)} · Diff ${ld.pts[lastK][1].toLocaleString('en-IN')}K · spot ${ld.pts[lastK][2].toLocaleString('en-IN')}</span></div>
     ${lastEv?`<div class="crrow"><span>Last signal</span><span>${lastEv.side>0?'🟢 BULL':'🔴 BEAR'} ${esc(lastEv.d)} ${hmTx(lastEv.m)} → sell <b>${n} ${lastEv.k} ${lastEv.type}</b> (${esc(lastEv.exp||'—')})</span></div>`:''}
     <div class="crrow"><span>Paper position (your settings)</span><span>${o?`<b>SHORT ${n} ${o.k} ${o.type}</b> × ${cfg.lots} lot · sold ₹${o.entry} · now ₹${o.last} · lowest ₹${o.best} · stop ₹${cfg.trail>0?(+o.stop).toFixed(1):'—'} · <b class="${o.mtm>=0?'up':'dn'}">${o.mtm>=0?'+':'−'}₹${Math.abs(o.mtm).toLocaleString('en-IN')}</b>`:'flat — waiting for the next 🟢 / 🔴 inside 10:00–3:05'}</span></div>
-    <p class="note" style="margin:6px 2px 0">Server reads every 5 min · line expiry ${esc(day.exp||'—')} · options sold from ${esc(day.texp||'—')}${/error/i.test(OF.F.note||'')?' · ⚠ '+esc(OF.F.note):''}</p></div>`;
+    <p class="note" style="margin:6px 2px 0">Server reads every 5 min · line expiry ${esc(ld.exp||'—')} · options sold from ${esc(ld.texp||'—')}${/error/i.test(OF.F.note||'')?' · ⚠ '+esc(OF.F.note):''}</p></div>`;
   const dsel=`<div class="seg gzt" style="flex-wrap:wrap">${days.slice(-10).map(d=>`<button class="${d.d===OF.day?'on':''}" data-ofd="${d.d}">${d.d.slice(8,10)}/${d.d.slice(5,7)}</button>`).join('')}</div>`;
   const set=`<details class="panel"${OF.setOpen?' open':''} data-ofset><summary>⚙ Strategy settings · ${n}: trail ₹${cfg.trail} · ${cfg.lots} lot</summary>
     <div class="jrg"><label>Lots<input id="ofLots" type="number" min="1" value="${cfg.lots}"></label><label>Trailing stop ₹ on premium (0 = off)<input id="ofTrail" type="number" min="0" step="5" value="${cfg.trail}"></label></div>
