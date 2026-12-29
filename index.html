@@ -1333,7 +1333,7 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.40</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.41</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1418,7 +1418,7 @@ body:not(.locked) .login{display:none}
     <section class="view" id="v-opt" hidden>
       <div class="ohead">
         <div class="h2"><h2>Options &amp; OI</h2></div>
-        <div class="seg" id="oMode"><button data-m="chain" class="on">Chain</button><button data-m="jp">🎰 Jackpot</button><button data-m="ec">⏱ Expiry close</button><button data-m="os">🕐 Sessions</button><button data-m="gz">🔥 2 PM pressure</button></div>
+        <div class="seg" id="oMode"><button data-m="chain" class="on">Chain</button><button data-m="jp">🎰 Jackpot</button><button data-m="ec">⏱ Expiry close</button><button data-m="os">🕐 Sessions</button><button data-m="of">📈 OI Flow</button><button data-m="gz">🔥 2 PM pressure</button></div>
         <select id="oIdx" aria-label="Index"></select>
         <select id="oExp" aria-label="Expiry"></select>
         <span class="label" id="oUpd"></span>
@@ -1429,6 +1429,7 @@ body:not(.locked) .login{display:none}
       <div id="ecBody" hidden></div>
       <div id="gzBody" hidden></div>
       <div id="osBody" hidden></div>
+      <div id="ofBody" hidden></div>
     </section>
 
     <!-- LOG -->
@@ -1475,7 +1476,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.40 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.41 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div class="panel set">
@@ -3532,7 +3533,7 @@ $('#chFloat').onclick=()=>{const it=chartInst();if(!it)return;openFloat(it.def.i
 
 /* ---------- options & OI ---------- */
 let optInit=false;
-function initOpt(silent){if(!optInit){optInit=true;$('#oCalc').onclick=()=>openCalc();$('#oMode').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;if(b.dataset.m==='os'){gzMode(false);ecMode(false);jpMode(false);osMode(true);return}osMode(false);if(b.dataset.m==='gz'){jpMode(false);ecMode(false);gzMode(true)}else if(b.dataset.m==='ec'){gzMode(false);jpMode(false);ecMode(true)}else{gzMode(false);ecMode(false);jpMode(b.dataset.m==='jp')}};if(JP.on)setTimeout(()=>jpMode(true),0);$('#oIdx').innerHTML=OPT_IDX.map((o,i)=>`<option value="${i}">${o.n}</option>`).join('');
+function initOpt(silent){if(!optInit){optInit=true;$('#oCalc').onclick=()=>openCalc();$('#oMode').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;if(b.dataset.m==='of'){gzMode(false);ecMode(false);jpMode(false);osMode(false);ofMode(true);return}ofMode(false);if(b.dataset.m==='os'){gzMode(false);ecMode(false);jpMode(false);osMode(true);return}osMode(false);if(b.dataset.m==='gz'){jpMode(false);ecMode(false);gzMode(true)}else if(b.dataset.m==='ec'){gzMode(false);jpMode(false);ecMode(true)}else{gzMode(false);ecMode(false);jpMode(b.dataset.m==='jp')}};if(JP.on)setTimeout(()=>jpMode(true),0);$('#oIdx').innerHTML=OPT_IDX.map((o,i)=>`<option value="${i}">${o.n}</option>`).join('');
   $('#oIdx').onchange=e=>{S.opt.idx=+e.target.value;S.opt.exp=null;S.opt.exps=[];S.opt.an=null;loadExp()};$('#oExp').onchange=e=>{S.opt.exp=e.target.value;loadChain()}}
   if(!CFG.token){$('#oBody').innerHTML=`<div class="empty">The option chain and OI need today's Upstox access token.<br><br><button class="btn pri" onclick="show('set')">Add token in Settings</button></div>`;$('#oExp').innerHTML='';return}
   if(!S.opt.exps.length)loadExp();else renderOpt()}
@@ -3837,9 +3838,103 @@ function ogPressure(){const n=GZ.ix,sec=gzSec(),P=GZ.pick[n]&&GZ.pick[n].day===e
   return ogHdr('<b>2 PM pressure</b> — big option sellers sometimes rush to exit between 2:50 and 3:10 pm. From 2:00 pm the app watches where they are trapped and makes one paper pick at 2:50.',now,cls,rec)}
 /* 🕐 DAY SESSIONS · OI read (server feed/oisess): 4 sessions a day, a lean for the next session, and a BTST / STBT lean after 3:20 pm.
    Paper / information only: every lean is checked later and the record is shown. */
+/* ---------- 📈 OI FLOW (v21.41) — server feed/oiflow + feed/oifev_<INDEX> (oiflow.js). Paper / information only. ----------
+   Chart: Diff (K) = put OI − call OI (±15 strikes, nearest weekly expiry) every 5 min, coloured 🟢 BULL / 🔴 BEAR / 🟡 CHOPPY (no look-ahead,
+   a colour needs 2 readings in a row). Strategy (your rules): BULL → sell 1 lot PE ~100 pts below spot, BEAR → sell CE ~100 pts above, next week's
+   expiry; CHOPPY → hold; exit on the opposite colour (and take the new side) or when the TRAILING STOP on premium is hit (premium rises
+   'trail ₹' above its lowest since entry). New entries and colour exits only 10:00 – 3:05 pm; the trailing stop works all market hours; a trade is
+   closed at 3:05 pm on its option's expiry day. Fills at the 5-minute close ± slippage (₹0.5 NIFTY / ₹1 SENSEX a side) and charges deducted. */
+const OF={on:false,ix:store.get('pt.ofIx','NIFTY'),day:null,F:null,E:{},at:0,ch:null,bt:null,set:store.get('pt.ofSet',{})};
+const OF_DEF={NIFTY:{trail:30,lots:1},SENSEX:{trail:80,lots:1}},OF_SLIP={NIFTY:0.5,SENSEX:1};
+const ofCfg=n=>({...OF_DEF[n],...(OF.set[n]||{})});
+function ofMode(on){OF.on=on;$('#ofBody').hidden=!on;if(!on)return;document.querySelectorAll('#oMode button').forEach(b=>b.classList.toggle('on',b.dataset.m==='of'));
+  for(const id of ['#oBody','#jpBody','#ecBody','#gzBody','#osBody','#oIdx','#oExp','#oCalc'])$(id).hidden=true;$('#oUpd').textContent='';ofRender();ofLoad(true)}
+async function ofLoad(force){if(!force&&Date.now()-OF.at<120000)return;OF.at=Date.now();try{const f=await fpFeed('oiflow');if(f)OF.F=f;const e=await fpFeed('oifev_'+OF.ix);if(e)OF.E[OF.ix]=e.ev||[]}catch(x){}OF.bt=null;ofRender()}
+setInterval(()=>{if(OF.on&&S.view==='opt'&&!document.hidden)ofLoad()},30000);
+const ofDayT=(d,m)=>Date.parse(d+'T00:00:00+05:30')/1000+m*60;
+// replay the strategy over the recorded days with one trailing-stop value (₹ on premium; 0 = no trailing stop)
+function ofSim(n,trail,lots){const F=OF.F&&OF.F[n],E=OF.E[n]||[];if(!F||!F.days)return {trades:[],open:null};const lot=F.lot||(n==='SENSEX'?20:65),q=lots*lot,slip=OF_SLIP[n],W=(OF.F.win||[600,905]);
+  const evAt=new Map(E.map(e=>[e.d+'|'+e.m,e])),barMap=new Map();const bar=(e,t)=>{let m=barMap.get(e.id);if(!m){m=new Map(e.bars.map(b=>[b[0],b]));barMap.set(e.id,m)}return m.get(t)};
+  const trades=[];let pos=null,pend=null;
+  const close=(t,px,why,d,m)=>{const ex=px+slip,pnl=(pos.entry-ex)*q-jrChg('CE',ex*q,pos.entry*q);trades.push({...pos,exitT:t,exitD:d,exitM:m,exit:+ex.toFixed(2),why,pnl:Math.round(pnl)});pos=null};
+  for(const day of F.days){const P=day.pts;
+    for(let k=0;k<P.length;k++){const m=P[k][0],rg=day.reg[k],t=ofDayT(day.d,m),inW=m>=W[0]&&m<=W[1];
+      if(pos){const b=bar(pos.ev,t);
+        if(b&&trail>0){if(b[2]>=pos.stop){close(t,Math.max(pos.stop,b[1]),'trail',day.d,m)}else{pos.best=Math.min(pos.best,b[3]);pos.stop=pos.best+trail}}
+        if(pos&&b){pos.last=b[4];pos.lastT=t}
+        if(pos&&pos.ev.exp===day.d&&m>=W[1]&&b)close(t,b[4],'expiry',day.d,m);
+        if(pos&&inW&&rg===-pos.side&&b)close(t,b[4],'flip',day.d,m)}
+      const ev=evAt.get(day.d+'|'+m);if(ev)pend=ev;
+      if(pend&&rg!==pend.side&&rg!==0)pend=null;
+      if(!pos&&pend&&inW&&rg===pend.side&&pend.key&&!(pend.exp===day.d&&m>=W[1])){const b=bar(pend,t);if(b){const en=b[4]-slip;if(en>0){pos={ev:pend,side:pend.side,d:day.d,m,entryT:t,entry:+en.toFixed(2),best:b[4],stop:b[4]+trail,last:b[4],lastT:t,k:pend.k,type:pend.type,exp:pend.exp}}pend=null}}}}
+  let open=null;if(pos){const ex=pos.last+slip;open={...pos,mtm:Math.round((pos.entry-ex)*q-jrChg('CE',ex*q,pos.entry*q))}}
+  return {trades,open,q,lot}}
+function ofStats(r){const T=r.trades,n=T.length,w=T.filter(x=>x.pnl>0).length,net=T.reduce((a,x)=>a+x.pnl,0);let peak=0,cum=0,dd=0;for(const x of T){cum+=x.pnl;peak=Math.max(peak,cum);dd=Math.min(dd,cum-peak)}
+  const why={};for(const x of T)why[x.why]=(why[x.why]||0)+1;return {n,w,net,avg:n?net/n:0,dd,best:n?Math.max(...T.map(x=>x.pnl)):0,worst:n?Math.min(...T.map(x=>x.pnl)):0,why}}
+function ofDraw(day){const el=$('#ofChart');if(!el)return;const css=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  if(!OF.ch||!el.contains(OF.ch.el)){if(OF.ch)try{OF.ch.c.remove()}catch(e){}
+    const c=LightweightCharts.createChart(el,{autoSize:true,layout:{background:{type:'solid',color:'transparent'},textColor:css('--dim'),fontSize:10,fontFamily:'"Source Serif 4", Georgia, serif'},
+      grid:{vertLines:{visible:false},horzLines:{color:'rgba(110,150,255,.07)'}},rightPriceScale:{borderVisible:false,scaleMargins:{top:.1,bottom:.1}},leftPriceScale:{visible:true,borderVisible:false,scaleMargins:{top:.1,bottom:.1}},
+      timeScale:{borderVisible:false,timeVisible:true,secondsVisible:false},crosshair:{mode:0}});
+    const zone=c.addHistogramSeries({priceScaleId:'zone',priceLineVisible:false,lastValueVisible:false,base:0});c.priceScale('zone').applyOptions({scaleMargins:{top:0,bottom:0},visible:false});
+    const spot=c.addLineSeries({priceScaleId:'left',color:'rgba(160,175,220,.45)',lineWidth:1,priceLineVisible:false,lastValueVisible:true,crosshairMarkerVisible:false,title:'spot'});
+    const line=c.addLineSeries({lineWidth:3,priceLineVisible:true,lastValueVisible:true,title:'Diff (K)'});
+    OF.ch={c,el:el.firstChild,zone,spot,line}}
+  const {zone,spot,line,c}=OF.ch,col=r=>r>0?'#22e39a':r<0?'#ff4d6d':'#ffc24d',zc=r=>r>0?'rgba(34,227,154,.10)':r<0?'rgba(255,77,109,.10)':'rgba(255,194,77,.07)';
+  if(!day||!day.pts.length){line.setData([]);spot.setData([]);zone.setData([]);return}
+  const T=p=>ofDayT(day.d,p[0])+IST;
+  line.setData(day.pts.map((p,k)=>({time:T(p),value:p[1],color:col(day.reg[k])})));spot.setData(day.pts.map(p=>({time:T(p),value:p[2]})));
+  zone.setData(day.pts.map((p,k)=>({time:T(p),value:1,color:zc(day.reg[k])})));
+  const ev=(OF.E[OF.ix]||[]).filter(e=>e.d===day.d);
+  line.setMarkers(ev.map(e=>({time:ofDayT(e.d,e.m)+IST,position:e.side>0?'belowBar':'aboveBar',color:e.side>0?'#22e39a':'#ff4d6d',shape:e.side>0?'arrowUp':'arrowDown',text:`${e.side>0?'BULL':'BEAR'} · sell ${e.k} ${e.type}`})));
+  c.timeScale().fitContent()}
+function ofRender(){const b=$('#ofBody');if(!b||b.hidden)return;const n=OF.ix,F=OF.F&&OF.F[n],cfg=ofCfg(n),days=(F&&F.days)||[];
+  const tabs=`<div class="seg gzt">${['NIFTY','SENSEX'].map(x=>`<button class="${x===n?'on':''}" data-ofi="${x}">${x}</button>`).join('')}</div>`;
+  if(!OF.F){b.innerHTML=tabs+`<div class="panel"><p class="note">Loading the OI flow from the server… (needs the server update with <b>oiflow</b> deployed; it records every 5 minutes on market days)</p></div>`;ofWire();return}
+  if(!days.length){b.innerHTML=tabs+`<div class="panel"><p class="note">No ${n} OI readings yet. ${esc(OF.F.note||'')}</p></div>`;ofWire();return}
+  if(!OF.day||!days.some(d=>d.d===OF.day))OF.day=days[days.length-1].d;const day=days.find(d=>d.d===OF.day);
+  const L=F.live,lastK=day.pts.length-1,rg=day.reg[lastK],rgTx=r=>r>0?'<b class="up">🟢 BULL</b>':r<0?'<b class="dn">🔴 BEAR</b>':'<b style="color:#ffc24d">🟡 CHOPPY</b>';
+  const sim=ofSim(n,cfg.trail,cfg.lots),o=sim.open,lastEv=(OF.E[n]||[]).slice(-1)[0];
+  const live=`<div class="panel"><div class="crrow"><span>Now (${esc(day.d)} ${day.pts[lastK]?hmTx(day.pts[lastK][0]):''})</span><span>${rgTx(rg)} · Diff ${day.pts[lastK][1].toLocaleString('en-IN')}K · spot ${day.pts[lastK][2].toLocaleString('en-IN')}</span></div>
+    ${lastEv?`<div class="crrow"><span>Last signal</span><span>${lastEv.side>0?'🟢 BULL':'🔴 BEAR'} ${esc(lastEv.d)} ${hmTx(lastEv.m)} → sell <b>${n} ${lastEv.k} ${lastEv.type}</b> (${esc(lastEv.exp||'—')})</span></div>`:''}
+    <div class="crrow"><span>Paper position (your settings)</span><span>${o?`<b>SHORT ${n} ${o.k} ${o.type}</b> × ${cfg.lots} lot · sold ₹${o.entry} · now ₹${o.last} · lowest ₹${o.best} · stop ₹${cfg.trail>0?(+o.stop).toFixed(1):'—'} · <b class="${o.mtm>=0?'up':'dn'}">${o.mtm>=0?'+':'−'}₹${Math.abs(o.mtm).toLocaleString('en-IN')}</b>`:'flat — waiting for the next 🟢 / 🔴 inside 10:00–3:05'}</span></div>
+    <p class="note" style="margin:6px 2px 0">Server reads every 5 min · line expiry ${esc(day.exp||'—')} · options sold from ${esc(day.texp||'—')}${/error/i.test(OF.F.note||'')?' · ⚠ '+esc(OF.F.note):''}</p></div>`;
+  const dsel=`<div class="seg gzt" style="flex-wrap:wrap">${days.slice(-10).map(d=>`<button class="${d.d===OF.day?'on':''}" data-ofd="${d.d}">${d.d.slice(8,10)}/${d.d.slice(5,7)}</button>`).join('')}</div>`;
+  const set=`<details class="panel"${OF.setOpen?' open':''} data-ofset><summary>⚙ Strategy settings · ${n}: trail ₹${cfg.trail} · ${cfg.lots} lot</summary>
+    <div class="jrg"><label>Lots<input id="ofLots" type="number" min="1" value="${cfg.lots}"></label><label>Trailing stop ₹ on premium (0 = off)<input id="ofTrail" type="number" min="0" step="5" value="${cfg.trail}"></label></div>
+    <button class="btn ghost" id="ofSave">Save</button>
+    <p class="note">🟢 BULL → sell PE ~100 pts below spot · 🔴 BEAR → sell CE ~100 pts above · next week's expiry · 🟡 hold · exit on the opposite colour (and take the new side) or when the premium rises <b>trail ₹</b> above its lowest since you sold. New trades and colour exits only 10:00 am – 3:05 pm; the trailing stop works all market hours; closed at 3:05 pm on the option's expiry day.<br>⚠ Naked option selling: unlimited risk on gap days, margin about ₹1.2–1.6 lakh per NIFTY lot (check your broker). Paper only.</p></details>`;
+  const bt=OF.bt?ofBtHTML(n):`<div class="panel"><button class="btn" id="ofBt">🧪 Run backtest on ${days.length} recorded day${days.length>1?'s':''}</button><p class="note">Replays the strategy exactly as above on every recorded 5-minute reading and real option premium. Free data has no intraday OI for expired weeks, so the history starts from the server's first days and grows daily.</p></div>`;
+  b.innerHTML=tabs+live+dsel+`<div class="panel" style="padding:6px"><div class="label" style="margin:2px 6px">Diff (K) = put OI − call OI · ${n} · ${esc(day.d)} <span class="dim">(right scale; spot on the left)</span></div><div id="ofChart" style="height:320px"></div></div>`+set+bt;
+  if(OF.ch){try{OF.ch.c.remove()}catch(e){}OF.ch=null}ofDraw(day);ofWire()}
+const hmTx=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
+function ofBtHTML(n){const R=OF.bt,cfg=ofCfg(n),s=ofStats(R.main),F=OF.F[n],days=F.days.length,rs=v=>(v>=0?'+':'−')+'₹'+Math.abs(Math.round(v)).toLocaleString('en-IN');
+  const sweep=R.sweep.map(x=>`<tr><td><b>${x.trail?'₹'+x.trail:'off'}</b>${x.trail===cfg.trail?' ◀ yours':''}</td><td class="t">${x.s.n}</td><td class="t">${x.s.n?Math.round(100*x.s.w/x.s.n)+'%':'—'}</td><td class="t" style="color:var(${x.s.net>=0?'--sbuy':'--ssell'})">${rs(x.s.net)}</td><td class="t">${rs(x.s.dd)}</td></tr>`).join('');
+  const rows=R.main.trades.slice().reverse().slice(0,60).map(x=>`<tr><td>${x.d.slice(8,10)}/${x.d.slice(5,7)} ${hmTx(x.m)}</td><td>${x.side>0?'🟢':'🔴'} ${x.k} ${x.type}</td><td class="t">₹${x.entry} → ₹${x.exit}</td><td>${{trail:'trail stop',flip:'opposite colour',expiry:'expiry day'}[x.why]||x.why} ${x.exitD!==x.d?'('+x.exitD.slice(8,10)+'/'+x.exitD.slice(5,7)+')':''}</td><td class="t" style="color:var(${x.pnl>=0?'--sbuy':'--ssell'})">${rs(x.pnl)}</td></tr>`).join('');
+  return `<div class="panel"><div class="label" style="margin:2px 4px 8px">🧪 Backtest · ${n} · ${days} day${days>1?'s':''} · ${cfg.lots} lot · trail ₹${cfg.trail}</div>
+   <div class="pap-m"><span>Trades <b>${s.n}</b></span><span>Win rate <b>${s.n?Math.round(100*s.w/s.n)+'%':'—'}</b></span><span>Net after charges <b style="color:var(${s.net>=0?'--sbuy':'--ssell'})">${rs(s.net)}</b></span><span>Avg / trade <b>${rs(s.avg)}</b></span><span>Worst drawdown <b>${rs(s.dd)}</b></span><span>Best / worst <b>${rs(s.best)} / ${rs(s.worst)}</b></span></div>
+   <canvas id="ofEq" height="90" style="width:100%;margin-top:8px"></canvas>
+   <div class="label" style="margin:10px 4px 4px">Same rules, other trailing stops</div><div class="oiwrap"><table class="wtab"><thead><tr><th>Trail</th><th>Trades</th><th>Win</th><th>Net</th><th>Drawdown</th></tr></thead><tbody>${sweep}</tbody></table></div>
+   <p class="note">Picking the best row on so few days is curve-fitting; trust a setting only once it stays good as more days are added.</p>
+   <div class="label" style="margin:10px 4px 4px">Trades (newest first)</div><div class="oiwrap"><table class="wtab"><thead><tr><th>When</th><th>Sold</th><th>Premium</th><th>Exit</th><th>₹</th></tr></thead><tbody>${rows||'<tr><td colspan="5">No trades yet</td></tr>'}</tbody></table></div>
+   ${R.main.open?`<p class="note">Open now: SHORT ${R.main.open.k} ${R.main.open.type} · ${rs(R.main.open.mtm)} (not counted above)</p>`:''}
+   <p class="note">Fills at 5-minute closes, ₹${OF_SLIP[n]} slippage a side, charges deducted (brokerage, STT, exchange, GST, stamp). Margin and gap risk not shown. Paper only.</p>
+   <button class="btn ghost" id="ofBtX">Close backtest</button></div>`}
+function ofEq(){const cv=$('#ofEq');if(!cv||!OF.bt)return;const T=OF.bt.main.trades,W=cv.clientWidth,H=90,dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);
+  if(!T.length)return;let c=0;const ys=[0,...T.map(t=>c+=t.pnl)],mn=Math.min(...ys),mx=Math.max(...ys),sy=v=>H-6-(v-mn)/((mx-mn)||1)*(H-12);
+  x.strokeStyle='rgba(160,175,220,.35)';x.beginPath();x.moveTo(0,sy(0));x.lineTo(W,sy(0));x.stroke();x.strokeStyle=ys[ys.length-1]>=0?'#22e39a':'#ff4d6d';x.lineWidth=2;x.beginPath();
+  ys.forEach((v,i)=>{const px=i/(ys.length-1||1)*W;i?x.lineTo(px,sy(v)):x.moveTo(px,sy(v))});x.stroke()}
+function ofWire(){const b=$('#ofBody');
+  b.querySelectorAll('[data-ofi]').forEach(x=>x.onclick=()=>{OF.ix=x.dataset.ofi;store.set('pt.ofIx',OF.ix);OF.day=null;OF.bt=null;ofRender();ofLoad(true)});
+  b.querySelectorAll('[data-ofd]').forEach(x=>x.onclick=()=>{OF.day=x.dataset.ofd;ofRender()});
+  const d=b.querySelector('[data-ofset]');if(d)d.ontoggle=()=>{OF.setOpen=d.open};
+  const sv=$('#ofSave');if(sv)sv.onclick=()=>{const n=OF.ix;OF.set[n]={lots:Math.max(1,Math.round(+$('#ofLots').value||1)),trail:Math.max(0,+$('#ofTrail').value||0)};store.set('pt.ofSet',OF.set);OF.bt=null;ofRender()};
+  const bt=$('#ofBt');if(bt)bt.onclick=()=>{const n=OF.ix,cfg=ofCfg(n),base=n==='SENSEX'?[40,60,80,120,160,0]:[15,20,30,40,60,0];if(!base.includes(cfg.trail))base.unshift(cfg.trail);
+    OF.bt={main:ofSim(n,cfg.trail,cfg.lots),sweep:base.map(t=>({trail:t,s:ofStats(ofSim(n,t,cfg.lots))}))};ofRender()};
+  const bx=$('#ofBtX');if(bx)bx.onclick=()=>{OF.bt=null;ofRender()};ofEq()}
 const OS={on:false,ix:store.get('pt.osIx','NIFTY')};
 function osMode(on){OS.on=on;$('#osBody').hidden=!on;if(!on)return;document.querySelectorAll('#oMode button').forEach(b=>b.classList.toggle('on',b.dataset.m==='os'));
-  for(const id of ['#oBody','#jpBody','#ecBody','#gzBody','#oIdx','#oExp','#oCalc'])$(id).hidden=true;$('#oUpd').textContent='';osRender()}
+  for(const id of ['#oBody','#jpBody','#ecBody','#gzBody','#ofBody','#oIdx','#oExp','#oCalc'])$(id).hidden=true;$('#oUpd').textContent='';osRender()}
 function osRender(){const b=$('#osBody');if(!b||b.hidden)return;const F=(window.FEED||{}).oisess,n=OS.ix,today=ymdIST(Date.now()),sec=ecSec(),hm=Math.floor(sec/60);
   const tabs=`<div class="seg gzt">${['NIFTY','SENSEX'].map(x=>`<button class="${x===n?'on':''}" data-osi="${x}">${x}</button>`).join('')}</div>`;
   const days=(F&&F.days)||[],rec=days.find(d=>d.d===today),R=rec&&rec[n],lk=v=>{const a=Math.abs(v);return (v<0?'−':'+')+(a>=1e5?(a/1e5).toFixed(1)+'L':a>=1e3?(a/1e3).toFixed(0)+'k':Math.round(a))};
@@ -6376,6 +6471,7 @@ const ADM_ROWS=[
  ['Other server strategies','swing','Swing desk + BTC SWING','keep','slow (4-hour); BTC SELL 10 Nov +6.4R'],
  ['Other server strategies','expclose','Expiry close recorder','keep','builds the history for the Expiry close panel'],
  ['Other server strategies','fprec','Footprint recorder 24/7 (Bitcoin, Ethereum, Gold)','keep','new · feeds the order-flow tags · ≈ ₹900 a month server cost'],
+ ['Other server strategies','oiflow','📈 OI Flow (NIFTY / SENSEX put−call OI line, signals, option premiums)','keep','new · own function every 5 min on market days'],
  ['Other server strategies','catalyst','₿ BTC Catalyst Radar (Fed, SEC filings, stablecoins, sovereign, bank panic, squeeze)','keep','new · alerts on rare big Bitcoin events · tiny server cost'],
  ['5-minute signals','sig.crypto','Bitcoin','off','159 trades · −0.62R a trade after fees'],
  ['5-minute signals','sig.gold','Gold · XAUT','off','132 trades · −0.32R'],
