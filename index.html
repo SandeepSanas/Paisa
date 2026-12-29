@@ -1337,7 +1337,7 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.42</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.43</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1480,7 +1480,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.42 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.43 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div class="panel set">
@@ -2944,9 +2944,12 @@ function fpDraw(){const box=$('#fpBox');if(!box||box.hidden||!FP.on)return;const
   const cy0=H-cvdH+4,cy1=H-4,cmin=Math.min(...cvv),cmax=Math.max(...cvv),cyy=v=>cmax===cmin?(cy0+cy1)/2:cy1-(v-cmin)/(cmax-cmin)*(cy1-cy0);
   g.strokeStyle='rgba(255,255,255,.1)';g.strokeRect(0.5,cy0-2,nCol*colW-1,cvdH-4);g.strokeStyle=cvv[cvv.length-1]>=cvv[0]?'#00e676':'#ff5252';g.lineWidth=2;g.beginPath();cvv.forEach((v,i)=>{const xx=i*colW+colW/2;i?g.lineTo(xx,cyy(v)):g.moveTo(xx,cyy(v))});g.stroke();g.lineWidth=1;
   g.fillStyle='#9aa3b8';g.textAlign='left';g.fillText('CVD (running delta)',6,cy0+8);
-  try{const bw=Math.min(300,nCol*colW-12),bh=150,yb=H-foot-cvdH-bh-4,cand=[{x:6,y:top},{x:nCol*colW-bw-6,y:top},{x:6,y:yb},{x:nCol*colW-bw-6,y:yb}];
-    const ov=c=>occ.reduce((a,o)=>a+Math.max(0,Math.min(o.x1,c.x+bw)-Math.max(o.x0,c.x))*Math.max(0,Math.min(o.y1,c.y+bh)-Math.max(o.y0,c.y)),0),free=cand.map(c=>[ov(c),c]).sort((a,b)=>a[0]-b[0])[0][1];const b5=fpBars(id,5);
-    fpRdBox(id,M,b5,d.bk,{x:free.x+cv.offsetLeft,y:free.y+cv.offsetTop});$('#fpRd').style.maxWidth=bw+'px'}catch(e){console.error('fpRd',e)}
+  try{const bw=Math.min(300,nCol*colW-12),plotB=H-foot-cvdH-4;$('#fpRd').style.maxWidth=bw+'px';
+    const place=(el,user)=>{const fit=()=>{const w=el.offsetWidth||bw,h=el.offsetHeight||60,cand=[{x:6,y:top},{x:nCol*colW-w-6,y:top},{x:6,y:plotB-h},{x:nCol*colW-w-6,y:plotB-h}];
+        const ov=c=>occ.reduce((a,o)=>a+Math.max(0,Math.min(o.x1,c.x+w)-Math.max(o.x0,c.x))*Math.max(0,Math.min(o.y1,c.y+h)-Math.max(o.y0,c.y)),0);return cand.map(c=>[ov(c),c]).sort((a,b)=>a[0]-b[0])[0]};
+      let [o,c]=fit();if(o>0.15*(el.offsetWidth*el.offsetHeight)&&FP.rdMini===undefined&&!el.classList.contains('mini')){el.classList.add('mini');[o,c]=fit()}
+      el.style.left=Math.max(0,c.x)+cv.offsetLeft+'px';el.style.top=Math.max(0,c.y)+cv.offsetTop+'px'};
+    fpRdBox(id,M,fpBars(id,5),d.bk,place)}catch(e){console.error('fpRd',e)}
   // header info + stats
   const lb=bars[bars.length-1],ld=lb.b-lb.s,lv=lb.b+lb.s,st=fpStats(id).filter(x=>x[1]);
   info.innerHTML=`<b>${M.n}</b> · ${M.real?'<span class="fpReal">REAL trades (Delta)</span>':'<span class="fpEst">ESTIMATED from Upstox quotes</span>'} · current ${FP.tf}-min candle: <b class="${ld>=0?'up':'dn'}">Δ ${ld>=0?'+':''}${fpK(ld)}</b> (${lv?Math.round(100*lb.b/lv):0}% buying) · each cell = <span class="dn">sell</span> × <span class="up">buy</span> at that price · bold = 3× imbalance · yellow box = most traded price (POC)`
@@ -3006,24 +3009,25 @@ function fpRead(bars, i, bk, roundStep) {
   return { dir, str: dir ? Math.max(1, str) : 0, S: Math.round(S * 100) / 100, why: R.sort((a, x) => Math.abs(x.w) - Math.abs(a.w)), codes: R.filter(r => r.w).map(r => r.c + (r.w > 0 ? '+' : '-')) };
 }
 
-/* v21.42 · 🔮 FOOTPRINT READ box — the 6 order-flow rules + location (fpRead) on the running 5-min candle = lean for the next 5 minutes.
+/* v21.43 · 🔮 FOOTPRINT READ box — the 6 order-flow rules + location (fpRead) on the running 5-min candle = lean for the next 5 minutes.
    Blinks only when strong (4–5 of 5). Its real hit rate comes from the 24/7 server log (BTC / ETH / Gold) or this device's log (NIFTY / SENSEX FUT). */
 const FP_ROUND={'d:BTCUSD':500,'d:ETHUSD':10,'d:XAUTUSD':10,'u:FUT|NIFTY':100,'u:FUT|SENSEX':500};
 function fpRdStats(id){const a=fpLog(id).st.filter(x=>x.nx!=null&&x.rd!==undefined),r=a.filter(x=>x.rd),s4=r.filter(x=>x.rs>=4),hit=L=>L.length?Math.round(100*L.filter(x=>x.nx===x.rd).length/L.length):null;
   const rules={};for(const x of a)for(const c of (x.rc||[])){const g=rules[c]||(rules[c]={n:0,h:0});g.n++;if(x.nx===(c.endsWith('+')?1:-1))g.h++}
   return {n:r.length,p:hit(r),n4:s4.length,p4:hit(s4),all:a.length,rules}}
 const FP_RNM={A:'Absorption',P:'POC position',T:'Trapped traders',X:'Thin extreme',I:'Stacked imbalances',E:'Effort vs result'};
-function fpRdBox(id,M,bars5,bk,free){const el=$('#fpRd');if(!el)return;if(!bars5||bars5.length<3){el.hidden=true;return}
-  const i=bars5.length-1,r=fpRead(bars5,i,bk,FP_ROUND[id]),st=fpRdStats(id),left=Math.max(0,Math.floor(300-(nowSec()-bars5[i].t)));
+function fpRdBox(id,M,bars5,bk,place){const el=$('#fpRd');if(!el)return;if(!bars5||bars5.length<3){el.hidden=true;return}
+  const i=bars5.length-1,el5=nowSec()-bars5[i].t,cl=bars5.slice(Math.max(0,i-10),i),avgV=cl.reduce((a,x)=>a+x.b+x.s,0)/Math.max(1,cl.length),curV=bars5[i].b+bars5[i].s,forming=el5<180||curV<0.4*avgV,
+  r=forming?null:fpRead(bars5,i,bk,FP_ROUND[id]),st=fpRdStats(id),left=Math.max(0,Math.floor(300-(nowSec()-bars5[i].t)));
   const prev=fpRead(bars5,i-1,bk,FP_ROUND[id]),pres=prev&&prev.dir?(Math.sign(bars5[i].c-bars5[i-1].c)===prev.dir?'✓':'✗'):'';
-  const head=!r||!r.dir?'<b>⚪ No clear read</b>':`<b class="${r.dir>0?'up':'dn'}">${r.dir>0?'🟢 NEXT 5 MIN: UP':'🔴 NEXT 5 MIN: DOWN'}</b> <span class="fprS">${'●'.repeat(r.str)}${'○'.repeat(5-r.str)} ${r.str}/5</span>`;
-  const why=r&&r.why.length?r.why.slice(0,3).map(w=>`<div>${w.w>0?'✓ ':w.w<0?'✓ ':'📍 '}${esc(w.t)}</div>`).join(''):'<div class="dim">The rules disagree or nothing stands out — most candles are like this.</div>';
+  const waitS=Math.max(0,Math.floor(180-el5)),head=forming?`<b>⏳ Forming…</b> <span class="dim">${waitS>0?`read in ${Math.floor(waitS/60)}:${String(waitS%60).padStart(2,'0')}`:`waiting for more trades (${Math.round(100*curV/Math.max(1,avgV))}% of normal)`}</span>`:!r||!r.dir?'<b>⚪ No clear read</b>':`<b class="${r.dir>0?'up':'dn'}">${r.dir>0?'🟢 NEXT 5 MIN: UP':'🔴 NEXT 5 MIN: DOWN'}</b> <span class="fprS">${'●'.repeat(r.str)}${'○'.repeat(5-r.str)} ${r.str}/5</span>`;
+  const why=r&&r.why.length?r.why.slice(0,3).map(w=>`<div>${w.w>0?'<b class="up">▲</b> ':w.w<0?'<b class="dn">▼</b> ':'📍 '}${esc(w.t)}</div>`).join(''):forming?'<div class="dim">The first minutes of a candle are too thin to judge — the read appears in the last 2 minutes.</div>':'<div class="dim">The rules disagree or nothing stands out — most candles are like this.</div>';
   const rate=st.n>=20?`Right <b>${st.p}%</b> of ${st.n} past reads${st.n4>=10?` · strong ones <b>${st.p4}%</b> (${st.n4})`:''}`:`Building its track record (${st.n} scored reads so far)`;
   const rules=Object.entries(st.rules).filter(([,g])=>g.n>=10).sort((a,b)=>b[1].n-a[1].n).map(([c,g])=>`<div class="lbrow"><span>${FP_RNM[c[0]]||c} ${c.endsWith('+')?'▲':'▼'}</span><b>${Math.round(100*g.h/g.n)}% <small class="dim">(${g.n})</small></b></div>`).join('');
   el.className='fprd'+(r&&r.dir&&r.str>=4?' blink '+(r.dir>0?'up':'dn'):'');el.hidden=false;
   el.innerHTML=`${head}<div class="fprW">${why}</div><div class="fprF">${M.real?'':'⚠ estimated data, lower trust · '}candle closes in ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}${pres?` · last read ${pres}`:''}<br>${rate}</div>${rules?`<details><summary>Each rule's record</summary>${rules}</details>`:''}<div class="fprF dim">Information only — not a trade signal on its own.</div>`;
-  if(FP.rdMini)el.classList.add('mini');el.onclick=e=>{if(e.target.closest('details'))return;FP.rdMini=!FP.rdMini;el.classList.toggle('mini',FP.rdMini)};
-  if(free){el.style.left=free.x+'px';el.style.top=free.y+'px'}}
+  el.onclick=e=>{if(e.target.closest('details'))return;FP.rdMini=!el.classList.contains('mini');el.classList.toggle('mini',FP.rdMini);place&&place(el,true)};
+  el.classList.toggle('mini',FP.rdMini===true);if(place)place(el,false)}
 function fpMode(on){FP.on=on;$('#fpBox').hidden=!on;$('#chFp').classList.toggle('on',on);store.set('pt.fpOn',on);if(on){if(!FP.loaded)fpLoad().then(fpDraw);fpDraw()}}
 /* v21.36 · 24/7 server recording (Bitcoin, Ethereum, Gold): the server listens to Delta's trade feed all day and night
    (feed/fp_<SYM> = last 12 h of 1-min footprint candles, feed/fpstats = 5-min log with what the next candle did).
