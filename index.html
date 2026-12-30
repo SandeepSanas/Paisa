@@ -1337,7 +1337,7 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.43</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.44</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1480,7 +1480,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.43 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.44 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div class="panel set">
@@ -3955,6 +3955,13 @@ function ofSim(n,trail,lots){const F=OF.F&&OF.F[n],E=OF.E[n]||[];if(!F||!F.days)
   return {trades,open,q,lot}}
 function ofStats(r){const T=r.trades,n=T.length,w=T.filter(x=>x.pnl>0).length,net=T.reduce((a,x)=>a+x.pnl,0);let peak=0,cum=0,dd=0;for(const x of T){cum+=x.pnl;peak=Math.max(peak,cum);dd=Math.min(dd,cum-peak)}
   const why={};for(const x of T)why[x.why]=(why[x.why]||0)+1;return {n,w,net,avg:n?net/n:0,dd,best:n?Math.max(...T.map(x=>x.pnl)):0,worst:n?Math.min(...T.map(x=>x.pnl)):0,why}}
+/* v21.44 · what happened to each OI Flow signal in the paper strategy: taken (when, at what price), or not taken because a same-side trade was already running */
+function ofEvInfo(sim,e){const all=[...sim.trades,...(sim.open?[sim.open]:[])],tE=ofDayT(e.d,e.m),own=all.find(x=>x.ev&&x.ev.id===e.id);
+  if(own)return {k:'taken',x:own};const hold=all.find(x=>x.side===e.side&&x.entryT<=tE&&(x.exitT==null||x.exitT>tE));if(hold)return {k:'hold',x:hold};return {k:'skip'}}
+function ofEvTx(n,e,inf,html){const S=e.side>0?'🟢 BULL':'🔴 BEAR',b=t=>html?`<b>${t}</b>`:t,x=inf.x;
+  if(inf.k==='taken')return `${S} ${hmTx(e.m)} → ${b(`sold ${n} ${e.k} ${e.type}`)} at ${x.d===e.d&&x.m===e.m?hmTx(x.m):(x.d!==e.d?x.d.slice(8)+'/'+x.d.slice(5,7)+' ':'')+hmTx(x.m)} @ ₹${x.entry}${x.m!==e.m||x.d!==e.d?' (waited for the 10:00 window)':''}`;
+  if(inf.k==='hold')return `${S} ${hmTx(e.m)} again → already holding ${b(`${n} ${x.k} ${x.type}`)} (sold ${x.d.slice(8)}/${x.d.slice(5,7)} ${hmTx(x.m)} @ ₹${x.entry}) — no new trade`;
+  return `${S} ${hmTx(e.m)} → would sell ${b(`${n} ${e.k} ${e.type}`)} (${esc(e.exp||'—')}) — not taken yet (needs the colour to still hold inside 10:00–3:05)`}
 function ofDraw(day){const el=$('#ofChart');if(!el)return;const css=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
   if(!OF.ch||!el.contains(OF.ch.el)){if(OF.ch)try{OF.ch.c.remove()}catch(e){}
     const c=LightweightCharts.createChart(el,{autoSize:true,layout:{background:{type:'solid',color:'transparent'},textColor:css('--dim'),fontSize:10,fontFamily:'"Source Serif 4", Georgia, serif'},
@@ -3970,7 +3977,12 @@ function ofDraw(day){const el=$('#ofChart');if(!el)return;const css=k=>getComput
   line.setData(day.pts.map((p,k)=>({time:T(p),value:p[1],color:col(day.reg[k])})));spot.setData(day.pts.map(p=>({time:T(p),value:p[2]})));
   zone.setData(day.pts.map((p,k)=>({time:T(p),value:1,color:zc(day.reg[k])})));
   const ev=(OF.E[OF.ix]||[]).filter(e=>e.d===day.d);
-  line.setMarkers(ev.map(e=>({time:ofDayT(e.d,e.m)+IST,position:e.side>0?'belowBar':'aboveBar',color:e.side>0?'#22e39a':'#ff4d6d',shape:e.side>0?'arrowUp':'arrowDown',text:`${e.side>0?'BULL':'BEAR'} · sell ${e.k} ${e.type}`})));
+  const cfg=ofCfg(OF.ix),sim=ofSim(OF.ix,cfg.trail,cfg.lots),mk=[],okT=new Set(day.pts.map(p=>ofDayT(day.d,p[0])+IST));
+  for(const e of ev){const inf=ofEvInfo(sim,e),g=e.side>0;mk.push({time:ofDayT(e.d,e.m)+IST,position:g?'belowBar':'aboveBar',color:g?'#22e39a':'#ff4d6d',shape:g?'arrowUp':'arrowDown',
+    text:inf.k==='hold'?`${g?'BULL':'BEAR'} again · holding ${inf.x.k} ${inf.x.type}`:`${g?'BULL':'BEAR'} signal · ${e.k} ${e.type}`})}
+  for(const x of [...sim.trades,...(sim.open?[sim.open]:[])]){if(x.d===day.d)mk.push({time:ofDayT(x.d,x.m)+IST,position:x.side>0?'aboveBar':'belowBar',color:'#ffd54f',shape:'circle',text:`SOLD ${hmTx(x.m)} @ ₹${x.entry}`});
+    if(x.exitD===day.d)mk.push({time:ofDayT(x.exitD,x.exitM)+IST,position:x.side>0?'belowBar':'aboveBar',color:x.pnl>=0?'#22e39a':'#ff4d6d',shape:'square',text:`EXIT (${x.why==='trail'?'stop':x.why==='flip'?'colour flip':'expiry'}) @ ₹${x.exit} · ${x.pnl>=0?'+':'−'}₹${Math.abs(x.pnl).toLocaleString('en-IN')}`})}
+  line.setMarkers(mk.filter(m=>okT.has(m.time)).sort((a,b)=>a.time-b.time));
   c.timeScale().fitContent()}
 function ofRender(){const b=$('#ofBody');if(!b||b.hidden)return;const n=OF.ix,F=OF.F&&OF.F[n],cfg=ofCfg(n),days=(F&&F.days)||[];
   const tabs=`<div class="seg gzt">${['NIFTY','SENSEX'].map(x=>`<button class="${x===n?'on':''}" data-ofi="${x}">${x}</button>`).join('')}</div>`;
@@ -3980,7 +3992,7 @@ function ofRender(){const b=$('#ofBody');if(!b||b.hidden)return;const n=OF.ix,F=
   const ld=days[days.length-1],L=F.live,lastK=ld.pts.length-1,rg=ld.reg[lastK],rgTx=r=>r>0?'<b class="up">🟢 BULL</b>':r<0?'<b class="dn">🔴 BEAR</b>':'<b style="color:#ffc24d">🟡 CHOPPY</b>';
   const sim=ofSim(n,cfg.trail,cfg.lots),o=sim.open,lastEv=(OF.E[n]||[]).slice(-1)[0];
   const live=`<div class="panel"><div class="crrow"><span>Now (${esc(ld.d)} ${ld.pts[lastK]?hmTx(ld.pts[lastK][0]):''})</span><span>${rgTx(rg)} · Diff ${ld.pts[lastK][1].toLocaleString('en-IN')}K · spot ${ld.pts[lastK][2].toLocaleString('en-IN')}</span></div>
-    ${lastEv?`<div class="crrow"><span>Last signal</span><span>${lastEv.side>0?'🟢 BULL':'🔴 BEAR'} ${esc(lastEv.d)} ${hmTx(lastEv.m)} → sell <b>${n} ${lastEv.k} ${lastEv.type}</b> (${esc(lastEv.exp||'—')})</span></div>`:''}
+    ${lastEv?`<div class="crrow"><span>Last signal (${esc(lastEv.d.slice(8))}/${esc(lastEv.d.slice(5,7))})</span><span>${ofEvTx(n,lastEv,ofEvInfo(sim,lastEv),true)}</span></div>`:''}
     <div class="crrow"><span>Paper position (your settings)</span><span>${o?`<b>SHORT ${n} ${o.k} ${o.type}</b> × ${cfg.lots} lot · sold ₹${o.entry} · now ₹${o.last} · lowest ₹${o.best} · stop ₹${cfg.trail>0?(+o.stop).toFixed(1):'—'} · <b class="${o.mtm>=0?'up':'dn'}">${o.mtm>=0?'+':'−'}₹${Math.abs(o.mtm).toLocaleString('en-IN')}</b>`:'flat — waiting for the next 🟢 / 🔴 inside 10:00–3:05'}</span></div>
     <p class="note" style="margin:6px 2px 0">Server reads every 5 min · line expiry ${esc(ld.exp||'—')} · options sold from ${esc(ld.texp||'—')}${/error/i.test(OF.F.note||'')?' · ⚠ '+esc(OF.F.note):''}</p></div>`;
   const dsel=`<div class="seg gzt" style="flex-wrap:wrap">${days.slice(-10).map(d=>`<button class="${d.d===OF.day?'on':''}" data-ofd="${d.d}">${d.d.slice(8,10)}/${d.d.slice(5,7)}</button>`).join('')}</div>`;
