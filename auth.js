@@ -1,7 +1,7 @@
 // Paisa: sign-in, per-user cloud sync (Firestore), market feeds from the Paisa server, push notifications and app updates.
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, updatePassword } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot, collection, query, orderBy, limit, addDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
 
 // Firebase web config is public by design; access is protected by Firestore rules and sign-in.
@@ -160,8 +160,14 @@ window.paisaAdmin = {
   is: () => !!(cur && (cur.email || '').toLowerCase() === ADMIN_EMAIL),
   save: async v => { if (!window.paisaAdmin.is()) throw new Error('Only the admin can change this'); await setDoc(doc(db, 'admin', 'switches'), { ...v, upd: Date.now(), by: cur.email }); },
 };
+const OIF_FEEDS = ['oifPaperState', 'oifPaperBook', 'config'];
 function startFeeds() {
   if (unsubs.length) return;
+  // OI Flow rules published by the admin (members follow them) + the shared strategy paper trade
+  unsubs.push(onSnapshot(doc(db, 'admin', 'oifRules'), snap => { window.OIF_RULES = snap.exists() ? snap.data() : null; window.dispatchEvent(new CustomEvent('paisa-feed', { detail: 'oifRules' })); }, () => {}));
+  for (const n of ['oifPaperState', 'oifPaperBook']) unsubs.push(onSnapshot(doc(db, 'feed', n), snap => { window.FEED[n] = snap.exists() ? snap.data() : null; window.dispatchEvent(new CustomEvent('paisa-feed', { detail: n })); }, () => {}));
+  if (window.PAISA_ROLE === 'oif') { unsubs.push(onSnapshot(doc(db, 'admin', 'switches'), snap => { window.ADMIN = snap.exists() ? snap.data() : {}; }, () => {}));
+    unsubs.push(onSnapshot(doc(db, 'feed', 'config'), snap => { window.FEED.config = snap.exists() ? snap.data() : null; }, () => {})); return; }
   unsubs.push(onSnapshot(doc(db, 'admin', 'switches'), snap => { window.ADMIN = snap.exists() ? snap.data() : {}; window.dispatchEvent(new CustomEvent('paisa-feed', { detail: 'admin' })); }, () => {}));
   for (const n of FEEDS) unsubs.push(onSnapshot(doc(db, 'feed', n), snap => {
     window.FEED[n] = snap.exists() ? snap.data() : null; window.FEED.err = null;
@@ -247,6 +253,30 @@ function algoStart(uid) { algoStop();
       setDoc(ref(uid, 'algo', 'login'), { code: q.get('code'), at: Date.now(), done: false }).catch(() => {});
       history.replaceState(null, '', location.pathname); sessionStorage.setItem('pt.openAlgo', '1'); } } catch (e) {}
 }
+/* ---------------- Members (admin): friends who see only the OI Flow screen ---------------- */
+let memFn = null, memUnsubs = [];
+window.paisaMembers = {
+  call: async (action, data) => { if (!memFn) { const f = await import(SDK + 'firebase-functions.js'); memFn = f.httpsCallable(f.getFunctions(app, 'asia-south1'), 'members', { timeout: 60000 }); }
+    return (await memFn({ action, ...(data || {}) })).data; },
+  listen: cb => { for (const u of memUnsubs) try { u(); } catch (e) {} memUnsubs = []; if (!window.paisaAdmin.is()) return;
+    memUnsubs.push(onSnapshot(collection(db, 'members'), s => cb('members', s.docs.map(d => ({ uid: d.id, ...d.data() }))), e => cb('err', e.message)));
+    memUnsubs.push(onSnapshot(query(collection(db, 'activity'), orderBy('at', 'desc'), limit(120)), s => cb('activity', s.docs.map(d => d.data())), e => cb('err', e.message))); },
+};
+// the admin's AlgoBot rules, published for members (distance, stop-loss, trail, target, lots, times, limits)
+window.paisaPubRules = async v => { if (!window.paisaAdmin.is()) return; const k = ['dist', 'sl', 'trail', 'tgt', 'lots', 'from', 'to', 'sqOff', 'maxTrades', 'dayLimit', 'limitExit'], o = {};
+  for (const x of k) if (v[x] !== undefined) o[x] = v[x]; await setDoc(doc(db, 'admin', 'oifRules'), { ...o, upd: Date.now(), by: cur.email }); };
+window.paisaChangePassword = async pw => { if (!cur) throw new Error('Sign in first'); await updatePassword(cur, pw); try { await setDoc(doc(db, 'members', cur.uid), { mustChange: false }, { merge: true }); } catch (e) {} };
+const devName = () => { const u = navigator.userAgent; const os = /Android/.test(u) ? 'Android' : /iPhone|iPad/.test(u) ? 'iPhone/iPad' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : 'Other';
+  const br = /Edg\//.test(u) ? 'Edge' : /Chrome\//.test(u) ? 'Chrome' : /Safari\//.test(u) ? 'Safari' : /Firefox\//.test(u) ? 'Firefox' : 'Browser'; return `${os} · ${br}${standalone ? ' · app' : ''}`; };
+async function logLogin(u, mem) { if (sessionStorage.getItem('pt.logged') === u.uid) return; sessionStorage.setItem('pt.logged', u.uid);
+  try { await addDoc(collection(db, 'activity'), { uid: u.uid, email: u.email || '', ev: 'login', at: Date.now(), device: devName(), role: mem ? 'oif' : 'full' }); } catch (e) {}
+  if (mem) try { await setDoc(doc(db, 'members', u.uid), { lastLogin: Date.now(), device: devName(), logins: (mem.logins || 0) + 1 }, { merge: true }); } catch (e) {} }
+// first sign-in of a member: set your own password (the admin's temporary password stops working)
+function askNewPassword() { return new Promise(res => { const w = document.createElement('div'); w.className = 'pwset';
+  w.innerHTML = '<form class="pwbox"><h3>Set your own password</h3><p>Your admin gave you a temporary password. Choose your own now (at least 8 characters). Only you will know it.</p><input type="password" id="pw1" placeholder="New password" autocomplete="new-password"><input type="password" id="pw2" placeholder="Type it again" autocomplete="new-password"><p class="pwmsg" id="pwMsg"></p><button type="submit" class="btn pri">Save password</button></form>';
+  document.body.appendChild(w); w.querySelector('form').onsubmit = async e => { e.preventDefault(); const a = w.querySelector('#pw1').value, b = w.querySelector('#pw2').value, m = w.querySelector('#pwMsg');
+    if (a.length < 8) { m.textContent = 'At least 8 characters.'; return; } if (a !== b) { m.textContent = 'The two passwords are not the same.'; return; }
+    try { await window.paisaChangePassword(a); w.remove(); res(); } catch (x) { m.textContent = x.code === 'auth/requires-recent-login' ? 'Please sign out and sign in again, then set the password.' : 'Could not save: ' + (x.message || x); } }; }); }
 window.paisaAlgo = {
   settings: async v => { if (!cur) throw new Error('Sign in first'); await setDoc(ref(cur.uid, 'algo', 'settings'), { ...v, updatedAt: Date.now() }); },
   cmd: async type => { if (!cur) throw new Error('Sign in first'); await setDoc(ref(cur.uid, 'algo', 'cmd'), { id: type + '-' + Date.now(), type, at: Date.now() }); },
@@ -295,10 +325,13 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('mess
 });
 
 /* ---------------- session flow ---------------- */
-function start(u) { wireAccount(u); window.startApp && window.startApp(); startFeeds(); if (PANE) return; refreshDevice(); setTimeout(() => liveSync(u.uid), 3000); setTimeout(() => algoStart(u.uid), 1500); }
+function start(u) { window.__me = u.email || ''; wireAccount(u); window.startApp && window.startApp(); startFeeds(); if (PANE) return; refreshDevice(); setTimeout(() => liveSync(u.uid), 3000); if (window.PAISA_ROLE !== 'oif') setTimeout(() => algoStart(u.uid), 1500); }
 onAuthStateChanged(auth, async u => {
   if (!u) { cur = null; state(null); clearForm(); setTimeout(() => email.focus(), 300); return; }
   cur = u; msg(''); state('Loading your data…');
+  // OI Flow members (role set by the admin): only the OI Flow screen; first time → choose their own password
+  try { const tk = await u.getIdTokenResult(); if (tk.claims.role === 'oif') { window.PAISA_ROLE = 'oif'; const ms = await getDoc(doc(db, 'members', u.uid)); const mem = ms.exists() ? ms.data() : {};
+      if (mem.mustChange) { state(null); $('lgFields').hidden = true; await askNewPassword(); state('Opening OI Flow…'); } logLogin(u, mem); } else logLogin(u, null); } catch (e) {}
   try {
     const owner = localStorage.getItem('pt.owner');
     if (owner && owner !== u.uid) clearLocal();          // never show another person's data

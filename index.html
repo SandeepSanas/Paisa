@@ -511,6 +511,54 @@ table.oi td.och:hover{color:var(--cyan)}
 .aday i{display:block;font-style:normal;font-size:10.5px;color:var(--dim)}.aday b{font-size:15px;font-variant-numeric:tabular-nums}.aday b small{font-size:11px;color:var(--dim);font-weight:400}
 .alim{grid-column:1/-1}
 .ahist .lbrow{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:3px 0}
+/* v21.48 · OI Flow member screen */
+body.oifonly>*:not(#fvRoot):not(#toasts):not(.upd):not(.pwset){display:none!important}
+body.oifonly{background:#0b1020;overflow-y:auto}
+#fvRoot{max-width:560px;margin:0 auto;padding-bottom:30px;color:#e8ecff;font-family:-apple-system,"Segoe UI",Roboto,var(--f-ui),sans-serif}
+.fvtop{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;background:linear-gradient(180deg,#141b35,#0b1020);position:sticky;top:0;z-index:4}
+.fvlogo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#22e39a,#22b8f0);display:grid;place-items:center;font-weight:800;color:#06221a}
+.fvttl b{font-size:16px}.fvttl small{display:block;color:#8f9bc2;font-size:11.5px}
+.fvver{margin-left:auto;font-size:10.5px;color:#9ab;border:1px solid #2a3560;border-radius:20px;padding:3px 8px}
+.fvicon{background:none;border:0;color:#e8ecff;font-size:20px;padding:4px 6px;cursor:pointer}
+.fvmk{margin:2px 16px 12px;display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:#b8c3e8}.fvmk>span{background:#141c38;border:1px solid #24305a;border-radius:20px;padding:4px 10px}
+.fvseg{margin:0 16px 14px;display:grid;grid-template-columns:1fr 1fr;background:#121a33;border:1px solid #24305a;border-radius:14px;padding:4px}
+.fvseg button{border:0;background:none;color:#8f9bc2;font:700 14px inherit;padding:10px;border-radius:10px;cursor:pointer}.fvseg .on{background:#1f2b55;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.fvhero{margin:0 16px 14px;border-radius:22px;padding:18px;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.fvhero.bull{background:radial-gradient(120% 140% at 0% 0%,#1fd18e 0%,#0f7a57 45%,#0c3b33 100%);box-shadow:0 10px 30px rgba(34,227,154,.25)}
+.fvhero.bear{background:radial-gradient(120% 140% at 0% 0%,#ff5c7c 0%,#9b1f3c 45%,#3b0f1c 100%);box-shadow:0 10px 30px rgba(255,77,109,.25)}
+.fvhero.wait{background:radial-gradient(120% 140% at 0% 0%,#c99a2a 0%,#6b5216 45%,#2c2410 100%)}
+.fvlbl{font-size:12px;letter-spacing:.12em;opacity:.85;font-weight:700}.fvhero h1{font-size:34px;margin:4px 0 6px}.fvhero p{font-size:14px;line-height:1.45}
+.fvmeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:12px}.fvmeta span{background:rgba(0,0,0,.22);border-radius:20px;padding:4px 10px}
+.fvpulse{position:absolute;right:18px;top:18px;width:14px;height:14px;border-radius:50%;background:#fff;animation:fvp 1.6s ease-in-out infinite}
+@keyframes fvp{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}50%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+.fvc{margin:0 16px 14px;background:#111935;border:1px solid #24305a;border-radius:20px;padding:16px}
+.fvh{font-size:12px;letter-spacing:.1em;color:#8f9bc2;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.fvtag{font-size:10.5px;letter-spacing:0;background:#20305f;border-radius:10px;padding:2px 8px;color:#bcd;font-weight:500;text-align:right}
+.fvord{font-size:21px;font-weight:800;line-height:1.25}.fvord small{display:block;font-size:13px;color:#9fb0e0;font-weight:500;margin-top:3px}
+.fvg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.fvg>div{background:#0c1430;border:1px solid #1f2a52;border-radius:12px;padding:9px 11px}
+.fvg i{display:block;font-style:normal;font-size:11px;color:#8f9bc2;margin-bottom:3px}.fvg b{font-size:17px}.fvg .bad b{color:#ff7b93}.fvg .ok b{color:#22e39a}
+.fvq{display:flex;align-items:center;justify-content:space-between;margin-top:12px;background:#0c1430;border:1px solid #1f2a52;border-radius:12px;padding:8px 10px}.fvq small{display:block;color:#8f9bc2;font-size:11.5px}
+.fvst{display:flex;align-items:center;gap:10px}.fvst button{width:36px;height:36px;border-radius:10px;border:1px solid #2c3a6e;background:#1a2550;color:#fff;font-size:18px;cursor:pointer}.fvst span{font-weight:800;font-size:16px;min-width:58px;text-align:center}
+.fvrisk{margin-top:10px;font-size:12.5px;color:#c9d2f2;line-height:1.5}.fvrisk b{color:#ffcf5a}
+.fvb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.fvbtn{border-radius:12px;padding:12px;font:700 14px inherit;background:#1d2a57;border:1px solid #31407a;color:#e8ecff;cursor:pointer}.fvbtn.pri{background:linear-gradient(135deg,#22e39a,#1fb4e8);color:#04201a;border:0}
+.fvnone{font-size:17px;font-weight:700}.fvnone small{display:block;font-size:13px;color:#9fb0e0;font-weight:500;margin-top:5px;line-height:1.45}
+.fvex{font-size:13.5px;line-height:1.75}
+.fvpl{display:flex;justify-content:space-between;align-items:center}.fvbig{font-size:26px;font-weight:800}
+.fvtl{position:relative;padding-left:18px}.fvtl:before{content:"";position:absolute;left:5px;top:4px;bottom:4px;width:2px;background:#26325f}
+.fvtl>div{position:relative;margin-bottom:11px;font-size:13.5px}.fvtl>div:before{content:"";position:absolute;left:-17px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--c,#5b6aa8)}.fvtl small{color:#8f9bc2;display:block;font-size:12px}
+.fvleg{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:#9fb0e0;margin-top:8px}
+.fvstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:4px}.fvstats b{display:block;font-size:18px}.fvstats i{font-style:normal;font-size:11px;color:#8f9bc2}
+.fvhelp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 16px 12px}.fvhelp button{background:#111935;border:1px solid #24305a;border-radius:16px;padding:14px;font-size:13px;color:#c9d2f2;text-align:left;cursor:pointer}.fvhelp b{display:block;font-size:15px;color:#e8ecff;margin-bottom:3px}
+.fvfoot{margin:4px 16px 24px;font-size:11.5px;color:#7f8bb4;line-height:1.5}
+.fvmod{position:fixed;inset:0;background:rgba(4,7,18,.75);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.fvmodb{background:#121a36;border:1px solid #2a3766;border-radius:22px 22px 0 0;padding:20px 18px 24px;max-width:560px;width:100%;max-height:85vh;overflow:auto;font-size:14px;line-height:1.55}
+.fvmodb h3{font-size:18px;margin-bottom:10px}.fvmodb p{margin-bottom:9px}.fvol{padding-left:20px}.fvol li{margin-bottom:9px}.fvpre{white-space:pre-wrap;background:#0c1430;border-radius:12px;padding:12px;font-size:13px}
+.pwset{position:fixed;inset:0;z-index:99999;background:rgba(4,7,18,.92);display:grid;place-items:center;padding:20px}
+.pwbox{background:#121a36;border:1px solid #2a3766;border-radius:20px;padding:22px;max-width:380px;width:100%;color:#e8ecff;display:grid;gap:10px}
+.pwbox h3{font-size:19px}.pwbox p{font-size:13.5px;color:#b8c3e8;line-height:1.5}.pwbox input{padding:12px;border-radius:12px;border:1px solid #31407a;background:#0c1430;color:#fff;font-size:15px}.pwmsg{color:#ff7b93!important;min-height:1em}
+.memrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.membtn{display:flex;gap:6px;flex-wrap:wrap}.membtn .btn.mini{padding:4px 10px;font-size:12px}
+.memact{max-height:280px;overflow:auto;font-size:12px}.memact>div{display:grid;grid-template-columns:110px 1fr;gap:2px 8px;padding:5px 0;border-bottom:1px solid var(--line)}.memact>div>span:last-child{grid-column:2;color:var(--dim,#8f9bc2)}
 .oarow{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px 10px;align-items:end;padding:6px 0;border-bottom:1px solid var(--line)}.oarow .field{margin:0}
 .ahd2{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.oatbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}.oatbl td,.oatbl th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}.oatbl td:first-child,.oatbl th:first-child{text-align:left}
 #algoOldSum .btn.mini{padding:2px 10px;font-size:11px;margin-left:6px}.alim span{display:block;height:6px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:4px}.alim em{display:block;height:100%;background:#f59e0b}.alim em.hot{background:var(--ssell)}
@@ -1341,7 +1389,7 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.47</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.48</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1484,9 +1532,10 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.47 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.48 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
+        <div id="memBox"></div>
         <div class="panel set">
           <h3>Account</h3>
           <p id="acWho">Signed in.</p>
@@ -3973,12 +4022,12 @@ function ofEvTx(n,e,inf,html){const S=e.side>0?'🟢 BULL':'🔴 BEAR',b=t=>html
   return `${S} ${hmTx(e.m)} → would sell ${b(`${n} ${e.k} ${e.type}`)} (${esc(e.exp||'—')}) — not taken yet (needs the colour to still hold inside 10:00–3:05)`}
 function ofDraw(day){const el=$('#ofChart');if(!el)return;const css=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
   if(!OF.ch||!el.contains(OF.ch.el)){if(OF.ch)try{OF.ch.c.remove()}catch(e){}
-    const c=LightweightCharts.createChart(el,{autoSize:true,layout:{background:{type:'solid',color:'transparent'},textColor:css('--dim'),fontSize:10,fontFamily:'"Source Serif 4", Georgia, serif'},
-      grid:{vertLines:{visible:false},horzLines:{color:'rgba(110,150,255,.07)'}},rightPriceScale:{borderVisible:false,scaleMargins:{top:.1,bottom:.1}},leftPriceScale:{visible:true,borderVisible:false,scaleMargins:{top:.1,bottom:.1}},
+    const mini=window.PAISA_ROLE==='oif';const c=LightweightCharts.createChart(el,{autoSize:true,layout:{background:{type:'solid',color:'transparent'},textColor:mini?'#8f9bc2':css('--dim'),fontSize:10,fontFamily:mini?'-apple-system,"Segoe UI",Roboto,sans-serif':'"Source Serif 4", Georgia, serif'},
+      grid:{vertLines:{visible:false},horzLines:{color:'rgba(110,150,255,.07)'}},rightPriceScale:{borderVisible:false,scaleMargins:{top:.1,bottom:.1}},leftPriceScale:{visible:!mini,borderVisible:false,scaleMargins:{top:.1,bottom:.1}},
       timeScale:{borderVisible:false,timeVisible:true,secondsVisible:false},crosshair:{mode:0}});
     const zone=c.addHistogramSeries({priceScaleId:'zone',priceLineVisible:false,lastValueVisible:false,base:0});c.priceScale('zone').applyOptions({scaleMargins:{top:0,bottom:0},visible:false});
-    const spot=c.addLineSeries({priceScaleId:'left',color:'rgba(160,175,220,.45)',lineWidth:1,priceLineVisible:false,lastValueVisible:true,crosshairMarkerVisible:false,title:'spot'});
-    const line=c.addLineSeries({lineWidth:3,priceLineVisible:true,lastValueVisible:true,title:'Diff (K)'});
+    const spot=c.addLineSeries({priceScaleId:'left',color:'rgba(160,175,220,.45)',lineWidth:1,priceLineVisible:false,lastValueVisible:!mini,crosshairMarkerVisible:false,title:mini?'':'spot'});
+    const line=c.addLineSeries({lineWidth:3,priceLineVisible:!mini,lastValueVisible:!mini,title:mini?'':'Diff (K)'});
     OF.ch={c,el:el.firstChild,zone,spot,line}}
   const {zone,spot,line,c}=OF.ch,col=r=>r>0?'#22e39a':r<0?'#ff4d6d':'#ffc24d',zc=r=>r>0?'rgba(34,227,154,.10)':r<0?'rgba(255,77,109,.10)':'rgba(255,194,77,.07)';
   if(!day||!day.pts.length){line.setData([]);spot.setData([]);zone.setData([]);return}
@@ -3991,7 +4040,7 @@ function ofDraw(day){const el=$('#ofChart');if(!el)return;const css=k=>getComput
     text:inf.k==='hold'?`${g?'BULL':'BEAR'} again · holding ${inf.x.k} ${inf.x.type}`:`${g?'BULL':'BEAR'} signal · ${e.k} ${e.type}`})}
   for(const x of [...sim.trades,...(sim.open?[sim.open]:[])]){if(x.d===day.d)mk.push({time:ofDayT(x.d,x.m)+IST,position:x.side>0?'aboveBar':'belowBar',color:'#ffd54f',shape:'circle',text:`SOLD ${hmTx(x.m)} @ ₹${x.entry}`});
     if(x.exitD===day.d)mk.push({time:ofDayT(x.exitD,x.exitM)+IST,position:x.side>0?'belowBar':'aboveBar',color:x.pnl>=0?'#22e39a':'#ff4d6d',shape:'square',text:`EXIT (${x.why==='trail'?'stop':x.why==='flip'?'colour flip':'expiry'}) @ ₹${x.exit} · ${x.pnl>=0?'+':'−'}₹${Math.abs(x.pnl).toLocaleString('en-IN')}`})}
-  line.setMarkers(mk.filter(m=>okT.has(m.time)).sort((a,b)=>a.time-b.time));
+  line.setMarkers(mk.filter(m=>okT.has(m.time)).map(m=>window.PAISA_ROLE==='oif'?{...m,text:''}:m).sort((a,b)=>a.time-b.time));
   c.timeScale().fitContent()}
 function ofRender(){const b=$('#ofBody');if(!b||b.hidden)return;const n=OF.ix,F=OF.F&&OF.F[n],cfg=ofCfg(n),days=(F&&F.days)||[];
   const tabs=`<div class="seg gzt">${['NIFTY','SENSEX'].map(x=>`<button class="${x===n?'on':''}" data-ofi="${x}">${x}</button>`).join('')}</div>`;
@@ -4010,7 +4059,7 @@ function ofRender(){const b=$('#ofBody');if(!b||b.hidden)return;const n=OF.ix,F=
       <label>Stop-loss ₹ above sold (0 = off)<input id="ofSl" type="number" min="0" step="5" value="${cfg.sl}"></label><label>Trailing stop ₹ above lowest (0 = off)<input id="ofTrail" type="number" min="0" step="5" value="${cfg.trail}"></label><label>Target ₹ below sold (0 = off)<input id="ofTg" type="number" min="0" step="5" value="${cfg.tgt}"></label></div>
     <button class="btn ghost" id="ofSave">Save</button>
     <p class="note">These are the same settings as AlgoBot (change them here or there). 🟢 BULL → sell PE ${cfg.dist} pts below spot · 🔴 BEAR → sell CE ${cfg.dist} pts above · next week's expiry · 🟡 hold · exit on the opposite colour, stop-loss, trailing stop, target, or the daily square-off at ${hmTx(cfg.sq)}. New trades only ${hmTx(OAS().from)} – ${hmTx(OAS().to)}.<br>⚠ Naked option selling: unlimited risk on gap days, margin about ₹1.2–1.6 lakh per NIFTY lot (check your broker). Paper only.</p></details>`;
-  const bt=OF.bt?ofBtHTML(n):`<div class="panel"><button class="btn" id="ofBt">🧪 Run backtest on ${days.length} recorded day${days.length>1?'s':''}</button><p class="note">Replays the strategy exactly as above on every recorded 5-minute reading and real option premium. Free data has no intraday OI for expired weeks, so the history starts from the server's first days and grows daily.</p></div>`;
+  const bt=OF.bt?ofBtHTML(n)+'<div class="panel" id="ofCmp"><p class="note">Loading the 5-minute vs 3-minute comparison…</p></div>':`<div class="panel"><button class="btn" id="ofBt">🧪 Run backtest on ${days.length} recorded day${days.length>1?'s':''}</button><p class="note">Replays the strategy exactly as above on every recorded 5-minute reading and real option premium. Free data has no intraday OI for expired weeks, so the history starts from the server's first days and grows daily.</p></div>`;
   b.innerHTML=tabs+live+dsel+`<div class="panel" style="padding:6px"><div class="label" style="margin:2px 6px">Diff (K) = put OI − call OI · ${n} · ${esc(day.d)} <span class="dim">(right scale; spot on the left)</span></div><div id="ofChart" style="height:320px"></div></div><div class="panel" style="padding:6px" id="ofOptP"><div class="label" style="margin:2px 6px" id="ofOptL">Sold option · premium & VWAP</div><div id="ofOpt" style="height:190px"></div><p class="note" id="ofOptN" style="margin:4px 6px"></p></div>`+set+bt;
   if(OF.ch){try{OF.ch.c.remove()}catch(e){}OF.ch=null}ofDraw(day);ofWire();ofOptDraw(n,day,sim)}
 /* v21.45 · the option the strategy sells on this day: its 1-minute premium, VWAP (volume-weighted average price), sold price and stop.
@@ -4056,7 +4105,22 @@ function ofWire(){const b=$('#ofBody');
     await oaSave({dist:{...s.dist,[n]:D},lots:{...s.lots,[n]:Math.max(1,Math.round(+$('#ofLots').value||1))},sl:{...s.sl,[n]:v('#ofSl')},trail:{...s.trail,[n]:v('#ofTrail')},tgt:{...s.tgt,[n]:v('#ofTg')}});OF.bt=null;ofRender()};
   const bt=$('#ofBt');if(bt)bt.onclick=()=>{const n=OF.ix,cfg=ofCfg(n),base=n==='SENSEX'?[40,60,80,120,160,0]:[15,20,30,40,60,0];if(!base.includes(cfg.trail))base.unshift(cfg.trail);
     OF.bt={main:ofSim(n,cfg.trail,cfg.lots),sweep:base.map(t=>({trail:t,s:ofStats(ofSim(n,t,cfg.lots))}))};ofRender()};
-  const bx=$('#ofBtX');if(bx)bx.onclick=()=>{OF.bt=null;ofRender()};ofEq()}
+  const bx=$('#ofBtX');if(bx)bx.onclick=()=>{OF.bt=null;ofRender()};ofEq();if(OF.bt)ofCmpFill(OF.ix)}
+/* v21.48 · 5-minute vs 3-minute OI readings (comparison only — the live signal stays on 5 minutes).
+   Same colour rules on both; each signal is "traded" on the index itself: in at the first reading inside the entry window, out on the opposite colour
+   or at square-off. Points captured = how far the index moved in the signal's favour. Shows whether faster readings help or just flip more. */
+async function ofCmpFill(n){const el=$('#ofCmp');if(!el)return;let f3=OF.F3;if(!f3||Date.now()-(OF.F3at||0)>120000){f3=await fpFeed('oiflow3');OF.F3=f3;OF.F3at=Date.now()}
+  const R=OAS(),A=OF.F&&OF.F[n]&&OF.F[n].days||[],B=f3&&f3[n]&&f3[n].days||[];if(!B.length){if($('#ofCmp'))$('#ofCmp').innerHTML='<p class="note">3-minute readings are being recorded by the server; the comparison appears after the next server run.</p>';return}
+  const run=days=>{let tr=0,win=0,pts=0,flips=0,nd=0;const both=new Set(B.map(x=>x.d));for(const day of days){if(!both.has(day.d)||!A.some(x=>x.d===day.d))continue;nd++;let pos=null,pend=null;
+    for(let k=0;k<day.pts.length;k++){const m=day.pts[k][0],sp=day.pts[k][2],rg=day.reg[k],inW=m>=R.from&&m<=R.to;if(k&&rg&&rg!==day.reg[k-1])flips++;
+      if(pos&&(m>=R.sqOff||(inW&&rg===-pos.s))){const g=(sp-pos.p)*pos.s;tr++;pts+=g;if(g>0)win++;pos=null}
+      if(k&&rg&&rg!==day.reg[k-1])pend=rg;if(pend&&rg!==pend&&rg!==0)pend=null;
+      if(!pos&&pend&&inW&&m<R.sqOff&&rg===pend){pos={s:pend,p:sp};pend=null}}
+    if(pos){const L=day.pts[day.pts.length-1];const g=(L[2]-pos.p)*pos.s;tr++;pts+=g;if(g>0)win++}}
+    return {tr,win,pts,flips,nd}};
+  const a=run(A),b=run(B),row=(t,x)=>`<tr><td><b>${t}</b></td><td>${x.nd}</td><td>${x.nd?(x.flips/x.nd).toFixed(1):'—'}</td><td>${x.tr}</td><td>${x.tr?Math.round(100*x.win/x.tr)+'%':'—'}</td><td class="${x.pts>=0?'up':'dn'}">${x.pts>=0?'+':''}${Math.round(x.pts)}</td><td>${x.tr?(x.pts/x.tr>=0?'+':'')+(x.pts/x.tr).toFixed(1):'—'}</td></tr>`;
+  el.innerHTML=`<div class="label">⏱ 5-minute vs 3-minute readings · ${n} · same days, same rules</div><table class="oatbl"><tr><th>Readings</th><th>Days</th><th>Colour flips / day</th><th>Trades</th><th>Right direction</th><th>${n} points captured</th><th>Per trade</th></tr>${row('Every 5 min (live)',a)}${row('Every 3 min (test)',b)}</table>
+    <p class="note">"Points captured" = how far ${n} moved in the signal's direction while the signal was held — a fair way to compare signal quality without option prices. More flips per day usually means more small losses. Switch only if 3 minutes stays better over several weeks.</p>`}
 const OS={on:false,ix:store.get('pt.osIx','NIFTY')};
 function osMode(on){OS.on=on;$('#osBody').hidden=!on;if(!on)return;document.querySelectorAll('#oMode button').forEach(b=>b.classList.toggle('on',b.dataset.m==='os'));
   for(const id of ['#oBody','#jpBody','#ecBody','#gzBody','#ofBody','#oIdx','#oExp','#oCalc'])$(id).hidden=true;$('#oUpd').textContent='';osRender()}
@@ -6128,13 +6192,13 @@ function upstoxLoginUrl(){const s=AS();return `https://api.upstox.com/v2/login/a
    daily square-off / Exit all / kill switch / daily loss limit. Every closed trade goes to the book (CSV / PDF). Never places real orders. */
 const OA_DEF={on:false,idx:{NIFTY:true,SENSEX:true},lots:{NIFTY:1,SENSEX:1},trail:{NIFTY:30,SENSEX:80},sl:{NIFTY:25,SENSEX:60},dist:{NIFTY:100,SENSEX:300},tgt:{NIFTY:0,SENSEX:0},maxTrades:0,dayLimit:5000,limitExit:true,from:600,to:905,sqOff:910};
 const OA_SLIP={NIFTY:0.5,SENSEX:1},OA_WHY={target:'Target',stop:'Stop-loss',trail:'Trailing stop',flip:'Opposite colour',sqoff:'Square-off',exitall:'Exit all',kill:'Kill switch',limit:'Loss limit',stale:'Late square-off'};
-const OAS=()=>{const s=ALGO.oifSet||{},m=k=>({...OA_DEF[k],...(s[k]||{})});return {...OA_DEF,...s,idx:m('idx'),lots:m('lots'),trail:m('trail'),sl:m('sl'),dist:m('dist'),tgt:m('tgt')}};
+const OAS=()=>{const s=(window.PAISA_ROLE==='oif'?window.OIF_RULES:ALGO.oifSet)||{},m=k=>({...OA_DEF[k],...(s[k]||{})});return {...OA_DEF,...s,idx:m('idx'),lots:m('lots'),trail:m('trail'),sl:m('sl'),dist:m('dist'),tgt:m('tgt')}};
 const OA_DISTS=[100,200,300,400,500];
 ALGO.oaLtp={};ALGO.oaShow=30;
 const oaHm=m=>`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`,oaMin=v=>{const [h,m]=String(v||'').split(':').map(Number);return h*60+(m||0)};
 const hmIST=ms=>{const d=new Date(ms+IST*1000);return d.getUTCHours()*60+d.getUTCMinutes()};
 const oaDT=sec=>{const d=new Date((sec+IST)*1000).toISOString();return [d.slice(0,10),d.slice(11,16)]};
-async function oaSave(patch){const v={...OAS(),...patch};ALGO.oifSet=v;oaRenderLive();try{await window.paisaAlgo.oifSet(v)}catch(e){toast('sell','Could not save AlgoBot settings',e.message)}}
+async function oaSave(patch){const v={...OAS(),...patch};ALGO.oifSet=v;oaRenderLive();try{await window.paisaAlgo.oifSet(v);if(window.paisaAdmin&&window.paisaAdmin.is())await window.paisaPubRules(v)}catch(e){toast('sell','Could not save AlgoBot settings',e.message)}}
 async function oaCmd(t){try{await window.paisaAlgo.oifCmd(t);toast('info','AlgoBot (paper)',{exitall:'Closing all paper positions within a minute…',kill:'Kill switch sent: closes all positions and stops for today…',resume:'Resumed for today.'}[t]||'Sent')}catch(e){toast('sell','AlgoBot',e.message)}}
 function oaLive(p){const q=ALGO.oaLtp[p.key],px=q&&Date.now()-q.at<30000?q.p:p.last;return {px,live:!!(q&&Date.now()-q.at<30000),mtm:Math.round((p.entry-(px+OA_SLIP[p.ix]))*p.qty)}}
 function oaBook(){return ((ALGO.oifBook&&ALGO.oifBook.t)||[]).slice().sort((a,b)=>b.outT-a.outT)}
@@ -6232,6 +6296,104 @@ function renderAlgo(){const el=$('#algoBody');if(!el)return;
   if(!window.paisaAlgo){$('#oaLive').innerHTML='<div class="empty">Sign in to use AlgoBot.</div>';return}
   oaRenderLive();oaRenderSet(false);oaRenderBook();const s=AS();$('#algoOldSum').innerHTML=`Old strategy · option-lock robot on your own server ${s.on?'<b class="dn">· still ON</b> <button class="btn mini" id="aOldOff">Turn off</button>':'· off'}`;
   const off=$('#aOldOff');if(off)off.onclick=e=>{e.preventDefault();e.stopPropagation();algoSave({on:false})};if(ALGO.oldOpen)renderAlgoOld()}
+
+/* v21.48 · 👥 OI FLOW MEMBER SCREEN — friends added by the admin (role 'oif') see only this. It follows the admin's published rules
+   (admin/oifRules) and the shared strategy paper trade (feed/oifPaperState / oifPaperBook, run every minute on the server).
+   Friends place real orders themselves in their own broker app; this screen never trades. */
+const FV={ix:store.get('pt.fvIx','NIFTY'),lots:store.get('pt.fvLots',{}),at:0,modal:null};
+const fvRs=v=>`${v>=0?'+':'−'}₹${Math.abs(Math.round(v)).toLocaleString('en-IN')}`,fvPx=v=>v==null?'—':'₹'+(+v).toFixed(2);
+const fvT=sec=>{const d=new Date((sec+IST)*1000);let h=d.getUTCHours(),m=d.getUTCMinutes();return `${h>12?h-12:h||12}:${String(m).padStart(2,'0')} ${h>=12?'pm':'am'}`};
+const fvHm=m=>{const h=Math.floor(m/60),x=m%60;return `${h>12?h-12:h}:${String(x).padStart(2,'0')} ${h>=12?'pm':'am'}`};
+const fvExp=e=>{if(!e)return '';const d=new Date(e+'T00:00:00Z');return d.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()]+' '+d.getUTCFullYear()};
+async function fvLoad(force){if(!force&&Date.now()-FV.at<60000)return;FV.at=Date.now();try{const f=await fpFeed('oiflow');if(f)OF.F=f;const D=OAS().dist;
+  for(const n of ['NIFTY','SENSEX']){const e=await fpFeed('oifev_'+n);OF.E[n]=(e&&e.ev)||[];await ofLoadAlt(n,D[n])}}catch(e){}fvRender()}
+function fvBoot(){document.body.classList.add('oifonly');let r=$('#fvRoot');if(!r){r=document.createElement('div');r.id='fvRoot';document.body.appendChild(r)}
+  fvRender();fvLoad(true);setInterval(()=>fvLoad(false),60000);setInterval(()=>{if(!document.hidden)fvRender(true)},5000);
+  addEventListener('paisa-feed',e=>{if(['oifRules','oifPaperState','oifPaperBook'].includes(e.detail))fvRender()})}
+function fvState(){const st=(window.FEED&&window.FEED.oifPaperState)||{},today=ymdIST(Date.now());return {st,today,pos:st.day&&st.day.d===today?(st.pos||{}):{},day:st.day&&st.day.d===today?st.day:{realized:0,trades:0}}}
+function fvLots(n){const r=OAS();return Math.max(1,Math.min(50,+(FV.lots[n]||r.lots[n]||1)))}
+function fvCard(n){const R=OAS(),{pos,today}=fvState(),p=pos[n],F=OF.F&&OF.F[n],L=F&&F.live&&F.live.d===today?F.live:null,hm=hmIST(Date.now()),lot=(F&&F.lot)||(n==='SENSEX'?20:65);
+  const B=((window.FEED.oifPaperBook||{}).t||[]).filter(x=>x.ix===n&&oaDT(x.outT)[0]===today);const lastOut=B[B.length-1];
+  if(p){const lots=fvLots(n),q=lots*lot,risk=Math.round((p.stop-p.entry)*q+jrChg('CE',p.stop*q,p.entry*q)),live=p.last;
+    return `<div class="fvc"><div class="fvh"><span>TRADE TO TAKE NOW</span><span class="fvtag">sold by our paper bot at ${fvT(p.inT)}</span></div>
+      <div class="fvord"><b class="dn">SELL</b> ${n} ${p.k} ${p.type}<small>Weekly expiry ${fvExp(p.exp)} · ${p.dist||R.dist[n]} pts ${p.type==='PE'?'below':'above'} ${n}</small></div>
+      <div class="fvg"><div><i>Sell around</i><b>${fvPx(p.entry)}</b></div><div class="${live<=p.entry?'ok':'bad'}"><i>Live now</i><b>${fvPx(live)}</b></div>
+        <div class="bad"><i>Stop-loss (SL order)</i><b>${fvPx(p.stop)}</b></div><div><i>${p.tgt?'Target':'Exit at the latest'}</i><b>${p.tgt?fvPx(p.entry-p.tgt):fvHm(R.sqOff)}</b></div></div>
+      <div class="fvq"><div><b>Quantity</b><small>1 lot = ${lot} qty · ${lots*lot} qty</small></div><div class="fvst"><button data-fvl="${n}" data-d="-1" aria-label="less">−</button><span>${lots} lot${lots>1?'s':''}</span><button data-fvl="${n}" data-d="1" aria-label="more">+</button></div></div>
+      <p class="fvrisk">If the stop-loss hits you lose about <b>₹${Math.max(0,risk).toLocaleString('en-IN')}</b> (${lots} lot${lots>1?'s':''}). Margin: check your broker (roughly ₹1–1.6 lakh per lot for option selling).${p.stop<p.entry+(p.sl||9e9)-0.01?' The stop has moved down (trailing): update your SL order to '+fvPx(p.stop)+'.':''}</p>
+      <div class="fvb"><button class="fvbtn pri" data-fvcopy="${n}">📋 Copy order</button><button class="fvbtn" data-fvm="how">❓ How to place</button></div></div>`}
+  const evs=ofEvs(n,R.dist[n]).filter(e=>e.d===today),last=evs[evs.length-1];
+  if(L&&L.reg&&last&&last.side===L.reg&&hm<R.from)return `<div class="fvc"><div class="fvh"><span>NEXT TRADE</span></div><div class="fvord" style="font-size:18px">At ${fvHm(R.from)} we sell <b class="dn">${n} ${last.k} ${last.type}</b><small>If OI Flow is still ${L.reg>0?'🟢 bullish':'🔴 bearish'} at ${fvHm(R.from)}. You will get an alert.</small></div></div>`;
+  return `<div class="fvc"><div class="fvh"><span>TRADE TO TAKE NOW</span></div><div class="fvnone">No trade right now.<small>${hm>R.to?`No new trades after ${fvHm(R.to)}. See you tomorrow.`:`Wait for the next 🟢 / 🔴 signal (${fvHm(R.from)} – ${fvHm(R.to)}). We will alert you.`}</small>${lastOut?`<small>Last trade today: ${lastOut.k} ${lastOut.type} · ${OA_WHY[lastOut.why]||lastOut.why} · <b class="${lastOut.pnl>=0?'up':'dn'}">${fvRs(lastOut.pnl)}</b></small>`:''}</div></div>`}
+function fvRender(soft){const r=$('#fvRoot');if(!r)return;const R=OAS(),n=FV.ix,{pos,day,today,st}=fvState(),F=OF.F&&OF.F[n],L=F&&F.live&&F.live.d===today?F.live:null;
+  const now=Date.now(),hm=hmIST(now),wd=[1,2,3,4,5].includes(new Date(now+IST*1000).getUTCDay()),open=wd&&hm>=555&&hm<930;
+  if(soft){const mn=Math.floor(now/60000);if(FV.modal||FV.lastMin===mn)return;FV.lastMin=mn}const sp=k=>{const x=OF.F&&OF.F[k]&&OF.F[k].live;return x&&x.spot?(+x.spot).toLocaleString('en-IN',{maximumFractionDigits:0}):''};
+  const reg=L?L.reg:null,H=reg>0?{c:'bull',t:'🟢 BULLISH',p:`Option sellers are betting ${n} will <b>hold or rise</b>. Strategy: sell a put below the market.`}:reg<0?{c:'bear',t:'🔴 BEARISH',p:`Option sellers are betting ${n} will <b>stay down or fall</b>. Strategy: sell a call above the market.`}:{c:'wait',t:'🟡 WAIT',p:L?'No clear direction now. No new trade — wait for green or red.':'Waiting for today\'s first OI reading (from about 9:20 am).'};
+  const evs=ofEvs(n,R.dist[n]).filter(e=>e.d===today),since=reg&&evs.filter(e=>e.side===reg).slice(-1)[0];
+  const p=pos[n],pl=p?Math.round((p.entry-(p.last+(n==='SENSEX'?1:0.5)))*p.qty):null;
+  const book=((window.FEED.oifPaperBook||{}).t||[]),tb=book.filter(x=>x.ix===n&&oaDT(x.outT)[0]===today);
+  const tl=[...evs.map(e=>({t:e.m*60,h:`<b>${fvHm(e.m)}</b> ${e.side>0?'🟢 Bullish':'🔴 Bearish'} signal<small>${e.m<R.from?`Before ${fvHm(R.from)} — waited`:'Signal'}</small>`,c:e.side>0?'#22e39a':'#ff4d6d'})),
+    ...tb.map(x=>({t:x.inT-dayStart(today),h:`<b>${fvT(x.inT)}</b> Sold ${x.k} ${x.type} @ ${fvPx(x.entry)}<small>closed ${fvT(x.outT)} @ ${fvPx(x.exit)} · ${OA_WHY[x.why]||x.why} · <b class="${x.pnl>=0?'up':'dn'}">${fvRs(x.pnl)}</b></small>`,c:'#ffd54f'})),
+    ...(p?[{t:p.inT-dayStart(today),h:`<b>${fvT(p.inT)}</b> Sold ${p.k} ${p.type} @ ${fvPx(p.entry)}<small>Holding · stop ${fvPx(p.stop)} · now <b class="${pl>=0?'up':'dn'}">${fvRs(pl)}</b></small>`,c:'#22b8f0'}]:[])].sort((a,b)=>a.t-b.t);
+  const bs=oaStats(book.filter(x=>x.ix===n)),rep=OF.F&&OF.F[n]?ofStats(ofSim(n,R.trail[n],1)):null,ndays=(F&&F.days||[]).length;
+  r.innerHTML=`<div class="fvtop"><div class="fvlogo">₹</div><div class="fvttl"><b>TradeBot · OI Flow</b><small>${esc((window.__me||'').split('@')[0])}</small></div><span class="fvver">v21.48</span><button class="fvicon" data-fvm="menu" aria-label="Menu">☰</button></div>
+    <div class="fvmk"><span><span class="${open?'up':'dim'}">●</span> NSE ${open?'open':'closed'} · ${fvT(Math.floor(now/1000))}</span><span>${F&&F.live?'Updated '+fvHm(F.live.m):'Loading…'}</span></div>
+    <div class="fvseg">${['NIFTY','SENSEX'].map(k=>`<button class="${k===n?'on':''}" data-fvi="${k}">${k} ${sp(k)}</button>`).join('')}</div>
+    <div class="fvhero ${H.c}">${reg?'<div class="fvpulse"></div>':''}<div class="fvlbl">OI FLOW SAYS</div><h1>${H.t}</h1><p>${H.p}</p><div class="fvmeta">${since?`<span>Since ${fvHm(since.m)}</span>`:''}<span>New trades ${fvHm(R.from)} – ${fvHm(R.to)}</span></div></div>
+    ${fvCard(n)}
+    <div class="fvc"><div class="fvh"><span>WHEN TO EXIT (we will alert you)</span></div><div class="fvex"><div>${reg<0?'🟢':'🔴'} OI Flow turns ${p?(p.side>0?'<b>BEARISH</b>':'<b>BULLISH</b>'):'the other colour'} → buy back</div><div>🛑 Premium reaches the <b>stop-loss</b>${p?' '+fvPx(p.stop):''} → buy back</div>${R.tgt[n]?`<div>🎯 Premium falls ₹${R.tgt[n]} → take profit</div>`:''}<div>⏰ <b>${fvHm(R.sqOff)}</b> → close everything, no overnight</div></div></div>
+    ${p?`<div class="fvc fvpl"><div><div class="fvh" style="margin:0 0 4px"><span>OUR PAPER TRADE · LIVE</span></div><small class="dim">Sold ${fvPx(p.entry)} → now ${fvPx(p.last)} · 1 lot</small></div><div class="fvbig ${pl>=0?'up':'dn'}">${fvRs(pl)}</div></div>`:''}
+    <div class="fvc"><div class="fvh"><span>TODAY</span><span>${n}</span></div>${tl.length?`<div class="fvtl">${tl.map(x=>`<div style="--c:${x.c}">${x.h}</div>`).join('')}</div>`:'<p class="dim">Nothing yet today.</p>'}</div>
+    <div class="fvc"><div class="fvh"><span>OI FLOW CHART</span><span>today</span></div><div id="ofChart" style="height:230px"></div><div class="fvleg"><span class="up">━ OI flow (Put − Call)</span><span>━ ${n} price</span><span style="color:#ffd54f">● our entry</span></div></div>
+    <div class="fvc"><div class="fvh"><span>PAPER RESULTS · ${n}</span><span>1 lot</span></div>
+      ${bs.n?`<div class="fvstats"><div><b>${bs.n}</b><i>trades</i></div><div><b>${Math.round(100*bs.w/bs.n)}%</b><i>win</i></div><div><b class="${bs.net>=0?'up':'dn'}">${fvRs(bs.net)}</b><i>after charges</i></div></div><p class="dim" style="font-size:11.5px;margin-top:6px">Live paper record since this screen started.</p>`:''}
+      ${rep&&rep.n?`<div class="fvstats"><div><b>${rep.n}</b><i>trades</i></div><div><b>${Math.round(100*rep.w/rep.n)}%</b><i>win</i></div><div><b class="${rep.net>=0?'up':'dn'}">${fvRs(rep.net)}</b><i>after charges</i></div></div><p class="dim" style="font-size:11.5px;margin-top:6px">Replay of ${ndays} recorded day${ndays===1?'':'s'} with today's rules. Few days = rough first look, not proof.</p>`:bs.n?'':'<p class="dim">Results appear after the first trades.</p>'}</div>
+    <div class="fvhelp"><button data-fvm="guide"><b>📘 How it works</b>2-minute guide</button><button data-fvm="check"><b>✅ Daily checklist</b>5 simple steps</button></div>
+    <div class="fvhelp"><button data-fvm="alerts"><b>🔔 Alerts</b>${(()=>{try{return window.paisaPush.info().state==='on'?'On on this device':'Turn on'}catch(e){return 'Turn on'}})()}</button><button data-fvm="menu"><b>👤 Account</b>password · sign out</button></div>
+    <p class="fvfoot">Information only, not investment advice. Paper results are simulated with charges; real fills differ. Option selling can lose more than expected on sudden moves — always place the stop-loss as an SL order in your broker app.</p>
+    ${FV.modal?fvModal(FV.modal):''}`;
+  r.querySelectorAll('[data-fvi]').forEach(b=>b.onclick=()=>{FV.ix=b.dataset.fvi;store.set('pt.fvIx',FV.ix);fvRender()});
+  r.querySelectorAll('[data-fvl]').forEach(b=>b.onclick=()=>{const k=b.dataset.fvl;FV.lots[k]=Math.max(1,Math.min(50,fvLots(k)+(+b.dataset.d)));store.set('pt.fvLots',FV.lots);fvRender()});
+  r.querySelectorAll('[data-fvcopy]').forEach(b=>b.onclick=()=>fvCopy(b.dataset.fvcopy));
+  r.querySelectorAll('[data-fvm]').forEach(b=>b.onclick=()=>{const m=b.dataset.fvm;if(m==='alerts')return fvAlerts();FV.modal=m;fvRender()});
+  const x=r.querySelector('[data-fvx]');if(x)x.onclick=()=>{FV.modal=null;fvRender()};const so=r.querySelector('#fvOut');if(so)so.onclick=fvSignOut;const pw=r.querySelector('#fvPw');if(pw)pw.onclick=fvPwChange;
+  if(!FV.modal&&F&&F.days&&F.days.length){OF.ix=n;const d=F.days.find(x=>x.d===today)||F.days[F.days.length-1];if(OF.ch){try{OF.ch.c.remove()}catch(e){}OF.ch=null}try{ofDraw(d)}catch(e){}}}
+const dayStart=d=>Date.parse(d+'T00:00:00+05:30')/1000;
+function fvCopy(n){const {pos}=fvState(),p=pos[n];if(!p)return;const F=OF.F&&OF.F[n],lot=(F&&F.lot)||(n==='SENSEX'?20:65),lots=fvLots(n);
+  const t=`SELL ${n} ${fvExp(p.exp).toUpperCase()} ${p.k} ${p.type === 'PE' ? 'PUT (PE)' : 'CALL (CE)'}\nQuantity: ${lots*lot} (${lots} lot${lots>1?'s':''})\nOrder: LIMIT around ₹${(+p.last).toFixed(2)}\nThen place STOP-LOSS: BUY ${lots*lot} at trigger ₹${(+p.stop).toFixed(2)} (SL / SL-M)\nExit by ${fvHm(OAS().sqOff)} at the latest.`;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('buy','Order copied','Paste it in notes or follow it in your broker app.','',null,4000)).catch(()=>{FV.modal='copy:'+t;fvRender()})}
+async function fvAlerts(){try{await window.paisaPush.enable({oifOnly:true,algo:true,oif:false,sig:false,news:false,data:false,move:false,nse:false,swing:false,macd:false});toast('buy','Alerts on','You will get SELL and EXIT alerts on this device.','',null,5000)}catch(e){toast('sell','Alerts',e.message,'',null,7000)}fvRender()}
+async function fvSignOut(){const b=$('#acOut');if(b){b.click();setTimeout(()=>b.click(),150)}}
+async function fvPwChange(){const a=prompt('New password (at least 8 characters)');if(!a)return;if(a.length<8)return toast('sell','Password','At least 8 characters.');try{await window.paisaChangePassword(a);toast('buy','Password changed','Use it next time you sign in.')}catch(e){toast('sell','Password',e.code==='auth/requires-recent-login'?'Sign out, sign in again, then change it.':e.message)}}
+function fvModal(m){const R=OAS(),body=m.startsWith('copy:')?`<h3>Your order</h3><pre class="fvpre">${esc(m.slice(5))}</pre><p class="dim">Copying is blocked here — select the text and copy it.</p>`:{
+  how:`<h3>❓ How to place the trade</h3><ol class="fvol"><li>Open your broker app (Zerodha, Upstox, Angel, Groww…) and search the option exactly as shown, e.g. <b>NIFTY 12 JAN 25350 PE</b>.</li><li>Tap <b>SELL</b>. Product: <b>NRML</b> or <b>MIS</b> (intraday). Quantity: the number shown on the card.</li><li>Order type <b>LIMIT</b> at about the live price shown. Place it.</li><li>Right after it fills, place a <b>STOP-LOSS BUY</b> order: same option, same quantity, <b>trigger = the stop-loss price</b> on the card (SL or SL-M).</li><li>When you get an <b>EXIT NOW</b> alert (or at ${fvHm(R.sqOff)}), <b>BUY</b> the same option back and cancel the stop-loss order.</li><li>If the card says the stop moved down (trailing), modify your SL order to the new price.</li></ol><p class="dim">Selling an option needs margin (roughly ₹1–1.6 lakh per lot). Start with 1 lot.</p>`,
+  guide:`<h3>📘 How OI Flow works</h3><p><b>Open interest (OI)</b> = how many option contracts are open. Big players mostly <b>sell</b> options.</p><p>We add up the puts and calls near the current ${FV.ix} price every 5 minutes. <b>More puts being written → 🟢 BULLISH</b> (sellers expect the market to hold or rise). <b>More calls → 🔴 BEARISH</b>. Not clear → 🟡 WAIT.</p><p><b>The trade:</b> 🟢 → sell a put ${R.dist.NIFTY} pts (NIFTY) / ${R.dist.SENSEX} pts (SENSEX) below the market; 🔴 → sell a call above. Next week's expiry. You earn if the market does not move against you.</p><p><b>Exits:</b> colour flips, stop-loss (NIFTY ₹${R.sl.NIFTY}, SENSEX ₹${R.sl.SENSEX} above the sold price${R.trail.NIFTY||R.trail.SENSEX?', trailing behind the lowest price':''}), or ${fvHm(R.sqOff)}. Never held overnight.</p><p><b>Honest:</b> some days are choppy and the colour flips several times — those days usually lose a little. Trending days make most of the profit. The paper results show how it is really doing.</p>`,
+  check:`<h3>✅ Daily checklist</h3><ol class="fvol"><li><b>Before 10:00</b> — open the app, check alerts are ON (🔔) and your broker app is logged in.</li><li><b>When a SELL alert comes</b> (10:00 – ${fvHm(R.to)}) — open the card, place the SELL order with the quantity you are comfortable with.</li><li><b>Right away</b> — place the STOP-LOSS order at the price on the card.</li><li><b>EXIT alert or ${fvHm(R.sqOff)}</b> — buy back, cancel the stop-loss order. Nothing overnight.</li><li><b>Evening</b> — look at today's paper result. Never risk money you can't afford to lose.</li></ol>`,
+  menu:`<h3>👤 Account</h3><p>Signed in as <b>${esc(window.__me||'')}</b></p><div class="fvb" style="grid-template-columns:1fr"><button class="fvbtn" id="fvPw">Change password</button><button class="fvbtn" id="fvOut">Sign out</button></div><p class="dim">TradeBot · OI Flow v21.48 · access given by your admin.</p>`}[m]||'';
+  return `<div class="fvmod" role="dialog"><div class="fvmodb">${body}<button class="fvbtn pri" data-fvx style="margin-top:12px;width:100%">Close</button></div></div>`}
+
+/* v21.48 · 👥 MEMBERS (admin only): friends who see only the OI Flow screen. Your current users keep full TradeBot. */
+const MEM={list:[],act:[],arm:{},err:''};
+function memInit(){if(!window.paisaAdmin||!window.paisaAdmin.is()||!window.paisaMembers)return;window.paisaMembers.listen((k,v)=>{if(k==='err')MEM.err=v;else MEM[k==='members'?'list':'act']=v;memRender()});
+  setTimeout(()=>{if(!window.OIF_RULES)window.paisaPubRules(OAS()).catch(()=>{})},4000);memRender()}
+function memRender(){const el=$('#memBox');if(!el||!window.paisaAdmin||!window.paisaAdmin.is())return;const R=OAS(),open=el.querySelector('details')?el.querySelector('details').open:false;
+  const tm=t=>t?new Date(t).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'never';
+  const L=MEM.list.slice().sort((a,b)=>(b.lastLogin||0)-(a.lastLogin||0));
+  el.innerHTML=`<details class="panel set" ${open||MEM.open?'open':''} id="memDet"><summary><h3 style="display:inline">👥 Members · OI Flow only (${L.length})</h3></summary>
+    <p class="note">Friends you add here see <b>only the OI Flow screen</b> (no Aria, TV, AlgoBot or other tabs) and get SELL / EXIT alerts. They follow <b>your AlgoBot settings</b>: ${['NIFTY','SENSEX'].map(n=>`${n} ${R.dist[n]} pts · SL ₹${R.sl[n]||'off'} · trail ₹${R.trail[n]||'off'}${R.tgt[n]?' · target ₹'+R.tgt[n]:''} · ${R.lots[n]} lot`).join(' — ')} · square-off ${hmTx(R.sqOff)}. They can change only their own quantity. Existing logins keep full TradeBot.</p>
+    <div class="jrg"><label>Name<input id="mName" maxlength="60" placeholder="Rahul"></label><label>Email<input id="mEmail" type="email" placeholder="friend@gmail.com" autocomplete="off"></label><label>Temporary password (8+)<input id="mPass" type="text" autocomplete="off" placeholder="they change it at first login"></label></div>
+    <div class="btns"><button class="btn pri" id="mAdd">Add member</button><span class="msg" id="mMsg">${esc(MEM.err||'')}</span></div>
+    ${L.length?L.map(m=>`<div class="memrow"><div><b>${esc(m.name||m.email)}</b> <small class="dim">${esc(m.email)}</small><br><small class="dim">${m.active===false?'⏸ paused · ':''}${m.mustChange?'waiting for first login · ':''}last login ${tm(m.lastLogin)}${m.device?' · '+esc(m.device):''} · ${m.logins||0} logins</small></div>
+      <div class="membtn"><button class="btn mini" data-mr="${m.uid}">Reset password</button><button class="btn mini" data-mp="${m.uid}" data-off="${m.active!==false?1:0}">${m.active===false?'Resume':'Pause'}</button><button class="btn mini danger" data-mx="${m.uid}">${MEM.arm[m.uid]&&Date.now()-MEM.arm[m.uid]<4000?'Tap again':'Remove'}</button></div></div>`).join(''):'<p class="note">No members yet.</p>'}
+    <h3 style="margin-top:14px">📜 Activity log</h3>
+    <div class="memact">${MEM.act.slice(0,80).map(a=>`<div><span>${tm(a.at)}</span><b>${esc(a.email||'')}</b><span>${esc(a.ev)}${a.device?' · '+esc(a.device):''}${a.role==='oif'?' · OI Flow':''}${a.by&&a.ev!=='login'?' · by admin':''}</span></div>`).join('')||'<p class="note">No activity yet.</p>'}</div>
+    <p class="note">Members' alerts and the "Trade to take now" card come from the shared paper trade on the server (every minute), using the settings above. Their real orders are placed by them in their own broker apps; TradeBot never trades for them.</p></details>`;
+  const d=$('#memDet');d.ontoggle=()=>{MEM.open=d.open};const msg=t=>{$('#mMsg').textContent=t};
+  $('#mAdd').onclick=async()=>{const email=$('#mEmail').value.trim(),pass=$('#mPass').value,name=$('#mName').value.trim();if(!email||pass.length<8)return msg('Enter an email and a temporary password of 8+ characters.');
+    msg('Adding…');try{await window.paisaMembers.call('add',{email,pass,name});msg(`Added. Send ${email} the app link, the email and the temporary password.`);['#mEmail','#mPass','#mName'].forEach(k=>$(k).value='')}catch(e){msg(e.message||String(e))}};
+  el.querySelectorAll('[data-mr]').forEach(b=>b.onclick=async()=>{const p=prompt('New temporary password (8+ characters). The member must change it at the next login.');if(!p)return;if(p.length<8)return msg('At least 8 characters.');try{await window.paisaMembers.call('reset',{uid:b.dataset.mr,pass:p});msg('Password reset. Tell the member the new temporary password.')}catch(e){msg(e.message)}});
+  el.querySelectorAll('[data-mp]').forEach(b=>b.onclick=async()=>{try{await window.paisaMembers.call('pause',{uid:b.dataset.mp,off:b.dataset.off==='1'});msg(b.dataset.off==='1'?'Paused: cannot sign in, no alerts.':'Resumed.')}catch(e){msg(e.message)}});
+  el.querySelectorAll('[data-mx]').forEach(b=>b.onclick=async()=>{const u=b.dataset.mx;if(!(MEM.arm[u]&&Date.now()-MEM.arm[u]<4000)){MEM.arm[u]=Date.now();memRender();return}MEM.arm[u]=0;try{await window.paisaMembers.call('remove',{uid:u});msg('Removed: login deleted.')}catch(e){msg(e.message)}})}
 
 function renderAlgoOld(){const el=$('#algoOldBody');if(!el)return;const st=ALGO.state,s=AS(),now=Date.now();
   if(!window.paisaAlgo){el.innerHTML='<div class="empty">Sign in to use AlgoBot.</div>';return}
@@ -6873,10 +7035,10 @@ addEventListener('resize',()=>{if(DP.ui.open||DP.track)dpShow()});
 setTimeout(()=>{if(DP.ui.open||DP.track)dpShow()},2500);
 document.getElementById('mwBtn').onclick=()=>mwOpen();
 document.addEventListener('click',e=>{const b=e.target.closest('#anzExp');if(b)exportAll(b)});
-let booted=false;window.startApp=()=>{if(booted)return;booted=true;document.body.classList.remove('locked');boot();paneStart();setTimeout(backInit,1500)};
+let booted=false;window.startApp=()=>{if(booted)return;booted=true;document.body.classList.remove('locked');if(window.PAISA_ROLE==='oif'){fvBoot();return}boot();paneStart();setTimeout(backInit,1500);setTimeout(memInit,2500)};
 window.appToast=(t,b,ms)=>{try{toast('info',t,b,'',null,ms||5000)}catch(e){}};
 </script>
-<script type="module" src="auth.js?v=21.35"></script>
+<script type="module" src="auth.js?v=21.48"></script>
 <script>
 // login background: drifting neural network with signal pulses, and a boot line. Stops as soon as you're signed in.
 (()=>{const cv=document.getElementById('lgNet');if(!cv)return;const g=cv.getContext('2d');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
