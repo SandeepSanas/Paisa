@@ -1341,7 +1341,7 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.45</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.46</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1484,7 +1484,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.45 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.46 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div class="panel set">
@@ -3934,21 +3934,25 @@ function ogPressure(){const n=GZ.ix,sec=gzSec(),P=GZ.pick[n]&&GZ.pick[n].day===e
    closed at 3:05 pm on its option's expiry day. Fills at the 5-minute close ± slippage (₹0.5 NIFTY / ₹1 SENSEX a side) and charges deducted. */
 const OF={on:false,ix:store.get('pt.ofIx','NIFTY'),day:null,F:null,E:{},at:0,ch:null,bt:null,set:store.get('pt.ofSet',{})};
 const OF_DEF={NIFTY:{trail:30,lots:1},SENSEX:{trail:80,lots:1}},OF_SLIP={NIFTY:0.5,SENSEX:1};
-const ofCfg=n=>({...OF_DEF[n],...(OF.set[n]||{})});
+const ofCfg=n=>{const s=OAS();return {lots:s.lots[n],trail:s.trail[n],sl:s.sl[n],dist:s.dist[n],tgt:s.tgt[n],sq:s.sqOff}};
+/* v21.46 · the OI Flow events with the option at a chosen distance (100 = the main list; 200–500 from feed/oifev_<IX>_<D>) */
+OF.EA={NIFTY:{},SENSEX:{}};
+function ofEvs(n,D){D=+D||100;if(D===100)return OF.E[n]||[];const A=new Map(((OF.EA[n]||{})[D]||[]).map(a=>[a.id,a]));return (OF.E[n]||[]).map(e=>{const a=A.get(e.id);return a?{...e,k:a.k,key:a.key,bars:a.bars||[],fin:a.fin}:{...e,key:null,bars:[]}})}
+async function ofLoadAlt(n,D){D=+D;if(D===100||!OA_DISTS.includes(D))return;const x=await fpFeed(`oifev_${n}_${D}`);OF.EA[n]=OF.EA[n]||{};OF.EA[n][D]=(x&&x.ev)||[]}
 function ofMode(on){OF.on=on;$('#ofBody').hidden=!on;if(!on)return;document.querySelectorAll('#oMode button').forEach(b=>b.classList.toggle('on',b.dataset.m==='of'));
   for(const id of ['#oBody','#jpBody','#ecBody','#gzBody','#osBody','#oIdx','#oExp','#oCalc'])$(id).hidden=true;$('#oUpd').textContent='';ofRender();ofLoad(true)}
-async function ofLoad(force){if(!force&&Date.now()-OF.at<120000)return;OF.at=Date.now();try{const f=await fpFeed('oiflow');if(f)OF.F=f;const e=await fpFeed('oifev_'+OF.ix);if(e)OF.E[OF.ix]=e.ev||[]}catch(x){}OF.bt=null;ofRender()}
+async function ofLoad(force){if(!force&&Date.now()-OF.at<120000)return;OF.at=Date.now();try{const f=await fpFeed('oiflow');if(f)OF.F=f;const e=await fpFeed('oifev_'+OF.ix);if(e)OF.E[OF.ix]=e.ev||[];await ofLoadAlt(OF.ix,ofCfg(OF.ix).dist)}catch(x){}OF.bt=null;ofRender()}
 setInterval(()=>{if(OF.on&&S.view==='opt'&&!document.hidden)ofLoad()},30000);
 const ofDayT=(d,m)=>Date.parse(d+'T00:00:00+05:30')/1000+m*60;
 // replay the strategy over the recorded days with one trailing-stop value (₹ on premium; 0 = no trailing stop)
-function ofSim(n,trail,lots,o={}){const F=OF.F&&OF.F[n],E=OF.E[n]||[];if(!F||!F.days)return {trades:[],open:null};const lot=F.lot||(n==='SENSEX'?20:65),q=lots*lot,slip=OF_SLIP[n],W=(OF.F.win||[600,905]);
+function ofSim(n,trail,lots,o={}){const C=ofCfg(n);o={sl:C.sl,sq:C.sq,tg:C.tgt,dist:C.dist,...o};const F=OF.F&&OF.F[n],E=ofEvs(n,o.dist);if(!F||!F.days)return {trades:[],open:null};const lot=F.lot||(n==='SENSEX'?20:65),q=lots*lot,slip=OF_SLIP[n],W=(OF.F.win||[600,905]);
   const evAt=new Map(E.map(e=>[e.d+'|'+e.m,e])),barMap=new Map();const bar=(e,t)=>{let m=barMap.get(e.id);if(!m){m=new Map(e.bars.map(b=>[b[0],b]));barMap.set(e.id,m)}return m.get(t)};
   const trades=[];let pos=null,pend=null;
   const close=(t,px,why,d,m)=>{const ex=px+slip,pnl=(pos.entry-ex)*q-jrChg('CE',ex*q,pos.entry*q);trades.push({...pos,exitT:t,exitD:d,exitM:m,exit:+ex.toFixed(2),why,pnl:Math.round(pnl)});pos=null};
   for(const day of F.days){const P=day.pts;if(o.sq)pend=null;   // intraday mode (AlgoBot): nothing carries over to the next day
     for(let k=0;k<P.length;k++){const m=P[k][0],rg=day.reg[k],t=ofDayT(day.d,m),inW=m>=W[0]&&m<=W[1];
       if(pos){const b=bar(pos.ev,t);
-        if(b&&(trail>0||o.sl)){if(b[2]>=pos.stop){close(t,Math.max(pos.stop,b[1]),pos.stop<pos.entry+(o.sl||9e9)-0.001&&trail>0?'trail':'stop',day.d,m)}else{pos.best=Math.min(pos.best,b[3]);pos.stop=Math.min(o.sl?pos.entry+o.sl:Infinity,trail>0?pos.best+trail:Infinity)}}
+        if(b&&(trail>0||o.sl||o.tg>0)){if(b[2]>=pos.stop){close(t,Math.max(pos.stop,b[1]),pos.stop<pos.entry+(o.sl||9e9)-0.001&&trail>0?'trail':'stop',day.d,m)}else if(o.tg>0&&b[3]<=pos.entry-o.tg){close(t,Math.min(b[1],pos.entry-o.tg)-slip,'target',day.d,m)}else{pos.best=Math.min(pos.best,b[3]);pos.stop=Math.min(o.sl?pos.entry+o.sl:Infinity,trail>0?pos.best+trail:Infinity)}}
         if(pos&&b){pos.last=b[4];pos.lastT=t}
         if(pos&&pos.ev.exp===day.d&&m>=W[1]&&b)close(t,b[4],'expiry',day.d,m);
         if(pos&&o.sq&&m>=o.sq&&b)close(t,b[4],'sqoff',day.d,m);
@@ -3981,7 +3985,7 @@ function ofDraw(day){const el=$('#ofChart');if(!el)return;const css=k=>getComput
   const T=p=>ofDayT(day.d,p[0])+IST;
   line.setData(day.pts.map((p,k)=>({time:T(p),value:p[1],color:col(day.reg[k])})));spot.setData(day.pts.map(p=>({time:T(p),value:p[2]})));
   zone.setData(day.pts.map((p,k)=>({time:T(p),value:1,color:zc(day.reg[k])})));
-  const ev=(OF.E[OF.ix]||[]).filter(e=>e.d===day.d);
+  const ev=ofEvs(OF.ix,ofCfg(OF.ix).dist).filter(e=>e.d===day.d);
   const cfg=ofCfg(OF.ix),sim=ofSim(OF.ix,cfg.trail,cfg.lots),mk=[],okT=new Set(day.pts.map(p=>ofDayT(day.d,p[0])+IST));
   for(const e of ev){const inf=ofEvInfo(sim,e),g=e.side>0;mk.push({time:ofDayT(e.d,e.m)+IST,position:g?'belowBar':'aboveBar',color:g?'#22e39a':'#ff4d6d',shape:g?'arrowUp':'arrowDown',
     text:inf.k==='hold'?`${g?'BULL':'BEAR'} again · holding ${inf.x.k} ${inf.x.type}`:`${g?'BULL':'BEAR'} signal · ${e.k} ${e.type}`})}
@@ -3995,16 +3999,17 @@ function ofRender(){const b=$('#ofBody');if(!b||b.hidden)return;const n=OF.ix,F=
   if(!days.length){b.innerHTML=tabs+`<div class="panel"><p class="note">No ${n} OI readings yet. ${esc(OF.F.note||'')}</p></div>`;ofWire();return}
   if(!OF.day||!days.some(d=>d.d===OF.day))OF.day=days[days.length-1].d;const day=days.find(d=>d.d===OF.day);
   const ld=days[days.length-1],L=F.live,lastK=ld.pts.length-1,rg=ld.reg[lastK],rgTx=r=>r>0?'<b class="up">🟢 BULL</b>':r<0?'<b class="dn">🔴 BEAR</b>':'<b style="color:#ffc24d">🟡 CHOPPY</b>';
-  const sim=ofSim(n,cfg.trail,cfg.lots),o=sim.open,lastEv=(OF.E[n]||[]).slice(-1)[0];
+  const sim=ofSim(n,cfg.trail,cfg.lots),o=sim.open,lastEv=ofEvs(n,cfg.dist).slice(-1)[0];
   const live=`<div class="panel"><div class="crrow"><span>Now (${esc(ld.d)} ${ld.pts[lastK]?hmTx(ld.pts[lastK][0]):''})</span><span>${rgTx(rg)} · Diff ${ld.pts[lastK][1].toLocaleString('en-IN')}K · spot ${ld.pts[lastK][2].toLocaleString('en-IN')}</span></div>
     ${lastEv?`<div class="crrow"><span>Last signal (${esc(lastEv.d.slice(8))}/${esc(lastEv.d.slice(5,7))})</span><span>${ofEvTx(n,lastEv,ofEvInfo(sim,lastEv),true)}</span></div>`:''}
     <div class="crrow"><span>Paper position (your settings)</span><span>${o?`<b>SHORT ${n} ${o.k} ${o.type}</b> × ${cfg.lots} lot · sold ₹${o.entry} · now ₹${o.last} · lowest ₹${o.best} · stop ₹${cfg.trail>0?(+o.stop).toFixed(1):'—'} · <b class="${o.mtm>=0?'up':'dn'}">${o.mtm>=0?'+':'−'}₹${Math.abs(o.mtm).toLocaleString('en-IN')}</b>`:'flat — waiting for the next 🟢 / 🔴 inside 10:00–3:05'}</span></div>
     <p class="note" style="margin:6px 2px 0">Server reads every 5 min · line expiry ${esc(ld.exp||'—')} · options sold from ${esc(ld.texp||'—')}${/error/i.test(OF.F.note||'')?' · ⚠ '+esc(OF.F.note):''}</p></div>`;
   const dsel=`<div class="seg gzt" style="flex-wrap:wrap">${days.slice(-10).map(d=>`<button class="${d.d===OF.day?'on':''}" data-ofd="${d.d}">${d.d.slice(8,10)}/${d.d.slice(5,7)}</button>`).join('')}</div>`;
-  const set=`<details class="panel"${OF.setOpen?' open':''} data-ofset><summary>⚙ Strategy settings · ${n}: trail ₹${cfg.trail} · ${cfg.lots} lot</summary>
-    <div class="jrg"><label>Lots<input id="ofLots" type="number" min="1" value="${cfg.lots}"></label><label>Trailing stop ₹ on premium (0 = off)<input id="ofTrail" type="number" min="0" step="5" value="${cfg.trail}"></label></div>
+  const set=`<details class="panel"${OF.setOpen?' open':''} data-ofset><summary>⚙ Strategy settings · ${n}: ${cfg.dist} pts away · ${cfg.lots} lot · SL ₹${cfg.sl||'off'} · trail ₹${cfg.trail||'off'}${cfg.tgt?' · target ₹'+cfg.tgt:''} · square-off ${hmTx(cfg.sq)}</summary>
+    <div class="jrg"><label>Distance from spot<select id="ofDist">${OA_DISTS.map(D=>`<option value="${D}" ${D===+cfg.dist?'selected':''}>${D} points</option>`).join('')}</select></label><label>Lots<input id="ofLots" type="number" min="1" value="${cfg.lots}"></label>
+      <label>Stop-loss ₹ above sold (0 = off)<input id="ofSl" type="number" min="0" step="5" value="${cfg.sl}"></label><label>Trailing stop ₹ above lowest (0 = off)<input id="ofTrail" type="number" min="0" step="5" value="${cfg.trail}"></label><label>Target ₹ below sold (0 = off)<input id="ofTg" type="number" min="0" step="5" value="${cfg.tgt}"></label></div>
     <button class="btn ghost" id="ofSave">Save</button>
-    <p class="note">🟢 BULL → sell PE ~100 pts below spot · 🔴 BEAR → sell CE ~100 pts above · next week's expiry · 🟡 hold · exit on the opposite colour (and take the new side) or when the premium rises <b>trail ₹</b> above its lowest since you sold. New trades and colour exits only 10:00 am – 3:05 pm; the trailing stop works all market hours; closed at 3:05 pm on the option's expiry day.<br>⚠ Naked option selling: unlimited risk on gap days, margin about ₹1.2–1.6 lakh per NIFTY lot (check your broker). Paper only.</p></details>`;
+    <p class="note">These are the same settings as AlgoBot (change them here or there). 🟢 BULL → sell PE ${cfg.dist} pts below spot · 🔴 BEAR → sell CE ${cfg.dist} pts above · next week's expiry · 🟡 hold · exit on the opposite colour, stop-loss, trailing stop, target, or the daily square-off at ${hmTx(cfg.sq)}. New trades only ${hmTx(OAS().from)} – ${hmTx(OAS().to)}.<br>⚠ Naked option selling: unlimited risk on gap days, margin about ₹1.2–1.6 lakh per NIFTY lot (check your broker). Paper only.</p></details>`;
   const bt=OF.bt?ofBtHTML(n):`<div class="panel"><button class="btn" id="ofBt">🧪 Run backtest on ${days.length} recorded day${days.length>1?'s':''}</button><p class="note">Replays the strategy exactly as above on every recorded 5-minute reading and real option premium. Free data has no intraday OI for expired weeks, so the history starts from the server's first days and grows daily.</p></div>`;
   b.innerHTML=tabs+live+dsel+`<div class="panel" style="padding:6px"><div class="label" style="margin:2px 6px">Diff (K) = put OI − call OI · ${n} · ${esc(day.d)} <span class="dim">(right scale; spot on the left)</span></div><div id="ofChart" style="height:320px"></div></div><div class="panel" style="padding:6px" id="ofOptP"><div class="label" style="margin:2px 6px" id="ofOptL">Sold option · premium & VWAP</div><div id="ofOpt" style="height:190px"></div><p class="note" id="ofOptN" style="margin:4px 6px"></p></div>`+set+bt;
   if(OF.ch){try{OF.ch.c.remove()}catch(e){}OF.ch=null}ofDraw(day);ofWire();ofOptDraw(n,day,sim)}
@@ -4012,7 +4017,7 @@ function ofRender(){const b=$('#ofBody');if(!b||b.hidden)return;const n=OF.ix,F=
    Premium below VWAP = sellers in control (good for our short); a rise above VWAP is an early warning. Information only — not a rule yet. */
 const OFO={};
 async function ofOptDraw(n,day,sim){const el=$('#ofOpt');if(!el)return;const A=[...sim.trades,...(sim.open?[sim.open]:[])];
-  const tr=A.filter(x=>x.d===day.d).slice(-1)[0]||A.find(x=>x.d<day.d&&(x.exitD==null||x.exitD>=day.d)),ev=(OF.E[n]||[]).filter(e=>e.d===day.d).slice(-1)[0];
+  const tr=A.filter(x=>x.d===day.d).slice(-1)[0]||A.find(x=>x.d<day.d&&(x.exitD==null||x.exitD>=day.d)),ev=ofEvs(n,ofCfg(n).dist).filter(e=>e.d===day.d).slice(-1)[0];
   const o=tr?{key:tr.ev.key,k:tr.k,type:tr.type,exp:tr.exp,entry:tr.d===day.d?tr.entry:null,stop:tr===sim.open?tr.stop:null,exit:tr.exitD===day.d?tr.exit:null}:ev&&ev.key?{key:ev.key,k:ev.k,type:ev.type,exp:ev.exp}:null;
   if(!o){$('#ofOptP').hidden=true;return}$('#ofOptP').hidden=false;$('#ofOptL').innerHTML=`Sold option · <b>${n} ${o.k} ${o.type}</b> <span class="dim">(${esc(o.exp||'')})</span> · premium <span style="color:#e8ecff">━</span> & VWAP <span style="color:#ff9f43">━</span>`;
   const ck=o.key+'|'+day.d;let rows=OFO[ck]&&Date.now()-OFO[ck].at<60000?OFO[ck].rows:null;
@@ -4029,7 +4034,7 @@ async function ofOptDraw(n,day,sim){const el=$('#ofOpt');if(!el)return;const A=[
 const hmTx=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
 function ofBtHTML(n){const R=OF.bt,cfg=ofCfg(n),s=ofStats(R.main),F=OF.F[n],days=F.days.length,rs=v=>(v>=0?'+':'−')+'₹'+Math.abs(Math.round(v)).toLocaleString('en-IN');
   const sweep=R.sweep.map(x=>`<tr><td><b>${x.trail?'₹'+x.trail:'off'}</b>${x.trail===cfg.trail?' ◀ yours':''}</td><td class="t">${x.s.n}</td><td class="t">${x.s.n?Math.round(100*x.s.w/x.s.n)+'%':'—'}</td><td class="t" style="color:var(${x.s.net>=0?'--sbuy':'--ssell'})">${rs(x.s.net)}</td><td class="t">${rs(x.s.dd)}</td></tr>`).join('');
-  const rows=R.main.trades.slice().reverse().slice(0,60).map(x=>`<tr><td>${x.d.slice(8,10)}/${x.d.slice(5,7)} ${hmTx(x.m)}</td><td>${x.side>0?'🟢':'🔴'} ${x.k} ${x.type}</td><td class="t">₹${x.entry} → ₹${x.exit}</td><td>${{trail:'trail stop',stop:'stop-loss',flip:'opposite colour',expiry:'expiry day',sqoff:'square-off'}[x.why]||x.why} ${x.exitD!==x.d?'('+x.exitD.slice(8,10)+'/'+x.exitD.slice(5,7)+')':''}</td><td class="t" style="color:var(${x.pnl>=0?'--sbuy':'--ssell'})">${rs(x.pnl)}</td></tr>`).join('');
+  const rows=R.main.trades.slice().reverse().slice(0,60).map(x=>`<tr><td>${x.d.slice(8,10)}/${x.d.slice(5,7)} ${hmTx(x.m)}</td><td>${x.side>0?'🟢':'🔴'} ${x.k} ${x.type}</td><td class="t">₹${x.entry} → ₹${x.exit}</td><td>${{trail:'trail stop',stop:'stop-loss',target:'target',flip:'opposite colour',expiry:'expiry day',sqoff:'square-off'}[x.why]||x.why} ${x.exitD!==x.d?'('+x.exitD.slice(8,10)+'/'+x.exitD.slice(5,7)+')':''}</td><td class="t" style="color:var(${x.pnl>=0?'--sbuy':'--ssell'})">${rs(x.pnl)}</td></tr>`).join('');
   return `<div class="panel"><div class="label" style="margin:2px 4px 8px">🧪 Backtest · ${n} · ${days} day${days>1?'s':''} · ${cfg.lots} lot · trail ₹${cfg.trail}</div>
    <div class="pap-m"><span>Trades <b>${s.n}</b></span><span>Win rate <b>${s.n?Math.round(100*s.w/s.n)+'%':'—'}</b></span><span>Net after charges <b style="color:var(${s.net>=0?'--sbuy':'--ssell'})">${rs(s.net)}</b></span><span>Avg / trade <b>${rs(s.avg)}</b></span><span>Worst drawdown <b>${rs(s.dd)}</b></span><span>Best / worst <b>${rs(s.best)} / ${rs(s.worst)}</b></span></div>
    <canvas id="ofEq" height="90" style="width:100%;margin-top:8px"></canvas>
@@ -4047,7 +4052,8 @@ function ofWire(){const b=$('#ofBody');
   b.querySelectorAll('[data-ofi]').forEach(x=>x.onclick=()=>{OF.ix=x.dataset.ofi;store.set('pt.ofIx',OF.ix);OF.day=null;OF.bt=null;ofRender();ofLoad(true)});
   b.querySelectorAll('[data-ofd]').forEach(x=>x.onclick=()=>{OF.day=x.dataset.ofd;ofRender()});
   const d=b.querySelector('[data-ofset]');if(d)d.ontoggle=()=>{OF.setOpen=d.open};
-  const sv=$('#ofSave');if(sv)sv.onclick=()=>{const n=OF.ix;OF.set[n]={lots:Math.max(1,Math.round(+$('#ofLots').value||1)),trail:Math.max(0,+$('#ofTrail').value||0)};store.set('pt.ofSet',OF.set);OF.bt=null;ofRender()};
+  const sv=$('#ofSave');if(sv)sv.onclick=async()=>{const n=OF.ix,s=OAS(),v=k=>Math.max(0,+$(k).value||0),D=+$('#ofDist').value;await ofLoadAlt(n,D);
+    await oaSave({dist:{...s.dist,[n]:D},lots:{...s.lots,[n]:Math.max(1,Math.round(+$('#ofLots').value||1))},sl:{...s.sl,[n]:v('#ofSl')},trail:{...s.trail,[n]:v('#ofTrail')},tgt:{...s.tgt,[n]:v('#ofTg')}});OF.bt=null;ofRender()};
   const bt=$('#ofBt');if(bt)bt.onclick=()=>{const n=OF.ix,cfg=ofCfg(n),base=n==='SENSEX'?[40,60,80,120,160,0]:[15,20,30,40,60,0];if(!base.includes(cfg.trail))base.unshift(cfg.trail);
     OF.bt={main:ofSim(n,cfg.trail,cfg.lots),sweep:base.map(t=>({trail:t,s:ofStats(ofSim(n,t,cfg.lots))}))};ofRender()};
   const bx=$('#ofBtX');if(bx)bx.onclick=()=>{OF.bt=null;ofRender()};ofEq()}
@@ -6120,9 +6126,10 @@ function upstoxLoginUrl(){const s=AS();return `https://api.upstox.com/v2/login/a
 /* v21.45 · 🤖 OI FLOW ALGOBOT (PAPER) — runs every minute on the Paisa server (oifalgo.js), even with the app closed.
    Shorts the OI Flow option on each 🟢/🔴 signal (NIFTY + SENSEX, one position each), exits on stop-loss / trailing stop / opposite colour /
    daily square-off / Exit all / kill switch / daily loss limit. Every closed trade goes to the book (CSV / PDF). Never places real orders. */
-const OA_DEF={on:false,idx:{NIFTY:true,SENSEX:true},lots:{NIFTY:1,SENSEX:1},trail:{NIFTY:30,SENSEX:80},sl:{NIFTY:40,SENSEX:100},dayLimit:5000,limitExit:true,from:600,to:905,sqOff:910};
-const OA_SLIP={NIFTY:0.5,SENSEX:1},OA_WHY={stop:'Stop-loss',trail:'Trailing stop',flip:'Opposite colour',sqoff:'Square-off',exitall:'Exit all',kill:'Kill switch',limit:'Loss limit',stale:'Late square-off'};
-const OAS=()=>{const s=ALGO.oifSet||{},m=k=>({...OA_DEF[k],...(s[k]||{})});return {...OA_DEF,...s,idx:m('idx'),lots:m('lots'),trail:m('trail'),sl:m('sl')}};
+const OA_DEF={on:false,idx:{NIFTY:true,SENSEX:true},lots:{NIFTY:1,SENSEX:1},trail:{NIFTY:30,SENSEX:80},sl:{NIFTY:40,SENSEX:100},dist:{NIFTY:100,SENSEX:300},tgt:{NIFTY:0,SENSEX:0},maxTrades:0,dayLimit:5000,limitExit:true,from:600,to:905,sqOff:910};
+const OA_SLIP={NIFTY:0.5,SENSEX:1},OA_WHY={target:'Target',stop:'Stop-loss',trail:'Trailing stop',flip:'Opposite colour',sqoff:'Square-off',exitall:'Exit all',kill:'Kill switch',limit:'Loss limit',stale:'Late square-off'};
+const OAS=()=>{const s=ALGO.oifSet||{},m=k=>({...OA_DEF[k],...(s[k]||{})});return {...OA_DEF,...s,idx:m('idx'),lots:m('lots'),trail:m('trail'),sl:m('sl'),dist:m('dist'),tgt:m('tgt')}};
+const OA_DISTS=[100,200,300,400,500];
 ALGO.oaLtp={};ALGO.oaShow=30;
 const oaHm=m=>`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`,oaMin=v=>{const [h,m]=String(v||'').split(':').map(Number);return h*60+(m||0)};
 const hmIST=ms=>{const d=new Date(ms+IST*1000);return d.getUTCHours()*60+d.getUTCMinutes()};
@@ -6143,7 +6150,7 @@ function oaRenderLive(){const el=$('#oaLive');if(!el)return;const s=OAS(),st=ALG
   const reg=n=>{const L=ALGO.oaFeed&&ALGO.oaFeed[n]&&ALGO.oaFeed[n].live;return L&&L.d===ymdIST(now)?(L.reg>0?'<b class="up">🟢 BULL</b>':L.reg<0?'<b class="dn">🔴 BEAR</b>':'<b style="color:#ffc24d">🟡 CHOPPY</b>'):'—'};
   const card=n=>{const p=pos[n];if(!s.idx[n])return `<div class="anone">${n}: switched off in settings</div>`;
     if(!p)return `<div class="anone">${n}: flat · OI Flow now ${reg(n)} · ${day.killed?'kill switch on':day.limitHit?'loss limit hit':!mkt?'market closed':hmNow<s.from?'entries from '+hmTx(s.from):hmNow>s.to?'no new entries after '+hmTx(s.to):'waiting for a new 🟢 / 🔴 signal'}</div>`;
-    const L=oaLive(p);return `<div class="atrade"><div class="ahd2"><div><b>SHORT ${n} ${p.k} ${p.type}</b> × ${p.lots} lot <small class="dim">(${p.qty} qty · exp ${esc(p.exp||'')})</small><br><small class="dim">OI Flow ${p.side>0?'🟢 BULL':'🔴 BEAR'} ${hmTx(p.sigM)} · sold ${oaDT(p.inT)[1]}</small></div><div class="apnl ${L.mtm>=0?'sup':'sdn'}">${aRs(L.mtm)}<small>before ~₹${Math.round(jrChg('CE',(L.px+OA_SLIP[n])*p.qty,p.entry*p.qty))} charges</small></div></div>
+    const L=oaLive(p);return `<div class="atrade"><div class="ahd2"><div><b>SHORT ${n} ${p.k} ${p.type}</b> × ${p.lots} lot <small class="dim">(${p.qty} qty · ${p.dist||100} pts away · exp ${esc(p.exp||'')}${p.tgt?` · target ₹${(p.entry-p.tgt).toFixed(2)}`:''})</small><br><small class="dim">OI Flow ${p.side>0?'🟢 BULL':'🔴 BEAR'} ${hmTx(p.sigM)} · sold ${oaDT(p.inT)[1]}</small></div><div class="apnl ${L.mtm>=0?'sup':'sdn'}">${aRs(L.mtm)}<small>before ~₹${Math.round(jrChg('CE',(L.px+OA_SLIP[n])*p.qty,p.entry*p.qty))} charges</small></div></div>
       <div class="agrid"><span><i>Sold</i>₹${(+p.entry).toFixed(2)}</span><span><i>Now ${L.live?'<b class="up">● live</b>':'(server, 1 min)'}</i>₹${(+L.px).toFixed(2)}</span><span><i>Lowest</i>₹${(+p.best).toFixed(2)}</span>
       <span><i>Stop ${p.stop<p.entry+p.sl-0.001?'(trailing)':'(stop-loss)'}</i>₹${(+p.stop).toFixed(2)}</span><span><i>Distance to stop</i>₹${(p.stop-L.px).toFixed(1)}</span><span><i>VWAP at entry</i>${p.vwap?`₹${p.vwap} ${p.belowVwap?'<b class="up">below ✓</b>':'<b class="dn">above</b>'}`:'—'}</span></div></div>`};
   el.innerHTML=`<div class="ahead"><div class="apills">${pill(true,'PAPER','paper')}${pill(fresh,fresh?'Server engine ✓ '+istT(st.upd):mkt&&s.on?'Waiting for the server…':'Server engine idle (market closed)')}${day.killed?pill(false,'KILL SWITCH ON'):day.limitHit?pill(false,'Daily loss limit hit'):''}</div>
@@ -6157,11 +6164,14 @@ function oaRenderLive(){const el=$('#oaLive');if(!el)return;const s=OAS(),st=ALG
   on('#oaOn',e=>oaSave({on:e.target.checked}),'onchange');on('#oaExit',()=>{if(armed('oaExit')){oaCmd('exitall');oaRenderLive()}});on('#oaKill',()=>{if(armed('oaKill')){oaCmd('kill');oaRenderLive()}});on('#oaResume',()=>oaCmd('resume'))}
 function oaRenderSet(force){const el=$('#oaSetW');if(!el)return;if(!force&&el.contains(document.activeElement)&&/INPUT|SELECT/.test(document.activeElement.tagName))return;const s=OAS();
   const row=n=>`<div class="oarow"><label class="tg mini"><span><b>${n}</b></span><span class="switch"><input type="checkbox" data-oi="${n}" ${s.idx[n]?'checked':''}><span></span></span></label>
+    <label class="field"><span class="label">Distance</span><select data-od="${n}">${OA_DISTS.map(D=>`<option value="${D}" ${D===+s.dist[n]?'selected':''}>${D} pts</option>`).join('')}</select></label>
     <label class="field"><span class="label">Lots</span><input type="number" min="1" max="50" step="1" data-ol="${n}" value="${s.lots[n]}"></label>
     <label class="field"><span class="label">Stop-loss ₹ above sold</span><input type="number" min="0" step="1" data-os="${n}" value="${s.sl[n]}"></label>
-    <label class="field"><span class="label">Trailing ₹ above lowest</span><input type="number" min="0" step="1" data-ot="${n}" value="${s.trail[n]}"></label></div>`;
-  el.innerHTML=`<details class="aset" id="oaSetBox" ${ALGO.oaSetOpen?'open':''}><summary>⚙ AlgoBot settings · ${['NIFTY','SENSEX'].filter(k=>s.idx[k]).map(k=>`${k} ${s.lots[k]} lot, SL ₹${s.sl[k]}, trail ₹${s.trail[k]}`).join(' · ')} · loss limit ${s.dayLimit>0?aRs0(s.dayLimit):'off'}</summary>
-    ${row('NIFTY')}${row('SENSEX')}<p class="note">Stop-loss and trailing work together: the stop is whichever is lower. 0 = off. Lot size comes from the exchange (NIFTY 65, SENSEX as listed by BSE).</p>
+    <label class="field"><span class="label">Trailing ₹ above lowest</span><input type="number" min="0" step="1" data-ot="${n}" value="${s.trail[n]}"></label>
+    <label class="field"><span class="label">Target ₹ below sold</span><input type="number" min="0" step="1" data-og="${n}" value="${s.tgt[n]}"></label></div>`;
+  el.innerHTML=`<details class="aset" id="oaSetBox" ${ALGO.oaSetOpen?'open':''}><summary>⚙ AlgoBot settings · ${['NIFTY','SENSEX'].filter(k=>s.idx[k]).map(k=>`${k} ${s.dist[k]} pts, ${s.lots[k]} lot, SL ₹${s.sl[k]||'off'}, trail ₹${s.trail[k]||'off'}${s.tgt[k]?', target ₹'+s.tgt[k]:''}`).join(' · ')} · loss limit ${s.dayLimit>0?aRs0(s.dayLimit):'off'}</summary>
+    ${row('NIFTY')}${row('SENSEX')}<p class="note"><b>Distance</b>: how far from the index the option is sold (🟢 put below / 🔴 call above), next week's expiry. <b>Stop-loss</b> and <b>trailing</b> work together: the stop is whichever is lower. <b>Target</b>: buy back when the premium has fallen this many ₹ (0 = off, ride until another exit). Lot size comes from the exchange.</p>
+    <label class="field"><span class="label">Max trades per day, both indices together (0 = no limit)</span><input type="number" min="0" max="20" step="1" id="oaMax" value="${s.maxTrades}"></label>
     <label class="field"><span class="label">Daily loss limit ₹ (booked + open; 0 = off)</span><input type="number" min="0" step="500" id="oaLim" value="${s.dayLimit}"></label>
     <label class="tg"><span>When the limit is hit, also close open positions (otherwise only new trades stop)</span><span class="switch"><input type="checkbox" id="oaLimX" ${s.limitExit?'checked':''}><span></span></span></label>
     <div class="oarow"><label class="field"><span class="label">New trades from</span><input type="time" id="oaFrom" value="${oaHm(s.from)}"></label><label class="field"><span class="label">No new trades after</span><input type="time" id="oaTo" value="${oaHm(s.to)}"></label><label class="field"><span class="label">Square-off (close all)</span><input type="time" id="oaSq" value="${oaHm(s.sqOff)}"></label></div>
@@ -6171,14 +6181,18 @@ function oaRenderSet(force){const el=$('#oaSetW');if(!el)return;if(!force&&el.co
   el.querySelectorAll('[data-ol]').forEach(x=>x.onchange=()=>per('lots',x.dataset.ol,Math.max(1,Math.min(50,Math.round(+x.value||1)))));
   el.querySelectorAll('[data-os]').forEach(x=>x.onchange=()=>per('sl',x.dataset.os,Math.max(0,+x.value||0)));
   el.querySelectorAll('[data-ot]').forEach(x=>x.onchange=()=>per('trail',x.dataset.ot,Math.max(0,+x.value||0)));
+  el.querySelectorAll('[data-og]').forEach(x=>x.onchange=()=>per('tgt',x.dataset.og,Math.max(0,+x.value||0)));
+  el.querySelectorAll('[data-od]').forEach(x=>x.onchange=()=>per('dist',x.dataset.od,+x.value));$('#oaMax').onchange=e=>oaSave({maxTrades:Math.max(0,Math.round(+e.target.value||0))});
   $('#oaLim').onchange=e=>oaSave({dayLimit:Math.max(0,+e.target.value||0)});$('#oaLimX').onchange=e=>oaSave({limitExit:e.target.checked});
   const tm=(id,k,lo,hi)=>$(id).onchange=e=>{const v=oaMin(e.target.value);if(v>=lo&&v<=hi)oaSave({[k]:v});else{toast('sell','Time out of range',`Use ${oaHm(lo)} – ${oaHm(hi)}`);oaRenderSet(true)}};
   tm('#oaFrom','from',555,900);tm('#oaTo','to',570,920);tm('#oaSq','sqOff',580,925);$('#oaBt').onclick=oaBacktest}
-async function oaBacktest(){const out=$('#oaBtOut');if(!out)return;out.innerHTML='<p class="note">Loading recorded OI Flow days…</p>';const s=OAS(),keep={F:OF.F,E:{...OF.E}};
-  try{const f=await fpFeed('oiflow');if(!f)throw new Error('no OI Flow data yet');OF.F=f;for(const n of ['NIFTY','SENSEX']){const e=await fpFeed('oifev_'+n);OF.E[n]=(e&&e.ev)||[]}
-    const R=['NIFTY','SENSEX'].filter(n=>s.idx[n]).map(n=>{const r=ofSim(n,s.trail[n],s.lots[n],{sl:s.sl[n],sq:s.sqOff}),st=ofStats(r),days=(f[n]&&f[n].days||[]).length;return {n,r,st,days}});
-    out.innerHTML=`<table class="oatbl"><tr><th></th><th>Days</th><th>Trades</th><th>Win</th><th>Net after charges</th><th>Worst drawdown</th></tr>${R.map(x=>`<tr><td><b>${x.n}</b></td><td>${x.days}</td><td>${x.st.n}</td><td>${x.st.n?Math.round(100*x.st.w/x.st.n)+'%':'—'}</td><td class="${x.st.net>=0?'up':'dn'}">${aRs(x.st.net)}</td><td class="dn">${aRs(x.st.dd)}</td></tr>`).join('')}</table>
-      <p class="note">Same rules as the live paper bot, on 5-minute premiums (the live bot checks every minute, so real stops can fill a little differently). ${R.some(x=>x.days<20)?'<b>Few days recorded — treat this as a rough first look, not proof.</b>':''}</p>`}
+async function oaBacktest(){const out=$('#oaBtOut');if(!out)return;out.innerHTML='<p class="note">Loading recorded OI Flow days at all 5 distances…</p>';const s=OAS(),keep={F:OF.F,E:{...OF.E}};
+  try{const f=await fpFeed('oiflow');if(!f)throw new Error('no OI Flow data yet');OF.F=f;const IX=['NIFTY','SENSEX'].filter(n=>s.idx[n]);
+    for(const n of IX){const e=await fpFeed('oifev_'+n);OF.E[n]=(e&&e.ev)||[];for(const D of OA_DISTS)await ofLoadAlt(n,D)}
+    const R=IX.map(n=>({n,days:(f[n]&&f[n].days||[]).length,rows:OA_DISTS.map(D=>{const r=ofSim(n,s.trail[n],s.lots[n],{sl:s.sl[n],sq:s.sqOff,tg:s.tgt[n],dist:D});return {D,st:ofStats(r),cnt:ofEvs(n,D).filter(e=>e.key).length}})}));
+    out.innerHTML=R.map(x=>`<div class="label" style="margin-top:8px">${x.n} · ${x.days} recorded day${x.days===1?'':'s'} · your SL ₹${s.sl[x.n]||'off'}, trail ₹${s.trail[x.n]||'off'}${s.tgt[x.n]?', target ₹'+s.tgt[x.n]:''}, ${s.lots[x.n]} lot, square-off ${hmTx(s.sqOff)}</div>
+      <table class="oatbl"><tr><th>Distance</th><th>Trades</th><th>Win</th><th>Net after charges</th><th>Avg / trade</th><th>Worst drawdown</th></tr>${x.rows.map(r=>`<tr${r.D===+s.dist[x.n]?' style="background:rgba(34,211,238,.10)"':''}><td><b>${r.D} pts</b>${r.D===+s.dist[x.n]?' ◀ yours':''}</td><td>${r.st.n}</td><td>${r.st.n?Math.round(100*r.st.w/r.st.n)+'%':'—'}</td><td class="${r.st.net>=0?'up':'dn'}">${r.st.n?aRs(r.st.net):'—'}</td><td>${r.st.n?aRs(r.st.net/r.st.n):'—'}</td><td class="dn">${r.st.n?aRs(r.st.dd):'—'}</td></tr>`).join('')}</table>`).join('')+
+      `<p class="note">Same rules as the live paper bot, on 5-minute premiums (the live bot checks every minute, so real fills differ a little). The same ₹ stop / trail / target is used at every distance — options further away are cheaper, so a ₹ stop is relatively looser there. Older weeks whose options have already expired can only be tested at 100 pts. ${R.some(x=>x.days<20)?'<b>Few days recorded — a rough first look, not proof.</b>':''}</p>`}
   catch(e){out.innerHTML=`<p class="note">Backtest not available: ${esc(e.message||String(e))}</p>`}finally{OF.F=keep.F;OF.E=keep.E}}
 function oaRows(T){return T.map(x=>{const [d1,t1]=oaDT(x.inT),[,t2]=oaDT(x.outT);return {date:d1,in:t1,out:t2,index:x.ix,option:`${x.k} ${x.type}`,expiry:x.exp||'',signal:x.side>0?'BULL':'BEAR',lots:x.lots,qty:x.qty,sold:x.entry,bought_back:x.exit,lowest:x.low,reason:OA_WHY[x.why]||x.why,vwap_at_entry:x.vwap??'',entry_below_vwap:x.belowVwap==null?'':x.belowVwap?'yes':'no',charges:x.chg,net_pnl:x.pnl}})}
 function oaCsv(){const T=oaBook();if(!T.length)return toast('info','Trade book','No trades yet.');const R=oaRows(T.slice().reverse()),cols=Object.keys(R[0]),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
