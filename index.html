@@ -1341,7 +1341,7 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.46</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.47</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1484,7 +1484,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.46 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.47 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div class="panel set">
@@ -3945,11 +3945,11 @@ async function ofLoad(force){if(!force&&Date.now()-OF.at<120000)return;OF.at=Dat
 setInterval(()=>{if(OF.on&&S.view==='opt'&&!document.hidden)ofLoad()},30000);
 const ofDayT=(d,m)=>Date.parse(d+'T00:00:00+05:30')/1000+m*60;
 // replay the strategy over the recorded days with one trailing-stop value (₹ on premium; 0 = no trailing stop)
-function ofSim(n,trail,lots,o={}){const C=ofCfg(n);o={sl:C.sl,sq:C.sq,tg:C.tgt,dist:C.dist,...o};const F=OF.F&&OF.F[n],E=ofEvs(n,o.dist);if(!F||!F.days)return {trades:[],open:null};const lot=F.lot||(n==='SENSEX'?20:65),q=lots*lot,slip=OF_SLIP[n],W=(OF.F.win||[600,905]);
+function ofSim(n,trail,lots,o={}){const C=ofCfg(n);o={sl:C.sl,sq:C.sq,tg:C.tgt,dist:C.dist,mx:OAS().maxTrades,...o};const F=OF.F&&OF.F[n],E=ofEvs(n,o.dist);if(!F||!F.days)return {trades:[],open:null};const lot=F.lot||(n==='SENSEX'?20:65),q=lots*lot,slip=OF_SLIP[n],W=(OF.F.win||[600,905]);
   const evAt=new Map(E.map(e=>[e.d+'|'+e.m,e])),barMap=new Map();const bar=(e,t)=>{let m=barMap.get(e.id);if(!m){m=new Map(e.bars.map(b=>[b[0],b]));barMap.set(e.id,m)}return m.get(t)};
-  const trades=[];let pos=null,pend=null;
+  const trades=[];let pos=null,pend=null,nDay=0;
   const close=(t,px,why,d,m)=>{const ex=px+slip,pnl=(pos.entry-ex)*q-jrChg('CE',ex*q,pos.entry*q);trades.push({...pos,exitT:t,exitD:d,exitM:m,exit:+ex.toFixed(2),why,pnl:Math.round(pnl)});pos=null};
-  for(const day of F.days){const P=day.pts;if(o.sq)pend=null;   // intraday mode (AlgoBot): nothing carries over to the next day
+  for(const day of F.days){const P=day.pts;nDay=0;if(o.sq)pend=null;   // intraday mode (AlgoBot): nothing carries over to the next day
     for(let k=0;k<P.length;k++){const m=P[k][0],rg=day.reg[k],t=ofDayT(day.d,m),inW=m>=W[0]&&m<=W[1];
       if(pos){const b=bar(pos.ev,t);
         if(b&&(trail>0||o.sl||o.tg>0)){if(b[2]>=pos.stop){close(t,Math.max(pos.stop,b[1]),pos.stop<pos.entry+(o.sl||9e9)-0.001&&trail>0?'trail':'stop',day.d,m)}else if(o.tg>0&&b[3]<=pos.entry-o.tg){close(t,Math.min(b[1],pos.entry-o.tg)-slip,'target',day.d,m)}else{pos.best=Math.min(pos.best,b[3]);pos.stop=Math.min(o.sl?pos.entry+o.sl:Infinity,trail>0?pos.best+trail:Infinity)}}
@@ -3959,7 +3959,7 @@ function ofSim(n,trail,lots,o={}){const C=ofCfg(n);o={sl:C.sl,sq:C.sq,tg:C.tgt,d
         if(pos&&inW&&rg===-pos.side&&b)close(t,b[4],'flip',day.d,m)}
       const ev=evAt.get(day.d+'|'+m);if(ev)pend=ev;
       if(pend&&rg!==pend.side&&rg!==0)pend=null;
-      if(!pos&&pend&&inW&&!(o.sq&&m>=o.sq)&&rg===pend.side&&pend.key&&!(pend.exp===day.d&&m>=W[1])){const b=bar(pend,t);if(b){const en=b[4]-slip;if(en>0){pos={ev:pend,side:pend.side,d:day.d,m,entryT:t,entry:+en.toFixed(2),best:b[4],stop:Math.min(o.sl?en+o.sl:Infinity,trail>0?b[4]+trail:Infinity),last:b[4],lastT:t,k:pend.k,type:pend.type,exp:pend.exp}}pend=null}}}}
+      if(!pos&&pend&&inW&&!(o.sq&&m>=o.sq)&&!(o.mx>0&&nDay>=o.mx)&&rg===pend.side&&pend.key&&!(pend.exp===day.d&&m>=W[1])){const b=bar(pend,t);if(b){const en=b[4]-slip;if(en>0){nDay++;pos={ev:pend,side:pend.side,d:day.d,m,entryT:t,entry:+en.toFixed(2),best:b[4],stop:Math.min(o.sl?en+o.sl:Infinity,trail>0?b[4]+trail:Infinity),last:b[4],lastT:t,k:pend.k,type:pend.type,exp:pend.exp}}pend=null}}}}
   let open=null;if(pos){const ex=pos.last+slip;open={...pos,mtm:Math.round((pos.entry-ex)*q-jrChg('CE',ex*q,pos.entry*q))}}
   return {trades,open,q,lot}}
 function ofStats(r){const T=r.trades,n=T.length,w=T.filter(x=>x.pnl>0).length,net=T.reduce((a,x)=>a+x.pnl,0);let peak=0,cum=0,dd=0;for(const x of T){cum+=x.pnl;peak=Math.max(peak,cum);dd=Math.min(dd,cum-peak)}
@@ -6126,7 +6126,7 @@ function upstoxLoginUrl(){const s=AS();return `https://api.upstox.com/v2/login/a
 /* v21.45 · 🤖 OI FLOW ALGOBOT (PAPER) — runs every minute on the Paisa server (oifalgo.js), even with the app closed.
    Shorts the OI Flow option on each 🟢/🔴 signal (NIFTY + SENSEX, one position each), exits on stop-loss / trailing stop / opposite colour /
    daily square-off / Exit all / kill switch / daily loss limit. Every closed trade goes to the book (CSV / PDF). Never places real orders. */
-const OA_DEF={on:false,idx:{NIFTY:true,SENSEX:true},lots:{NIFTY:1,SENSEX:1},trail:{NIFTY:30,SENSEX:80},sl:{NIFTY:40,SENSEX:100},dist:{NIFTY:100,SENSEX:300},tgt:{NIFTY:0,SENSEX:0},maxTrades:0,dayLimit:5000,limitExit:true,from:600,to:905,sqOff:910};
+const OA_DEF={on:false,idx:{NIFTY:true,SENSEX:true},lots:{NIFTY:1,SENSEX:1},trail:{NIFTY:30,SENSEX:80},sl:{NIFTY:25,SENSEX:60},dist:{NIFTY:100,SENSEX:300},tgt:{NIFTY:0,SENSEX:0},maxTrades:0,dayLimit:5000,limitExit:true,from:600,to:905,sqOff:910};
 const OA_SLIP={NIFTY:0.5,SENSEX:1},OA_WHY={target:'Target',stop:'Stop-loss',trail:'Trailing stop',flip:'Opposite colour',sqoff:'Square-off',exitall:'Exit all',kill:'Kill switch',limit:'Loss limit',stale:'Late square-off'};
 const OAS=()=>{const s=ALGO.oifSet||{},m=k=>({...OA_DEF[k],...(s[k]||{})});return {...OA_DEF,...s,idx:m('idx'),lots:m('lots'),trail:m('trail'),sl:m('sl'),dist:m('dist'),tgt:m('tgt')}};
 const OA_DISTS=[100,200,300,400,500];
@@ -6162,7 +6162,8 @@ function oaRenderLive(){const el=$('#oaLive');if(!el)return;const s=OAS(),st=ALG
       <div class="alim"><i>Daily loss limit ${aRs0(used)} of ${s.dayLimit>0?aRs0(s.dayLimit):'off'}</i><span><em style="width:${usedPct}%" class="${usedPct>=80?'hot':''}"></em></span></div></div>`;
   const on=(id,f,ev='onclick')=>{const x=$(id);if(x)x[ev]=f};
   on('#oaOn',e=>oaSave({on:e.target.checked}),'onchange');on('#oaExit',()=>{if(armed('oaExit')){oaCmd('exitall');oaRenderLive()}});on('#oaKill',()=>{if(armed('oaKill')){oaCmd('kill');oaRenderLive()}});on('#oaResume',()=>oaCmd('resume'))}
-function oaRenderSet(force){const el=$('#oaSetW');if(!el)return;if(!force&&el.contains(document.activeElement)&&/INPUT|SELECT/.test(document.activeElement.tagName))return;const s=OAS();
+function oaRenderSet(force){const el=$('#oaSetW');if(!el)return;
+  if(ALGO.oifSet&&!ALGO.oifSet.slMig&&window.paisaAlgo){const o=OAS().sl;ALGO.oifSet.slMig=true;oaSave({sl:{NIFTY:o.NIFTY===40?25:o.NIFTY,SENSEX:o.SENSEX===100?60:o.SENSEX},slMig:true})}if(!force&&el.contains(document.activeElement)&&/INPUT|SELECT/.test(document.activeElement.tagName))return;const s=OAS();
   const row=n=>`<div class="oarow"><label class="tg mini"><span><b>${n}</b></span><span class="switch"><input type="checkbox" data-oi="${n}" ${s.idx[n]?'checked':''}><span></span></span></label>
     <label class="field"><span class="label">Distance</span><select data-od="${n}">${OA_DISTS.map(D=>`<option value="${D}" ${D===+s.dist[n]?'selected':''}>${D} pts</option>`).join('')}</select></label>
     <label class="field"><span class="label">Lots</span><input type="number" min="1" max="50" step="1" data-ol="${n}" value="${s.lots[n]}"></label>
