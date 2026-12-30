@@ -239,7 +239,7 @@ let algoUnsubs = [];
 function algoStop() { for (const u of algoUnsubs) try { u(); } catch (e) {} algoUnsubs = []; }
 function algoStart(uid) { algoStop();
   const on = (k, d) => { try { window.paisaAlgoOn && window.paisaAlgoOn(k, d); } catch (e) {} };
-  for (const k of ['state', 'hist', 'settings', 'login']) algoUnsubs.push(onSnapshot(ref(uid, 'algo', k), s => on(k, s.exists() ? s.data() : null), () => on(k + 'Err', true)));
+  for (const k of ['state', 'hist', 'settings', 'login', 'oifSet', 'oifState', 'oifBook']) algoUnsubs.push(onSnapshot(ref(uid, 'algo', k), s => on(k, s.exists() ? s.data() : null), () => on(k + 'Err', true)));
   // today's Upstox token from the robot's login: also used by the app for market data
   algoUnsubs.push(onSnapshot(ref(uid, 'private', 'upx'), s => { if (s.exists()) on('upx', s.data()); }, () => {}));
   // coming back from Upstox's login page: hand the one-time code to the robot
@@ -250,6 +250,9 @@ function algoStart(uid) { algoStop();
 window.paisaAlgo = {
   settings: async v => { if (!cur) throw new Error('Sign in first'); await setDoc(ref(cur.uid, 'algo', 'settings'), { ...v, updatedAt: Date.now() }); },
   cmd: async type => { if (!cur) throw new Error('Sign in first'); await setDoc(ref(cur.uid, 'algo', 'cmd'), { id: type + '-' + Date.now(), type, at: Date.now() }); },
+  // OI Flow AlgoBot (paper, runs on the Paisa server): my settings and my commands (exit all / kill / resume)
+  oifSet: async v => { if (!cur) throw new Error('Sign in first'); await setDoc(ref(cur.uid, 'algo', 'oifSet'), { ...v, updatedAt: Date.now() }); },
+  oifCmd: async type => { if (!cur) throw new Error('Sign in first'); await setDoc(ref(cur.uid, 'algo', 'oifCmd'), { id: type + '-' + Date.now(), type, at: Date.now() }); },
 };
 window.paisaKronos = {   // the user's own Kronos stock watchlist (max 10), read by the Kronos server
   load: async () => { if (!cur) return []; const d = await getDoc(ref(cur.uid, 'kronos', 'watch')); return d.exists() ? (d.data().list || []) : []; },

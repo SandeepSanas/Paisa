@@ -509,7 +509,11 @@ table.oi td.och:hover{color:var(--cyan)}
 .akill small{display:block;font-size:11px;font-weight:400;letter-spacing:0;opacity:.85}.akill.arm{background:var(--ssell);color:#fff;animation:swPulse 1s infinite}
 .aday{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;border-radius:14px;background:var(--panel);border:1px solid var(--line);margin-bottom:10px}
 .aday i{display:block;font-style:normal;font-size:10.5px;color:var(--dim)}.aday b{font-size:15px;font-variant-numeric:tabular-nums}.aday b small{font-size:11px;color:var(--dim);font-weight:400}
-.alim{grid-column:1/-1}.alim span{display:block;height:6px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:4px}.alim em{display:block;height:100%;background:#f59e0b}.alim em.hot{background:var(--ssell)}
+.alim{grid-column:1/-1}
+.ahist .lbrow{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:3px 0}
+.oarow{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px 10px;align-items:end;padding:6px 0;border-bottom:1px solid var(--line)}.oarow .field{margin:0}
+.ahd2{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.oatbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}.oatbl td,.oatbl th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}.oatbl td:first-child,.oatbl th:first-child{text-align:left}
+#algoOldSum .btn.mini{padding:2px 10px;font-size:11px;margin-left:6px}.alim span{display:block;height:6px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:4px}.alim em{display:block;height:100%;background:#f59e0b}.alim em.hot{background:var(--ssell)}
 .asig{padding:10px;border-radius:14px;border:1px solid var(--line);margin-bottom:10px}.asr{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;padding:4px 0;border-bottom:1px solid var(--line)}.asr:last-child{border:0}.asr .ver{font-weight:800}
 .ahist,.aset{border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-bottom:10px}.ahist summary,.aset summary{cursor:pointer;font-size:13px}
 .ahr{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;font-size:12px;padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
@@ -1337,7 +1341,7 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.44</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.45</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1480,7 +1484,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.44 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.45 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div class="panel set">
@@ -3937,20 +3941,21 @@ async function ofLoad(force){if(!force&&Date.now()-OF.at<120000)return;OF.at=Dat
 setInterval(()=>{if(OF.on&&S.view==='opt'&&!document.hidden)ofLoad()},30000);
 const ofDayT=(d,m)=>Date.parse(d+'T00:00:00+05:30')/1000+m*60;
 // replay the strategy over the recorded days with one trailing-stop value (₹ on premium; 0 = no trailing stop)
-function ofSim(n,trail,lots){const F=OF.F&&OF.F[n],E=OF.E[n]||[];if(!F||!F.days)return {trades:[],open:null};const lot=F.lot||(n==='SENSEX'?20:65),q=lots*lot,slip=OF_SLIP[n],W=(OF.F.win||[600,905]);
+function ofSim(n,trail,lots,o={}){const F=OF.F&&OF.F[n],E=OF.E[n]||[];if(!F||!F.days)return {trades:[],open:null};const lot=F.lot||(n==='SENSEX'?20:65),q=lots*lot,slip=OF_SLIP[n],W=(OF.F.win||[600,905]);
   const evAt=new Map(E.map(e=>[e.d+'|'+e.m,e])),barMap=new Map();const bar=(e,t)=>{let m=barMap.get(e.id);if(!m){m=new Map(e.bars.map(b=>[b[0],b]));barMap.set(e.id,m)}return m.get(t)};
   const trades=[];let pos=null,pend=null;
   const close=(t,px,why,d,m)=>{const ex=px+slip,pnl=(pos.entry-ex)*q-jrChg('CE',ex*q,pos.entry*q);trades.push({...pos,exitT:t,exitD:d,exitM:m,exit:+ex.toFixed(2),why,pnl:Math.round(pnl)});pos=null};
-  for(const day of F.days){const P=day.pts;
+  for(const day of F.days){const P=day.pts;if(o.sq)pend=null;   // intraday mode (AlgoBot): nothing carries over to the next day
     for(let k=0;k<P.length;k++){const m=P[k][0],rg=day.reg[k],t=ofDayT(day.d,m),inW=m>=W[0]&&m<=W[1];
       if(pos){const b=bar(pos.ev,t);
-        if(b&&trail>0){if(b[2]>=pos.stop){close(t,Math.max(pos.stop,b[1]),'trail',day.d,m)}else{pos.best=Math.min(pos.best,b[3]);pos.stop=pos.best+trail}}
+        if(b&&(trail>0||o.sl)){if(b[2]>=pos.stop){close(t,Math.max(pos.stop,b[1]),pos.stop<pos.entry+(o.sl||9e9)-0.001&&trail>0?'trail':'stop',day.d,m)}else{pos.best=Math.min(pos.best,b[3]);pos.stop=Math.min(o.sl?pos.entry+o.sl:Infinity,trail>0?pos.best+trail:Infinity)}}
         if(pos&&b){pos.last=b[4];pos.lastT=t}
         if(pos&&pos.ev.exp===day.d&&m>=W[1]&&b)close(t,b[4],'expiry',day.d,m);
+        if(pos&&o.sq&&m>=o.sq&&b)close(t,b[4],'sqoff',day.d,m);
         if(pos&&inW&&rg===-pos.side&&b)close(t,b[4],'flip',day.d,m)}
       const ev=evAt.get(day.d+'|'+m);if(ev)pend=ev;
       if(pend&&rg!==pend.side&&rg!==0)pend=null;
-      if(!pos&&pend&&inW&&rg===pend.side&&pend.key&&!(pend.exp===day.d&&m>=W[1])){const b=bar(pend,t);if(b){const en=b[4]-slip;if(en>0){pos={ev:pend,side:pend.side,d:day.d,m,entryT:t,entry:+en.toFixed(2),best:b[4],stop:b[4]+trail,last:b[4],lastT:t,k:pend.k,type:pend.type,exp:pend.exp}}pend=null}}}}
+      if(!pos&&pend&&inW&&!(o.sq&&m>=o.sq)&&rg===pend.side&&pend.key&&!(pend.exp===day.d&&m>=W[1])){const b=bar(pend,t);if(b){const en=b[4]-slip;if(en>0){pos={ev:pend,side:pend.side,d:day.d,m,entryT:t,entry:+en.toFixed(2),best:b[4],stop:Math.min(o.sl?en+o.sl:Infinity,trail>0?b[4]+trail:Infinity),last:b[4],lastT:t,k:pend.k,type:pend.type,exp:pend.exp}}pend=null}}}}
   let open=null;if(pos){const ex=pos.last+slip;open={...pos,mtm:Math.round((pos.entry-ex)*q-jrChg('CE',ex*q,pos.entry*q))}}
   return {trades,open,q,lot}}
 function ofStats(r){const T=r.trades,n=T.length,w=T.filter(x=>x.pnl>0).length,net=T.reduce((a,x)=>a+x.pnl,0);let peak=0,cum=0,dd=0;for(const x of T){cum+=x.pnl;peak=Math.max(peak,cum);dd=Math.min(dd,cum-peak)}
@@ -4001,12 +4006,30 @@ function ofRender(){const b=$('#ofBody');if(!b||b.hidden)return;const n=OF.ix,F=
     <button class="btn ghost" id="ofSave">Save</button>
     <p class="note">🟢 BULL → sell PE ~100 pts below spot · 🔴 BEAR → sell CE ~100 pts above · next week's expiry · 🟡 hold · exit on the opposite colour (and take the new side) or when the premium rises <b>trail ₹</b> above its lowest since you sold. New trades and colour exits only 10:00 am – 3:05 pm; the trailing stop works all market hours; closed at 3:05 pm on the option's expiry day.<br>⚠ Naked option selling: unlimited risk on gap days, margin about ₹1.2–1.6 lakh per NIFTY lot (check your broker). Paper only.</p></details>`;
   const bt=OF.bt?ofBtHTML(n):`<div class="panel"><button class="btn" id="ofBt">🧪 Run backtest on ${days.length} recorded day${days.length>1?'s':''}</button><p class="note">Replays the strategy exactly as above on every recorded 5-minute reading and real option premium. Free data has no intraday OI for expired weeks, so the history starts from the server's first days and grows daily.</p></div>`;
-  b.innerHTML=tabs+live+dsel+`<div class="panel" style="padding:6px"><div class="label" style="margin:2px 6px">Diff (K) = put OI − call OI · ${n} · ${esc(day.d)} <span class="dim">(right scale; spot on the left)</span></div><div id="ofChart" style="height:320px"></div></div>`+set+bt;
-  if(OF.ch){try{OF.ch.c.remove()}catch(e){}OF.ch=null}ofDraw(day);ofWire()}
+  b.innerHTML=tabs+live+dsel+`<div class="panel" style="padding:6px"><div class="label" style="margin:2px 6px">Diff (K) = put OI − call OI · ${n} · ${esc(day.d)} <span class="dim">(right scale; spot on the left)</span></div><div id="ofChart" style="height:320px"></div></div><div class="panel" style="padding:6px" id="ofOptP"><div class="label" style="margin:2px 6px" id="ofOptL">Sold option · premium & VWAP</div><div id="ofOpt" style="height:190px"></div><p class="note" id="ofOptN" style="margin:4px 6px"></p></div>`+set+bt;
+  if(OF.ch){try{OF.ch.c.remove()}catch(e){}OF.ch=null}ofDraw(day);ofWire();ofOptDraw(n,day,sim)}
+/* v21.45 · the option the strategy sells on this day: its 1-minute premium, VWAP (volume-weighted average price), sold price and stop.
+   Premium below VWAP = sellers in control (good for our short); a rise above VWAP is an early warning. Information only — not a rule yet. */
+const OFO={};
+async function ofOptDraw(n,day,sim){const el=$('#ofOpt');if(!el)return;const A=[...sim.trades,...(sim.open?[sim.open]:[])];
+  const tr=A.filter(x=>x.d===day.d).slice(-1)[0]||A.find(x=>x.d<day.d&&(x.exitD==null||x.exitD>=day.d)),ev=(OF.E[n]||[]).filter(e=>e.d===day.d).slice(-1)[0];
+  const o=tr?{key:tr.ev.key,k:tr.k,type:tr.type,exp:tr.exp,entry:tr.d===day.d?tr.entry:null,stop:tr===sim.open?tr.stop:null,exit:tr.exitD===day.d?tr.exit:null}:ev&&ev.key?{key:ev.key,k:ev.k,type:ev.type,exp:ev.exp}:null;
+  if(!o){$('#ofOptP').hidden=true;return}$('#ofOptP').hidden=false;$('#ofOptL').innerHTML=`Sold option · <b>${n} ${o.k} ${o.type}</b> <span class="dim">(${esc(o.exp||'')})</span> · premium <span style="color:#e8ecff">━</span> & VWAP <span style="color:#ff9f43">━</span>`;
+  const ck=o.key+'|'+day.d;let rows=OFO[ck]&&Date.now()-OFO[ck].at<60000?OFO[ck].rows:null;
+  if(!rows)try{const k=encodeURIComponent(o.key),today=day.d===ymdIST(Date.now());const j=await upGet(today?`${UAPI}/v3/historical-candle/intraday/${k}/minutes/1`:`${UAPI}/v3/historical-candle/${k}/minutes/1/${day.d}/${day.d}`);
+    rows=upRows(j).filter(x=>ymdIST(x.t*1000)===day.d).sort((a,b)=>a.t-b.t);OFO[ck]={at:Date.now(),rows}}catch(e){rows=[]}
+  if(!$('#ofOpt'))return;if(!rows.length){$('#ofOptN').textContent='Premium data not available for this day.';return}
+  let pv=0,vv=0;const V=rows.map(x=>{pv+=(x.h+x.l+x.c)/3*(x.v||0);vv+=x.v||0;return {time:x.t+IST,value:+(vv?pv/vv:x.c).toFixed(2)}});
+  if(OFO.ch){try{OFO.ch.remove()}catch(e){}}const c=LightweightCharts.createChart(el,{autoSize:true,layout:{background:{type:'solid',color:'transparent'},textColor:'#9aa3b8',fontSize:10},grid:{vertLines:{visible:false},horzLines:{color:'rgba(110,150,255,.07)'}},rightPriceScale:{borderVisible:false},timeScale:{borderVisible:false,timeVisible:true,secondsVisible:false},crosshair:{mode:0}});OFO.ch=c;
+  const pr=c.addLineSeries({color:'#e8ecff',lineWidth:2,priceLineVisible:false,title:'premium'}),vw=c.addLineSeries({color:'#ff9f43',lineWidth:2,lineStyle:0,priceLineVisible:false,title:'VWAP'});
+  pr.setData(rows.map(x=>({time:x.t+IST,value:x.c})));vw.setData(V);
+  if(o.entry)pr.createPriceLine({price:o.entry,color:'#ffd54f',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:'sold'});if(o.stop)pr.createPriceLine({price:+o.stop,color:'#ff4d6d',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:'stop'});
+  if(o.exit)pr.createPriceLine({price:o.exit,color:'#22e39a',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:'exit'});c.timeScale().fitContent();
+  const last=rows[rows.length-1].c,lv=V[V.length-1].value;$("#ofOptN").innerHTML=`Now ₹${(+last).toFixed(2)} vs VWAP ₹${lv} → ${last<lv?'<b class="up">below VWAP: sellers in control</b>':'<b class="dn">above VWAP: buyers pushing — warning for a short</b>'} · information only`}
 const hmTx=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
 function ofBtHTML(n){const R=OF.bt,cfg=ofCfg(n),s=ofStats(R.main),F=OF.F[n],days=F.days.length,rs=v=>(v>=0?'+':'−')+'₹'+Math.abs(Math.round(v)).toLocaleString('en-IN');
   const sweep=R.sweep.map(x=>`<tr><td><b>${x.trail?'₹'+x.trail:'off'}</b>${x.trail===cfg.trail?' ◀ yours':''}</td><td class="t">${x.s.n}</td><td class="t">${x.s.n?Math.round(100*x.s.w/x.s.n)+'%':'—'}</td><td class="t" style="color:var(${x.s.net>=0?'--sbuy':'--ssell'})">${rs(x.s.net)}</td><td class="t">${rs(x.s.dd)}</td></tr>`).join('');
-  const rows=R.main.trades.slice().reverse().slice(0,60).map(x=>`<tr><td>${x.d.slice(8,10)}/${x.d.slice(5,7)} ${hmTx(x.m)}</td><td>${x.side>0?'🟢':'🔴'} ${x.k} ${x.type}</td><td class="t">₹${x.entry} → ₹${x.exit}</td><td>${{trail:'trail stop',flip:'opposite colour',expiry:'expiry day'}[x.why]||x.why} ${x.exitD!==x.d?'('+x.exitD.slice(8,10)+'/'+x.exitD.slice(5,7)+')':''}</td><td class="t" style="color:var(${x.pnl>=0?'--sbuy':'--ssell'})">${rs(x.pnl)}</td></tr>`).join('');
+  const rows=R.main.trades.slice().reverse().slice(0,60).map(x=>`<tr><td>${x.d.slice(8,10)}/${x.d.slice(5,7)} ${hmTx(x.m)}</td><td>${x.side>0?'🟢':'🔴'} ${x.k} ${x.type}</td><td class="t">₹${x.entry} → ₹${x.exit}</td><td>${{trail:'trail stop',stop:'stop-loss',flip:'opposite colour',expiry:'expiry day',sqoff:'square-off'}[x.why]||x.why} ${x.exitD!==x.d?'('+x.exitD.slice(8,10)+'/'+x.exitD.slice(5,7)+')':''}</td><td class="t" style="color:var(${x.pnl>=0?'--sbuy':'--ssell'})">${rs(x.pnl)}</td></tr>`).join('');
   return `<div class="panel"><div class="label" style="margin:2px 4px 8px">🧪 Backtest · ${n} · ${days} day${days>1?'s':''} · ${cfg.lots} lot · trail ₹${cfg.trail}</div>
    <div class="pap-m"><span>Trades <b>${s.n}</b></span><span>Win rate <b>${s.n?Math.round(100*s.w/s.n)+'%':'—'}</b></span><span>Net after charges <b style="color:var(${s.net>=0?'--sbuy':'--ssell'})">${rs(s.net)}</b></span><span>Avg / trade <b>${rs(s.avg)}</b></span><span>Worst drawdown <b>${rs(s.dd)}</b></span><span>Best / worst <b>${rs(s.best)} / ${rs(s.worst)}</b></span></div>
    <canvas id="ofEq" height="90" style="width:100%;margin-top:8px"></canvas>
@@ -6094,7 +6117,108 @@ async function algoCmd(type){try{await window.paisaAlgo.cmd(type);toast('info','
 // two taps for anything that touches money
 function armed(k){const t=ALGO.arm[k]||0;if(Date.now()-t<4000){ALGO.arm[k]=0;return true}ALGO.arm[k]=Date.now();renderAlgo();setTimeout(()=>{if(ALGO.arm[k])renderAlgo()},4100);return false}
 function upstoxLoginUrl(){const s=AS();return `https://api.upstox.com/v2/login/authorization/dialog?response_type=code&client_id=${encodeURIComponent(s.apiKey)}&redirect_uri=${encodeURIComponent(appUrl())}&state=algobot`}
-function renderAlgo(){const el=$('#algoBody');if(!el)return;const st=ALGO.state,s=AS(),now=Date.now();
+/* v21.45 · 🤖 OI FLOW ALGOBOT (PAPER) — runs every minute on the Paisa server (oifalgo.js), even with the app closed.
+   Shorts the OI Flow option on each 🟢/🔴 signal (NIFTY + SENSEX, one position each), exits on stop-loss / trailing stop / opposite colour /
+   daily square-off / Exit all / kill switch / daily loss limit. Every closed trade goes to the book (CSV / PDF). Never places real orders. */
+const OA_DEF={on:false,idx:{NIFTY:true,SENSEX:true},lots:{NIFTY:1,SENSEX:1},trail:{NIFTY:30,SENSEX:80},sl:{NIFTY:40,SENSEX:100},dayLimit:5000,limitExit:true,from:600,to:905,sqOff:910};
+const OA_SLIP={NIFTY:0.5,SENSEX:1},OA_WHY={stop:'Stop-loss',trail:'Trailing stop',flip:'Opposite colour',sqoff:'Square-off',exitall:'Exit all',kill:'Kill switch',limit:'Loss limit',stale:'Late square-off'};
+const OAS=()=>{const s=ALGO.oifSet||{},m=k=>({...OA_DEF[k],...(s[k]||{})});return {...OA_DEF,...s,idx:m('idx'),lots:m('lots'),trail:m('trail'),sl:m('sl')}};
+ALGO.oaLtp={};ALGO.oaShow=30;
+const oaHm=m=>`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`,oaMin=v=>{const [h,m]=String(v||'').split(':').map(Number);return h*60+(m||0)};
+const hmIST=ms=>{const d=new Date(ms+IST*1000);return d.getUTCHours()*60+d.getUTCMinutes()};
+const oaDT=sec=>{const d=new Date((sec+IST)*1000).toISOString();return [d.slice(0,10),d.slice(11,16)]};
+async function oaSave(patch){const v={...OAS(),...patch};ALGO.oifSet=v;oaRenderLive();try{await window.paisaAlgo.oifSet(v)}catch(e){toast('sell','Could not save AlgoBot settings',e.message)}}
+async function oaCmd(t){try{await window.paisaAlgo.oifCmd(t);toast('info','AlgoBot (paper)',{exitall:'Closing all paper positions within a minute…',kill:'Kill switch sent: closes all positions and stops for today…',resume:'Resumed for today.'}[t]||'Sent')}catch(e){toast('sell','AlgoBot',e.message)}}
+function oaLive(p){const q=ALGO.oaLtp[p.key],px=q&&Date.now()-q.at<30000?q.p:p.last;return {px,live:!!(q&&Date.now()-q.at<30000),mtm:Math.round((p.entry-(px+OA_SLIP[p.ix]))*p.qty)}}
+function oaBook(){return ((ALGO.oifBook&&ALGO.oifBook.t)||[]).slice().sort((a,b)=>b.outT-a.outT)}
+function oaStats(T){const n=T.length,w=T.filter(x=>x.pnl>0).length,net=T.reduce((a,x)=>a+x.pnl,0);let streak=0,worstStreak=0,peak=0,cum=0,dd=0;
+  for(const x of T.slice().sort((a,b)=>a.outT-b.outT)){if(x.pnl<=0){streak++;worstStreak=Math.max(worstStreak,streak)}else streak=0;cum+=x.pnl;peak=Math.max(peak,cum);dd=Math.min(dd,cum-peak)}
+  const grp=f=>{const g=T.filter(f);return g.length?{n:g.length,w:Math.round(100*g.filter(x=>x.pnl>0).length/g.length),net:g.reduce((a,x)=>a+x.pnl,0)}:null};
+  return {n,w,net,avg:n?net/n:0,best:n?Math.max(...T.map(x=>x.pnl)):0,worst:n?Math.min(...T.map(x=>x.pnl)):0,worstStreak,dd,chg:T.reduce((a,x)=>a+(x.chg||0),0),
+    below:grp(x=>x.belowVwap===true),above:grp(x=>x.belowVwap===false),N:grp(x=>x.ix==='NIFTY'),S:grp(x=>x.ix==='SENSEX')}}
+function oaRenderLive(){const el=$('#oaLive');if(!el)return;const s=OAS(),st=ALGO.oifState||{},now=Date.now(),day=st.day&&st.day.d===ymdIST(now)?st.day:{realized:0,trades:0,wins:0},pos=st.pos||{};
+  const fresh=st.upd&&now-st.upd<180000,hmNow=hmIST(now),mkt=[1,2,3,4,5].includes(new Date(now+IST*1000).getUTCDay())&&hmNow>=595&&hmNow<=935;
+  const openTot=Object.values(pos).reduce((a,p)=>a+oaLive(p).mtm,0),today=day.realized+openTot,B=oaBook(),allNet=B.reduce((a,x)=>a+x.pnl,0)+openTot;
+  const used=Math.max(0,-today),usedPct=s.dayLimit>0?Math.min(100,used/s.dayLimit*100):0;const pill=(ok,txt,cls='')=>`<span class="apill ${ok?'ok':'no'} ${cls}">${txt}</span>`;
+  const reg=n=>{const L=ALGO.oaFeed&&ALGO.oaFeed[n]&&ALGO.oaFeed[n].live;return L&&L.d===ymdIST(now)?(L.reg>0?'<b class="up">🟢 BULL</b>':L.reg<0?'<b class="dn">🔴 BEAR</b>':'<b style="color:#ffc24d">🟡 CHOPPY</b>'):'—'};
+  const card=n=>{const p=pos[n];if(!s.idx[n])return `<div class="anone">${n}: switched off in settings</div>`;
+    if(!p)return `<div class="anone">${n}: flat · OI Flow now ${reg(n)} · ${day.killed?'kill switch on':day.limitHit?'loss limit hit':!mkt?'market closed':hmNow<s.from?'entries from '+hmTx(s.from):hmNow>s.to?'no new entries after '+hmTx(s.to):'waiting for a new 🟢 / 🔴 signal'}</div>`;
+    const L=oaLive(p);return `<div class="atrade"><div class="ahd2"><div><b>SHORT ${n} ${p.k} ${p.type}</b> × ${p.lots} lot <small class="dim">(${p.qty} qty · exp ${esc(p.exp||'')})</small><br><small class="dim">OI Flow ${p.side>0?'🟢 BULL':'🔴 BEAR'} ${hmTx(p.sigM)} · sold ${oaDT(p.inT)[1]}</small></div><div class="apnl ${L.mtm>=0?'sup':'sdn'}">${aRs(L.mtm)}<small>before ~₹${Math.round(jrChg('CE',(L.px+OA_SLIP[n])*p.qty,p.entry*p.qty))} charges</small></div></div>
+      <div class="agrid"><span><i>Sold</i>₹${(+p.entry).toFixed(2)}</span><span><i>Now ${L.live?'<b class="up">● live</b>':'(server, 1 min)'}</i>₹${(+L.px).toFixed(2)}</span><span><i>Lowest</i>₹${(+p.best).toFixed(2)}</span>
+      <span><i>Stop ${p.stop<p.entry+p.sl-0.001?'(trailing)':'(stop-loss)'}</i>₹${(+p.stop).toFixed(2)}</span><span><i>Distance to stop</i>₹${(p.stop-L.px).toFixed(1)}</span><span><i>VWAP at entry</i>${p.vwap?`₹${p.vwap} ${p.belowVwap?'<b class="up">below ✓</b>':'<b class="dn">above</b>'}`:'—'}</span></div></div>`};
+  el.innerHTML=`<div class="ahead"><div class="apills">${pill(true,'PAPER','paper')}${pill(fresh,fresh?'Server engine ✓ '+istT(st.upd):mkt&&s.on?'Waiting for the server…':'Server engine idle (market closed)')}${day.killed?pill(false,'KILL SWITCH ON'):day.limitHit?pill(false,'Daily loss limit hit'):''}</div>
+    <label class="amain"><span><b>OI Flow AlgoBot ${s.on?'ON':'OFF'}</b><small>${s.on?`Shorts the OI Flow option on ${['NIFTY','SENSEX'].filter(k=>s.idx[k]).join(' + ')||'no index'} · ${hmTx(s.from)}–${hmTx(s.to)} · square-off ${hmTx(s.sqOff)} · paper`:'Turn on to paper-trade OI Flow signals'}</small></span><span class="switch"><input type="checkbox" id="oaOn" ${s.on?'checked':''}><span></span></span></label></div>
+    ${card('NIFTY')}${card('SENSEX')}
+    <div class="abtns"><button class="btn ${ALGO.arm.oaExit?'warn':''}" id="oaExit" ${Object.keys(pos).length?'':'disabled'}>${ALGO.arm.oaExit?'Tap again: EXIT ALL':'Exit all positions'}</button></div>
+    ${day.killed?`<button class="btn wide" id="oaResume">Resume (clear kill switch for today)</button>`:`<button class="akill ${ALGO.arm.oaKill?'arm':''}" id="oaKill">${ALGO.arm.oaKill?'TAP AGAIN TO STOP EVERYTHING':'KILL SWITCH'}<small>${ALGO.arm.oaKill?'Closes all paper positions, no more trades today':'Exit all · stop for today'}</small></button>`}
+    <div class="aday"><div><i>Today booked</i><b class="${day.realized>=0?'sup':'sdn'}">${aRs(day.realized)}</b></div><div><i>Open now</i><b class="${openTot>=0?'sup':'sdn'}">${Object.keys(pos).length?aRs(openTot):'—'}</b></div><div><i>Since start</i><b class="${allNet>=0?'sup':'sdn'}">${aRs(allNet)}</b></div>
+      <div class="alim"><i>Daily loss limit ${aRs0(used)} of ${s.dayLimit>0?aRs0(s.dayLimit):'off'}</i><span><em style="width:${usedPct}%" class="${usedPct>=80?'hot':''}"></em></span></div></div>`;
+  const on=(id,f,ev='onclick')=>{const x=$(id);if(x)x[ev]=f};
+  on('#oaOn',e=>oaSave({on:e.target.checked}),'onchange');on('#oaExit',()=>{if(armed('oaExit')){oaCmd('exitall');oaRenderLive()}});on('#oaKill',()=>{if(armed('oaKill')){oaCmd('kill');oaRenderLive()}});on('#oaResume',()=>oaCmd('resume'))}
+function oaRenderSet(force){const el=$('#oaSetW');if(!el)return;if(!force&&el.contains(document.activeElement)&&/INPUT|SELECT/.test(document.activeElement.tagName))return;const s=OAS();
+  const row=n=>`<div class="oarow"><label class="tg mini"><span><b>${n}</b></span><span class="switch"><input type="checkbox" data-oi="${n}" ${s.idx[n]?'checked':''}><span></span></span></label>
+    <label class="field"><span class="label">Lots</span><input type="number" min="1" max="50" step="1" data-ol="${n}" value="${s.lots[n]}"></label>
+    <label class="field"><span class="label">Stop-loss ₹ above sold</span><input type="number" min="0" step="1" data-os="${n}" value="${s.sl[n]}"></label>
+    <label class="field"><span class="label">Trailing ₹ above lowest</span><input type="number" min="0" step="1" data-ot="${n}" value="${s.trail[n]}"></label></div>`;
+  el.innerHTML=`<details class="aset" id="oaSetBox" ${ALGO.oaSetOpen?'open':''}><summary>⚙ AlgoBot settings · ${['NIFTY','SENSEX'].filter(k=>s.idx[k]).map(k=>`${k} ${s.lots[k]} lot, SL ₹${s.sl[k]}, trail ₹${s.trail[k]}`).join(' · ')} · loss limit ${s.dayLimit>0?aRs0(s.dayLimit):'off'}</summary>
+    ${row('NIFTY')}${row('SENSEX')}<p class="note">Stop-loss and trailing work together: the stop is whichever is lower. 0 = off. Lot size comes from the exchange (NIFTY 65, SENSEX as listed by BSE).</p>
+    <label class="field"><span class="label">Daily loss limit ₹ (booked + open; 0 = off)</span><input type="number" min="0" step="500" id="oaLim" value="${s.dayLimit}"></label>
+    <label class="tg"><span>When the limit is hit, also close open positions (otherwise only new trades stop)</span><span class="switch"><input type="checkbox" id="oaLimX" ${s.limitExit?'checked':''}><span></span></span></label>
+    <div class="oarow"><label class="field"><span class="label">New trades from</span><input type="time" id="oaFrom" value="${oaHm(s.from)}"></label><label class="field"><span class="label">No new trades after</span><input type="time" id="oaTo" value="${oaHm(s.to)}"></label><label class="field"><span class="label">Square-off (close all)</span><input type="time" id="oaSq" value="${oaHm(s.sqOff)}"></label></div>
+    <div class="abtns"><button class="btn" id="oaBt">🧪 Backtest these settings on recorded OI Flow days</button></div><div id="oaBtOut"></div></details>`;
+  const box=$('#oaSetBox');box.ontoggle=()=>{ALGO.oaSetOpen=box.open};const per=(k,n,v)=>oaSave({[k]:{...s[k],[n]:v}});
+  el.querySelectorAll('[data-oi]').forEach(x=>x.onchange=()=>per('idx',x.dataset.oi,x.checked));
+  el.querySelectorAll('[data-ol]').forEach(x=>x.onchange=()=>per('lots',x.dataset.ol,Math.max(1,Math.min(50,Math.round(+x.value||1)))));
+  el.querySelectorAll('[data-os]').forEach(x=>x.onchange=()=>per('sl',x.dataset.os,Math.max(0,+x.value||0)));
+  el.querySelectorAll('[data-ot]').forEach(x=>x.onchange=()=>per('trail',x.dataset.ot,Math.max(0,+x.value||0)));
+  $('#oaLim').onchange=e=>oaSave({dayLimit:Math.max(0,+e.target.value||0)});$('#oaLimX').onchange=e=>oaSave({limitExit:e.target.checked});
+  const tm=(id,k,lo,hi)=>$(id).onchange=e=>{const v=oaMin(e.target.value);if(v>=lo&&v<=hi)oaSave({[k]:v});else{toast('sell','Time out of range',`Use ${oaHm(lo)} – ${oaHm(hi)}`);oaRenderSet(true)}};
+  tm('#oaFrom','from',555,900);tm('#oaTo','to',570,920);tm('#oaSq','sqOff',580,925);$('#oaBt').onclick=oaBacktest}
+async function oaBacktest(){const out=$('#oaBtOut');if(!out)return;out.innerHTML='<p class="note">Loading recorded OI Flow days…</p>';const s=OAS(),keep={F:OF.F,E:{...OF.E}};
+  try{const f=await fpFeed('oiflow');if(!f)throw new Error('no OI Flow data yet');OF.F=f;for(const n of ['NIFTY','SENSEX']){const e=await fpFeed('oifev_'+n);OF.E[n]=(e&&e.ev)||[]}
+    const R=['NIFTY','SENSEX'].filter(n=>s.idx[n]).map(n=>{const r=ofSim(n,s.trail[n],s.lots[n],{sl:s.sl[n],sq:s.sqOff}),st=ofStats(r),days=(f[n]&&f[n].days||[]).length;return {n,r,st,days}});
+    out.innerHTML=`<table class="oatbl"><tr><th></th><th>Days</th><th>Trades</th><th>Win</th><th>Net after charges</th><th>Worst drawdown</th></tr>${R.map(x=>`<tr><td><b>${x.n}</b></td><td>${x.days}</td><td>${x.st.n}</td><td>${x.st.n?Math.round(100*x.st.w/x.st.n)+'%':'—'}</td><td class="${x.st.net>=0?'up':'dn'}">${aRs(x.st.net)}</td><td class="dn">${aRs(x.st.dd)}</td></tr>`).join('')}</table>
+      <p class="note">Same rules as the live paper bot, on 5-minute premiums (the live bot checks every minute, so real stops can fill a little differently). ${R.some(x=>x.days<20)?'<b>Few days recorded — treat this as a rough first look, not proof.</b>':''}</p>`}
+  catch(e){out.innerHTML=`<p class="note">Backtest not available: ${esc(e.message||String(e))}</p>`}finally{OF.F=keep.F;OF.E=keep.E}}
+function oaRows(T){return T.map(x=>{const [d1,t1]=oaDT(x.inT),[,t2]=oaDT(x.outT);return {date:d1,in:t1,out:t2,index:x.ix,option:`${x.k} ${x.type}`,expiry:x.exp||'',signal:x.side>0?'BULL':'BEAR',lots:x.lots,qty:x.qty,sold:x.entry,bought_back:x.exit,lowest:x.low,reason:OA_WHY[x.why]||x.why,vwap_at_entry:x.vwap??'',entry_below_vwap:x.belowVwap==null?'':x.belowVwap?'yes':'no',charges:x.chg,net_pnl:x.pnl}})}
+function oaCsv(){const T=oaBook();if(!T.length)return toast('info','Trade book','No trades yet.');const R=oaRows(T.slice().reverse()),cols=Object.keys(R[0]),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  dlBlob(new Blob([cols.join(',')+'\n'+R.map(r=>cols.map(c=>q(r[c])).join(',')).join('\n')],{type:'text/csv'}),'algobot-oiflow-book-'+ymdIST(Date.now())+'.csv')}
+async function oaPdf(){const T=oaBook();if(!T.length)return toast('info','Trade book','No trades yet.');toast('info','Trade book','Making the PDF…');
+  try{const ld=u=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${u}"]`))return ok();const sc=document.createElement('script');sc.src=u;sc.onload=ok;sc.onerror=()=>no(new Error('could not load the PDF maker'));document.head.appendChild(sc)});
+    await ld('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');await ld('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js');
+    const {jsPDF}=window.jspdf,d=new jsPDF({orientation:'landscape',unit:'pt',format:'a4'}),st=oaStats(T),R=oaRows(T.slice().reverse()),rs=v=>(v<0?'-':'')+'Rs '+Math.abs(Math.round(v)).toLocaleString('en-IN');
+    d.setFontSize(15);d.text('TradeBot · OI Flow AlgoBot (paper) · trade book',36,40);d.setFontSize(9.5);
+    d.text(`Made ${new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})} IST · ${st.n} trades · win ${st.n?Math.round(100*st.w/st.n):0}% · net after charges ${rs(st.net)} · average ${rs(st.avg)} · best ${rs(st.best)} · worst ${rs(st.worst)} · worst losing streak ${st.worstStreak} · worst drawdown ${rs(st.dd)} · charges ${rs(st.chg)}`,36,58,{maxWidth:770});
+    d.autoTable({startY:76,styles:{fontSize:7.5,cellPadding:3},headStyles:{fillColor:[20,30,60]},head:[['Date','In','Out','Index','Option','Expiry','Signal','Lots','Sold','Bought back','Lowest','Reason','Below VWAP','Charges','Net P&L']],
+      body:R.map(r=>[r.date,r.in,r.out,r.index,r.option,r.expiry,r.signal,r.lots,r.sold,r.bought_back,r.lowest,r.reason,r.entry_below_vwap,r.charges,r.net_pnl]),
+      didParseCell:c=>{if(c.section==='body'&&c.column.index===14)c.cell.styles.textColor=+c.cell.raw>=0?[10,140,80]:[200,30,50]}});
+    d.save('algobot-oiflow-book-'+ymdIST(Date.now())+'.pdf')}catch(e){toast('sell','PDF',e.message+' — use CSV instead')}}
+function oaRenderBook(){const el=$('#oaBookW');if(!el)return;const T=oaBook(),st=oaStats(T),pct=g=>g?`${g.w}% win · ${aRs(g.net)} (${g.n})`:'—';
+  el.innerHTML=`<details class="ahist" id="oaBookBox" ${ALGO.oaBookOpen!==false?'open':''}><summary>📒 Trade book · ${st.n} trade${st.n===1?'':'s'} · ${aRs(st.net)}</summary>
+    ${st.n?`<div class="aday"><div><i>Win rate</i><b>${Math.round(100*st.w/st.n)}%</b></div><div><i>Net after charges</i><b class="${st.net>=0?'sup':'sdn'}">${aRs(st.net)}</b></div><div><i>Avg / trade</i><b>${aRs(st.avg)}</b></div>
+      <div><i>Best / worst</i><b>${aRs(st.best)} / ${aRs(st.worst)}</b></div><div><i>Worst losing streak</i><b>${st.worstStreak}</b></div><div><i>Worst drawdown</i><b class="sdn">${aRs(st.dd)}</b></div></div>
+      <div class="lbrow"><span>NIFTY</span><b>${pct(st.N)}</b></div><div class="lbrow"><span>SENSEX</span><b>${pct(st.S)}</b></div>
+      <div class="lbrow"><span>Entered below VWAP</span><b>${pct(st.below)}</b></div><div class="lbrow"><span>Entered above VWAP</span><b>${pct(st.above)}</b></div>
+      <p class="note">The VWAP rows show whether a "sell only below VWAP" filter would have helped. Judge it only after 30+ trades.</p>`:'<p class="note">No closed trades yet. Each closed paper trade is saved here automatically.</p>'}
+    <div class="abtns"><button class="btn" id="oaCsv">⬇ CSV (Excel)</button><button class="btn" id="oaPdf">⬇ PDF</button></div>
+    ${T.slice(0,ALGO.oaShow).map(x=>{const [d1,t1]=oaDT(x.inT),[,t2]=oaDT(x.outT);return `<div class="ahr"><span>${d1.slice(8)}/${d1.slice(5,7)} ${t1}–${t2}</span><b>${x.ix} ${x.k} ${x.type} <small class="dim">₹${x.entry} → ₹${x.exit} · ${OA_WHY[x.why]||x.why}${x.belowVwap==null?'':x.belowVwap?' · below VWAP':' · above VWAP'}</small></b><span class="${x.pnl>=0?'up':'dn'}">${aRs(x.pnl)}</span></div>`}).join('')}
+    ${T.length>ALGO.oaShow?`<button class="btn wide" id="oaMore">Show more (${T.length-ALGO.oaShow} older)</button>`:''}</details>`;
+  const b=$('#oaBookBox');b.ontoggle=()=>{ALGO.oaBookOpen=b.open};$('#oaCsv').onclick=oaCsv;$('#oaPdf').onclick=oaPdf;const m=$('#oaMore');if(m)m.onclick=()=>{ALGO.oaShow+=50;oaRenderBook()}}
+// live prices for open positions every 5 s while AlgoBot is on screen (your Upstox token, read-only); the OI Flow colour every 2 min
+async function oaPoll(){if(S.view!=='algo'||document.hidden)return;const pos=Object.values((ALGO.oifState||{}).pos||{});
+  if(pos.length&&CFG.token)try{const j=await upGet(`${UAPI}/v2/market-quote/ltp?instrument_key=${pos.map(p=>encodeURIComponent(p.key)).join(',')}`);
+    for(const v of Object.values((j&&j.data)||{}))if(v&&v.instrument_token&&v.last_price)ALGO.oaLtp[v.instrument_token]={p:+v.last_price,at:Date.now()};oaRenderLive()}catch(e){}
+  if(!ALGO.oaFeedAt||Date.now()-ALGO.oaFeedAt>120000){ALGO.oaFeedAt=Date.now();const f=await fpFeed('oiflow');if(f){ALGO.oaFeed=f;oaRenderLive()}}}
+setInterval(oaPoll,5000);
+function renderAlgo(){const el=$('#algoBody');if(!el)return;
+  if(!$('#oaLive')){el.innerHTML=`<div id="oaLive"></div><div id="oaSetW"></div><div id="oaBookW"></div>
+    <details class="aset" id="algoOldBox" ${ALGO.oldOpen?'open':''}><summary id="algoOldSum">Old strategy · option-lock robot on your own server</summary><div id="algoOldBody"></div></details>`;
+    const b=$('#algoOldBox');b.ontoggle=()=>{ALGO.oldOpen=b.open;if(b.open)renderAlgoOld()};oaRenderSet(true)}
+  if(!window.paisaAlgo){$('#oaLive').innerHTML='<div class="empty">Sign in to use AlgoBot.</div>';return}
+  oaRenderLive();oaRenderSet(false);oaRenderBook();const s=AS();$('#algoOldSum').innerHTML=`Old strategy · option-lock robot on your own server ${s.on?'<b class="dn">· still ON</b> <button class="btn mini" id="aOldOff">Turn off</button>':'· off'}`;
+  const off=$('#aOldOff');if(off)off.onclick=e=>{e.preventDefault();e.stopPropagation();algoSave({on:false})};if(ALGO.oldOpen)renderAlgoOld()}
+
+function renderAlgoOld(){const el=$('#algoOldBody');if(!el)return;const st=ALGO.state,s=AS(),now=Date.now();
   if(!window.paisaAlgo){el.innerHTML='<div class="empty">Sign in to use AlgoBot.</div>';return}
   const online=st&&now-st.hb<(st.market?120000:420000),day=(st&&st.day)||{realized:0,trades:0,wins:0,losses:0,open:0},t=st&&st.trade,live=s.mode==='live';
   const upOk=st&&st.upstox&&st.upstox.ok&&st.upstox.until>now;const killed=day.killed,limit=day.limitHit;
