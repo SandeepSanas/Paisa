@@ -514,6 +514,9 @@ table.oi td.och:hover{color:var(--cyan)}
 /* v21.48 · OI Flow member screen */
 body.oifonly>*:not(#fvRoot):not(#toasts):not(.upd):not(.pwset){display:none!important}
 body.oifonly{background:#0b1020;overflow-y:auto}
+#fvRoot,#fvRoot *,.pwbox,.pwbox *{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif!important}
+.fvhero.closed{filter:saturate(.75)}
+img.fvlogo{object-fit:cover;background:none}
 #fvRoot{max-width:560px;margin:0 auto;padding-bottom:30px;color:#e8ecff;font-family:-apple-system,"Segoe UI",Roboto,var(--f-ui),sans-serif}
 .fvtop{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;background:linear-gradient(180deg,#141b35,#0b1020);position:sticky;top:0;z-index:4}
 .fvlogo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#22e39a,#22b8f0);display:grid;place-items:center;font-weight:800;color:#06221a}
@@ -1389,7 +1392,7 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.48</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.49</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1532,7 +1535,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.48 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.49 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div id="memBox"></div>
@@ -6300,14 +6303,14 @@ function renderAlgo(){const el=$('#algoBody');if(!el)return;
 /* v21.48 · 👥 OI FLOW MEMBER SCREEN — friends added by the admin (role 'oif') see only this. It follows the admin's published rules
    (admin/oifRules) and the shared strategy paper trade (feed/oifPaperState / oifPaperBook, run every minute on the server).
    Friends place real orders themselves in their own broker app; this screen never trades. */
-const FV={ix:store.get('pt.fvIx','NIFTY'),lots:store.get('pt.fvLots',{}),at:0,modal:null};
+const FV={ix:store.get('pt.fvIx','NIFTY'),lots:{...store.get('pt.fvLots',{}),...((window.MEMBER||{}).lots||{})},at:0,modal:null};
 const fvRs=v=>`${v>=0?'+':'−'}₹${Math.abs(Math.round(v)).toLocaleString('en-IN')}`,fvPx=v=>v==null?'—':'₹'+(+v).toFixed(2);
 const fvT=sec=>{const d=new Date((sec+IST)*1000);let h=d.getUTCHours(),m=d.getUTCMinutes();return `${h>12?h-12:h||12}:${String(m).padStart(2,'0')} ${h>=12?'pm':'am'}`};
 const fvHm=m=>{const h=Math.floor(m/60),x=m%60;return `${h>12?h-12:h}:${String(x).padStart(2,'0')} ${h>=12?'pm':'am'}`};
 const fvExp=e=>{if(!e)return '';const d=new Date(e+'T00:00:00Z');return d.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()]+' '+d.getUTCFullYear()};
 async function fvLoad(force){if(!force&&Date.now()-FV.at<60000)return;FV.at=Date.now();try{const f=await fpFeed('oiflow');if(f)OF.F=f;const D=OAS().dist;
   for(const n of ['NIFTY','SENSEX']){const e=await fpFeed('oifev_'+n);OF.E[n]=(e&&e.ev)||[];await ofLoadAlt(n,D[n])}}catch(e){}fvRender()}
-function fvBoot(){document.body.classList.add('oifonly');let r=$('#fvRoot');if(!r){r=document.createElement('div');r.id='fvRoot';document.body.appendChild(r)}
+function fvBoot(){document.body.classList.add('oifonly');if(window.MEMBER&&window.MEMBER.lots)FV.lots={...FV.lots,...window.MEMBER.lots};let r=$('#fvRoot');if(!r){r=document.createElement('div');r.id='fvRoot';document.body.appendChild(r)}
   fvRender();fvLoad(true);setInterval(()=>fvLoad(false),60000);setInterval(()=>{if(!document.hidden)fvRender(true)},5000);
   addEventListener('paisa-feed',e=>{if(['oifRules','oifPaperState','oifPaperBook'].includes(e.detail))fvRender()})}
 function fvState(){const st=(window.FEED&&window.FEED.oifPaperState)||{},today=ymdIST(Date.now());return {st,today,pos:st.day&&st.day.d===today?(st.pos||{}):{},day:st.day&&st.day.d===today?st.day:{realized:0,trades:0}}}
@@ -6328,32 +6331,35 @@ function fvCard(n){const R=OAS(),{pos,today}=fvState(),p=pos[n],F=OF.F&&OF.F[n],
 function fvRender(soft){const r=$('#fvRoot');if(!r)return;const R=OAS(),n=FV.ix,{pos,day,today,st}=fvState(),F=OF.F&&OF.F[n],L=F&&F.live&&F.live.d===today?F.live:null;
   const now=Date.now(),hm=hmIST(now),wd=[1,2,3,4,5].includes(new Date(now+IST*1000).getUTCDay()),open=wd&&hm>=555&&hm<930;
   if(soft){const mn=Math.floor(now/60000);if(FV.modal||FV.lastMin===mn)return;FV.lastMin=mn}const sp=k=>{const x=OF.F&&OF.F[k]&&OF.F[k].live;return x&&x.spot?(+x.spot).toLocaleString('en-IN',{maximumFractionDigits:0}):''};
-  const reg=L?L.reg:null,H=reg>0?{c:'bull',t:'🟢 BULLISH',p:`Option sellers are betting ${n} will <b>hold or rise</b>. Strategy: sell a put below the market.`}:reg<0?{c:'bear',t:'🔴 BEARISH',p:`Option sellers are betting ${n} will <b>stay down or fall</b>. Strategy: sell a call above the market.`}:{c:'wait',t:'🟡 WAIT',p:L?'No clear direction now. No new trade — wait for green or red.':'Waiting for today\'s first OI reading (from about 9:20 am).'};
+  const LL=F&&F.live,closedLast=!L&&LL?LL:null;
+  if(closedLast){const lr=closedLast.reg,dd=closedLast.d.slice(8)+'/'+closedLast.d.slice(5,7);var HC={c:lr>0?'bull':lr<0?'bear':'wait',t:lr>0?'🟢 BULLISH':lr<0?'🔴 BEARISH':'🟡 WAIT',p:`Market closed. This was the last reading (${dd}, ${fvHm(closedLast.m)}). Next session from 9:15 am; the first trade can come at ${fvHm(R.from)}.`}}
+  const reg=L?L.reg:null,H=HC||(reg>0?{c:'bull',t:'🟢 BULLISH',p:`Option sellers are betting ${n} will <b>hold or rise</b>. Strategy: sell a put below the market.`}:reg<0?{c:'bear',t:'🔴 BEARISH',p:`Option sellers are betting ${n} will <b>stay down or fall</b>. Strategy: sell a call above the market.`}:{c:'wait',t:'🟡 WAIT',p:L?'No clear direction now. No new trade — wait for green or red.':'Waiting for today\'s first OI reading (from about 9:20 am).'});
   const evs=ofEvs(n,R.dist[n]).filter(e=>e.d===today),since=reg&&evs.filter(e=>e.side===reg).slice(-1)[0];
   const p=pos[n],pl=p?Math.round((p.entry-(p.last+(n==='SENSEX'?1:0.5)))*p.qty):null;
   const book=((window.FEED.oifPaperBook||{}).t||[]),tb=book.filter(x=>x.ix===n&&oaDT(x.outT)[0]===today);
   const tl=[...evs.map(e=>({t:e.m*60,h:`<b>${fvHm(e.m)}</b> ${e.side>0?'🟢 Bullish':'🔴 Bearish'} signal<small>${e.m<R.from?`Before ${fvHm(R.from)} — waited`:'Signal'}</small>`,c:e.side>0?'#22e39a':'#ff4d6d'})),
     ...tb.map(x=>({t:x.inT-dayStart(today),h:`<b>${fvT(x.inT)}</b> Sold ${x.k} ${x.type} @ ${fvPx(x.entry)}<small>closed ${fvT(x.outT)} @ ${fvPx(x.exit)} · ${OA_WHY[x.why]||x.why} · <b class="${x.pnl>=0?'up':'dn'}">${fvRs(x.pnl)}</b></small>`,c:'#ffd54f'})),
     ...(p?[{t:p.inT-dayStart(today),h:`<b>${fvT(p.inT)}</b> Sold ${p.k} ${p.type} @ ${fvPx(p.entry)}<small>Holding · stop ${fvPx(p.stop)} · now <b class="${pl>=0?'up':'dn'}">${fvRs(pl)}</b></small>`,c:'#22b8f0'}]:[])].sort((a,b)=>a.t-b.t);
-  const bs=oaStats(book.filter(x=>x.ix===n)),rep=OF.F&&OF.F[n]?ofStats(ofSim(n,R.trail[n],1)):null,ndays=(F&&F.days||[]).length;
-  r.innerHTML=`<div class="fvtop"><div class="fvlogo">₹</div><div class="fvttl"><b>TradeBot · OI Flow</b><small>${esc((window.__me||'').split('@')[0])}</small></div><span class="fvver">v21.48</span><button class="fvicon" data-fvm="menu" aria-label="Menu">☰</button></div>
+  const ml=fvLots(n),bs=oaStats(book.filter(x=>x.ix===n).map(x=>({...x,pnl:x.pnl*ml/(x.lots||1)}))),rep=OF.F&&OF.F[n]?ofStats(ofSim(n,R.trail[n],ml)):null,ndays=(F&&F.days||[]).length;
+  r.innerHTML=`<div class="fvtop"><img class="fvlogo" src="apple-touch-icon.png" alt="TradeBot" onerror="this.outerHTML='<div class=fvlogo>₹</div>'"><div class="fvttl"><b>TradeBot · OI Flow</b><small>${esc((window.__me||'').split('@')[0])}</small></div><span class="fvver">v21.49</span><button class="fvicon" data-fvm="menu" aria-label="Menu">☰</button></div>
     <div class="fvmk"><span><span class="${open?'up':'dim'}">●</span> NSE ${open?'open':'closed'} · ${fvT(Math.floor(now/1000))}</span><span>${F&&F.live?'Updated '+fvHm(F.live.m):'Loading…'}</span></div>
     <div class="fvseg">${['NIFTY','SENSEX'].map(k=>`<button class="${k===n?'on':''}" data-fvi="${k}">${k} ${sp(k)}</button>`).join('')}</div>
-    <div class="fvhero ${H.c}">${reg?'<div class="fvpulse"></div>':''}<div class="fvlbl">OI FLOW SAYS</div><h1>${H.t}</h1><p>${H.p}</p><div class="fvmeta">${since?`<span>Since ${fvHm(since.m)}</span>`:''}<span>New trades ${fvHm(R.from)} – ${fvHm(R.to)}</span></div></div>
+    <div class="fvhero ${H.c}${HC?' closed':''}">${reg?'<div class="fvpulse"></div>':''}<div class="fvlbl">${HC?'LAST READING · MARKET CLOSED':'OI FLOW SAYS'}</div><h1>${H.t}</h1><p>${H.p}</p><div class="fvmeta">${since?`<span>Since ${fvHm(since.m)}</span>`:''}<span>New trades ${fvHm(R.from)} – ${fvHm(R.to)}</span></div></div>
     ${fvCard(n)}
+    <div class="fvc"><div class="fvh"><span>MY QUANTITY</span><span>used on the trade card and your results</span></div>${['NIFTY','SENSEX'].map(k=>{const lt=(OF.F&&OF.F[k]&&OF.F[k].lot)||(k==='SENSEX'?20:65);return `<div class="fvq" style="margin-top:8px"><div><b>${k}</b><small>${fvLots(k)} lot${fvLots(k)>1?'s':''} = ${fvLots(k)*lt} qty</small></div><div class="fvst"><button data-fvl="${k}" data-d="-1" aria-label="less">−</button><span>${fvLots(k)} lot${fvLots(k)>1?'s':''}</span><button data-fvl="${k}" data-d="1" aria-label="more">+</button></div></div>`}).join('')}<p class="dim" style="font-size:11.5px;margin-top:8px">Exits follow the strategy for everyone, so the results stay honest. Saved to your account.</p></div>
     <div class="fvc"><div class="fvh"><span>WHEN TO EXIT (we will alert you)</span></div><div class="fvex"><div>${reg<0?'🟢':'🔴'} OI Flow turns ${p?(p.side>0?'<b>BEARISH</b>':'<b>BULLISH</b>'):'the other colour'} → buy back</div><div>🛑 Premium reaches the <b>stop-loss</b>${p?' '+fvPx(p.stop):''} → buy back</div>${R.tgt[n]?`<div>🎯 Premium falls ₹${R.tgt[n]} → take profit</div>`:''}<div>⏰ <b>${fvHm(R.sqOff)}</b> → close everything, no overnight</div></div></div>
     ${p?`<div class="fvc fvpl"><div><div class="fvh" style="margin:0 0 4px"><span>OUR PAPER TRADE · LIVE</span></div><small class="dim">Sold ${fvPx(p.entry)} → now ${fvPx(p.last)} · 1 lot</small></div><div class="fvbig ${pl>=0?'up':'dn'}">${fvRs(pl)}</div></div>`:''}
     <div class="fvc"><div class="fvh"><span>TODAY</span><span>${n}</span></div>${tl.length?`<div class="fvtl">${tl.map(x=>`<div style="--c:${x.c}">${x.h}</div>`).join('')}</div>`:'<p class="dim">Nothing yet today.</p>'}</div>
-    <div class="fvc"><div class="fvh"><span>OI FLOW CHART</span><span>today</span></div><div id="ofChart" style="height:230px"></div><div class="fvleg"><span class="up">━ OI flow (Put − Call)</span><span>━ ${n} price</span><span style="color:#ffd54f">● our entry</span></div></div>
-    <div class="fvc"><div class="fvh"><span>PAPER RESULTS · ${n}</span><span>1 lot</span></div>
-      ${bs.n?`<div class="fvstats"><div><b>${bs.n}</b><i>trades</i></div><div><b>${Math.round(100*bs.w/bs.n)}%</b><i>win</i></div><div><b class="${bs.net>=0?'up':'dn'}">${fvRs(bs.net)}</b><i>after charges</i></div></div><p class="dim" style="font-size:11.5px;margin-top:6px">Live paper record since this screen started.</p>`:''}
+    <div class="fvc"><div class="fvh"><span>OI FLOW CHART</span><span>today</span></div><div id="ofChart" style="height:230px"></div><div class="fvleg"><span class="up">━ OI flow (Put − Call)</span><span>━ ${n} price ${sp(n)}</span><span style="color:#ffd54f">● our entry</span></div></div>
+    <div class="fvc"><div class="fvh"><span>STRATEGY RESULTS · ${n}</span><span>for your ${ml} lot${ml>1?'s':''}</span></div>
+      ${bs.n?`<div class="fvstats"><div><b>${bs.n}</b><i>trades</i></div><div><b>${Math.round(100*bs.w/bs.n)}%</b><i>win</i></div><div><b class="${bs.net>=0?'up':'dn'}">${fvRs(bs.net)}</b><i>after charges</i></div></div><p class="dim" style="font-size:11.5px;margin-top:6px">Live paper record of the strategy${ml>1?` × your ${ml} lots (approx.)`:''}.</p>`:''}
       ${rep&&rep.n?`<div class="fvstats"><div><b>${rep.n}</b><i>trades</i></div><div><b>${Math.round(100*rep.w/rep.n)}%</b><i>win</i></div><div><b class="${rep.net>=0?'up':'dn'}">${fvRs(rep.net)}</b><i>after charges</i></div></div><p class="dim" style="font-size:11.5px;margin-top:6px">Replay of ${ndays} recorded day${ndays===1?'':'s'} with today's rules. Few days = rough first look, not proof.</p>`:bs.n?'':'<p class="dim">Results appear after the first trades.</p>'}</div>
     <div class="fvhelp"><button data-fvm="guide"><b>📘 How it works</b>2-minute guide</button><button data-fvm="check"><b>✅ Daily checklist</b>5 simple steps</button></div>
     <div class="fvhelp"><button data-fvm="alerts"><b>🔔 Alerts</b>${(()=>{try{return window.paisaPush.info().state==='on'?'On on this device':'Turn on'}catch(e){return 'Turn on'}})()}</button><button data-fvm="menu"><b>👤 Account</b>password · sign out</button></div>
     <p class="fvfoot">Information only, not investment advice. Paper results are simulated with charges; real fills differ. Option selling can lose more than expected on sudden moves — always place the stop-loss as an SL order in your broker app.</p>
     ${FV.modal?fvModal(FV.modal):''}`;
   r.querySelectorAll('[data-fvi]').forEach(b=>b.onclick=()=>{FV.ix=b.dataset.fvi;store.set('pt.fvIx',FV.ix);fvRender()});
-  r.querySelectorAll('[data-fvl]').forEach(b=>b.onclick=()=>{const k=b.dataset.fvl;FV.lots[k]=Math.max(1,Math.min(50,fvLots(k)+(+b.dataset.d)));store.set('pt.fvLots',FV.lots);fvRender()});
+  r.querySelectorAll('[data-fvl]').forEach(b=>b.onclick=()=>{const k=b.dataset.fvl;FV.lots[k]=Math.max(1,Math.min(50,fvLots(k)+(+b.dataset.d)));store.set('pt.fvLots',FV.lots);fvRender();clearTimeout(FV.lt);FV.lt=setTimeout(()=>{try{window.paisaMyLots&&window.paisaMyLots({NIFTY:fvLots('NIFTY'),SENSEX:fvLots('SENSEX')})}catch(e){}},1200)});
   r.querySelectorAll('[data-fvcopy]').forEach(b=>b.onclick=()=>fvCopy(b.dataset.fvcopy));
   r.querySelectorAll('[data-fvm]').forEach(b=>b.onclick=()=>{const m=b.dataset.fvm;if(m==='alerts')return fvAlerts();FV.modal=m;fvRender()});
   const x=r.querySelector('[data-fvx]');if(x)x.onclick=()=>{FV.modal=null;fvRender()};const so=r.querySelector('#fvOut');if(so)so.onclick=fvSignOut;const pw=r.querySelector('#fvPw');if(pw)pw.onclick=fvPwChange;
@@ -6369,7 +6375,7 @@ function fvModal(m){const R=OAS(),body=m.startsWith('copy:')?`<h3>Your order</h3
   how:`<h3>❓ How to place the trade</h3><ol class="fvol"><li>Open your broker app (Zerodha, Upstox, Angel, Groww…) and search the option exactly as shown, e.g. <b>NIFTY 12 JAN 25350 PE</b>.</li><li>Tap <b>SELL</b>. Product: <b>NRML</b> or <b>MIS</b> (intraday). Quantity: the number shown on the card.</li><li>Order type <b>LIMIT</b> at about the live price shown. Place it.</li><li>Right after it fills, place a <b>STOP-LOSS BUY</b> order: same option, same quantity, <b>trigger = the stop-loss price</b> on the card (SL or SL-M).</li><li>When you get an <b>EXIT NOW</b> alert (or at ${fvHm(R.sqOff)}), <b>BUY</b> the same option back and cancel the stop-loss order.</li><li>If the card says the stop moved down (trailing), modify your SL order to the new price.</li></ol><p class="dim">Selling an option needs margin (roughly ₹1–1.6 lakh per lot). Start with 1 lot.</p>`,
   guide:`<h3>📘 How OI Flow works</h3><p><b>Open interest (OI)</b> = how many option contracts are open. Big players mostly <b>sell</b> options.</p><p>We add up the puts and calls near the current ${FV.ix} price every 5 minutes. <b>More puts being written → 🟢 BULLISH</b> (sellers expect the market to hold or rise). <b>More calls → 🔴 BEARISH</b>. Not clear → 🟡 WAIT.</p><p><b>The trade:</b> 🟢 → sell a put ${R.dist.NIFTY} pts (NIFTY) / ${R.dist.SENSEX} pts (SENSEX) below the market; 🔴 → sell a call above. Next week's expiry. You earn if the market does not move against you.</p><p><b>Exits:</b> colour flips, stop-loss (NIFTY ₹${R.sl.NIFTY}, SENSEX ₹${R.sl.SENSEX} above the sold price${R.trail.NIFTY||R.trail.SENSEX?', trailing behind the lowest price':''}), or ${fvHm(R.sqOff)}. Never held overnight.</p><p><b>Honest:</b> some days are choppy and the colour flips several times — those days usually lose a little. Trending days make most of the profit. The paper results show how it is really doing.</p>`,
   check:`<h3>✅ Daily checklist</h3><ol class="fvol"><li><b>Before 10:00</b> — open the app, check alerts are ON (🔔) and your broker app is logged in.</li><li><b>When a SELL alert comes</b> (10:00 – ${fvHm(R.to)}) — open the card, place the SELL order with the quantity you are comfortable with.</li><li><b>Right away</b> — place the STOP-LOSS order at the price on the card.</li><li><b>EXIT alert or ${fvHm(R.sqOff)}</b> — buy back, cancel the stop-loss order. Nothing overnight.</li><li><b>Evening</b> — look at today's paper result. Never risk money you can't afford to lose.</li></ol>`,
-  menu:`<h3>👤 Account</h3><p>Signed in as <b>${esc(window.__me||'')}</b></p><div class="fvb" style="grid-template-columns:1fr"><button class="fvbtn" id="fvPw">Change password</button><button class="fvbtn" id="fvOut">Sign out</button></div><p class="dim">TradeBot · OI Flow v21.48 · access given by your admin.</p>`}[m]||'';
+  menu:`<h3>👤 Account</h3><p>Signed in as <b>${esc(window.__me||'')}</b></p><div class="fvb" style="grid-template-columns:1fr"><button class="fvbtn" id="fvPw">Change password</button><button class="fvbtn" id="fvOut">Sign out</button></div><p class="dim">TradeBot · OI Flow v21.49 · access given by your admin.</p>`}[m]||'';
   return `<div class="fvmod" role="dialog"><div class="fvmodb">${body}<button class="fvbtn pri" data-fvx style="margin-top:12px;width:100%">Close</button></div></div>`}
 
 /* v21.48 · 👥 MEMBERS (admin only): friends who see only the OI Flow screen. Your current users keep full TradeBot. */
@@ -6383,7 +6389,7 @@ function memRender(){const el=$('#memBox');if(!el||!window.paisaAdmin||!window.p
     <p class="note">Friends you add here see <b>only the OI Flow screen</b> (no Aria, TV, AlgoBot or other tabs) and get SELL / EXIT alerts. They follow <b>your AlgoBot settings</b>: ${['NIFTY','SENSEX'].map(n=>`${n} ${R.dist[n]} pts · SL ₹${R.sl[n]||'off'} · trail ₹${R.trail[n]||'off'}${R.tgt[n]?' · target ₹'+R.tgt[n]:''} · ${R.lots[n]} lot`).join(' — ')} · square-off ${hmTx(R.sqOff)}. They can change only their own quantity. Existing logins keep full TradeBot.</p>
     <div class="jrg"><label>Name<input id="mName" maxlength="60" placeholder="Rahul"></label><label>Email<input id="mEmail" type="email" placeholder="friend@gmail.com" autocomplete="off"></label><label>Temporary password (8+)<input id="mPass" type="text" autocomplete="off" placeholder="they change it at first login"></label></div>
     <div class="btns"><button class="btn pri" id="mAdd">Add member</button><span class="msg" id="mMsg">${esc(MEM.err||'')}</span></div>
-    ${L.length?L.map(m=>`<div class="memrow"><div><b>${esc(m.name||m.email)}</b> <small class="dim">${esc(m.email)}</small><br><small class="dim">${m.active===false?'⏸ paused · ':''}${m.mustChange?'waiting for first login · ':''}last login ${tm(m.lastLogin)}${m.device?' · '+esc(m.device):''} · ${m.logins||0} logins</small></div>
+    ${L.length?L.map(m=>`<div class="memrow"><div><b>${esc(m.name||m.email)}</b> <small class="dim">${esc(m.email)}</small><br><small class="dim">${m.active===false?'⏸ paused · ':''}${m.mustChange?'waiting for first login · ':''}${m.lots?`lots NIFTY ${m.lots.NIFTY||1} · SENSEX ${m.lots.SENSEX||1} · `:''}last login ${tm(m.lastLogin)}${m.device?' · '+esc(m.device):''} · ${m.logins||0} logins</small></div>
       <div class="membtn"><button class="btn mini" data-mr="${m.uid}">Reset password</button><button class="btn mini" data-mp="${m.uid}" data-off="${m.active!==false?1:0}">${m.active===false?'Resume':'Pause'}</button><button class="btn mini danger" data-mx="${m.uid}">${MEM.arm[m.uid]&&Date.now()-MEM.arm[m.uid]<4000?'Tap again':'Remove'}</button></div></div>`).join(''):'<p class="note">No members yet.</p>'}
     <h3 style="margin-top:14px">📜 Activity log</h3>
     <div class="memact">${MEM.act.slice(0,80).map(a=>`<div><span>${tm(a.at)}</span><b>${esc(a.email||'')}</b><span>${esc(a.ev)}${a.device?' · '+esc(a.device):''}${a.role==='oif'?' · OI Flow':''}${a.by&&a.ev!=='login'?' · by admin':''}</span></div>`).join('')||'<p class="note">No activity yet.</p>'}</div>
@@ -7038,7 +7044,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#anzExp');if(b)e
 let booted=false;window.startApp=()=>{if(booted)return;booted=true;document.body.classList.remove('locked');if(window.PAISA_ROLE==='oif'){fvBoot();return}boot();paneStart();setTimeout(backInit,1500);setTimeout(memInit,2500)};
 window.appToast=(t,b,ms)=>{try{toast('info',t,b,'',null,ms||5000)}catch(e){}};
 </script>
-<script type="module" src="auth.js?v=21.48"></script>
+<script type="module" src="auth.js?v=21.49"></script>
 <script>
 // login background: drifting neural network with signal pulses, and a boot line. Stops as soon as you're signed in.
 (()=>{const cv=document.getElementById('lgNet');if(!cv)return;const g=cv.getContext('2d');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;

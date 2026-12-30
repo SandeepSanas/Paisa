@@ -265,6 +265,7 @@ window.paisaMembers = {
 // the admin's AlgoBot rules, published for members (distance, stop-loss, trail, target, lots, times, limits)
 window.paisaPubRules = async v => { if (!window.paisaAdmin.is()) return; const k = ['dist', 'sl', 'trail', 'tgt', 'lots', 'from', 'to', 'sqOff', 'maxTrades', 'dayLimit', 'limitExit'], o = {};
   for (const x of k) if (v[x] !== undefined) o[x] = v[x]; await setDoc(doc(db, 'admin', 'oifRules'), { ...o, upd: Date.now(), by: cur.email }); };
+window.paisaMyLots = async lots => { if (!cur) return; await setDoc(doc(db, 'members', cur.uid), { lots }, { merge: true }); };
 window.paisaChangePassword = async pw => { if (!cur) throw new Error('Sign in first'); await updatePassword(cur, pw); try { await setDoc(doc(db, 'members', cur.uid), { mustChange: false }, { merge: true }); } catch (e) {} };
 const devName = () => { const u = navigator.userAgent; const os = /Android/.test(u) ? 'Android' : /iPhone|iPad/.test(u) ? 'iPhone/iPad' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : 'Other';
   const br = /Edg\//.test(u) ? 'Edge' : /Chrome\//.test(u) ? 'Chrome' : /Safari\//.test(u) ? 'Safari' : /Firefox\//.test(u) ? 'Firefox' : 'Browser'; return `${os} · ${br}${standalone ? ' · app' : ''}`; };
@@ -330,7 +331,7 @@ onAuthStateChanged(auth, async u => {
   if (!u) { cur = null; state(null); clearForm(); setTimeout(() => email.focus(), 300); return; }
   cur = u; msg(''); state('Loading your data…');
   // OI Flow members (role set by the admin): only the OI Flow screen; first time → choose their own password
-  try { const tk = await u.getIdTokenResult(); if (tk.claims.role === 'oif') { window.PAISA_ROLE = 'oif'; const ms = await getDoc(doc(db, 'members', u.uid)); const mem = ms.exists() ? ms.data() : {};
+  try { const tk = await u.getIdTokenResult(); if (tk.claims.role === 'oif') { window.PAISA_ROLE = 'oif'; const ms = await getDoc(doc(db, 'members', u.uid)); const mem = ms.exists() ? ms.data() : {}; window.MEMBER = mem;
       if (mem.mustChange) { state(null); $('lgFields').hidden = true; await askNewPassword(); state('Opening OI Flow…'); } logLogin(u, mem); } else logLogin(u, null); } catch (e) {}
   try {
     const owner = localStorage.getItem('pt.owner');
