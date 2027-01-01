@@ -598,6 +598,8 @@ img.fvlogo{object-fit:cover;background:none}
 .fvguide summary{cursor:pointer;font-weight:800;font-size:15px}.fvguide details[open] summary{margin-bottom:8px}.fvguide p{font-size:13.5px;line-height:1.55;margin-bottom:8px;color:#c9d2f2}
 .fvc .fvol{font-size:13.5px;line-height:1.55;color:#c9d2f2}
 @media (max-width:420px){.fvrows>div{grid-template-columns:54px 1fr 1.25fr auto;font-size:12.5px}.fvh1s{font-size:22px!important}.fvstrip b{font-size:21px}}
+.oatrl{border-bottom:1px dashed var(--line)}.oatrl .tg.mini{font-size:12px}.oapb{margin:8px 0;padding:8px;border:1px solid var(--line);border-radius:12px}.oapb input{width:70px;padding:4px 6px}.oafrom{display:flex;gap:6px;align-items:center}
+.fvmini{border:1px solid #2c3a6e;background:#1a2550;color:#c9d2f2;border-radius:9px;padding:3px 9px;font:600 11.5px inherit;cursor:pointer;letter-spacing:0}
 .oarow{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px 10px;align-items:end;padding:6px 0;border-bottom:1px solid var(--line)}.oarow .field{margin:0}
 .ahd2{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.oatbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}.oatbl td,.oatbl th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}.oatbl td:first-child,.oatbl th:first-child{text-align:left}
 #algoOldSum .btn.mini{padding:2px 10px;font-size:11px;margin-left:6px}.alim span{display:block;height:6px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:4px}.alim em{display:block;height:100%;background:#f59e0b}.alim em.hot{background:var(--ssell)}
@@ -1428,7 +1430,7 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.52</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.53</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1571,7 +1573,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.52 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.53 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div id="memBox"></div>
@@ -4022,7 +4024,7 @@ function ogPressure(){const n=GZ.ix,sec=gzSec(),P=GZ.pick[n]&&GZ.pick[n].day===e
    closed at 3:05 pm on its option's expiry day. Fills at the 5-minute close ± slippage (₹0.5 NIFTY / ₹1 SENSEX a side) and charges deducted. */
 const OF={on:false,ix:store.get('pt.ofIx','NIFTY'),day:null,F:null,E:{},at:0,ch:null,bt:null,set:store.get('pt.ofSet',{})};
 const OF_DEF={NIFTY:{trail:30,lots:1},SENSEX:{trail:80,lots:1}},OF_SLIP={NIFTY:0.5,SENSEX:1};
-const ofCfg=n=>{const s=OAS();return {lots:s.lots[n],trail:s.trail[n],sl:s.sl[n],dist:s.dist[n],tgt:s.tgt[n],sq:s.sqOff}};
+const ofCfg=n=>{const s=OAS();return {lots:s.lots[n],trail:s.trOn[n]===false?0:s.trail[n],sl:s.sl[n],dist:s.dist[n],tgt:s.tgt[n],sq:s.sqOff,tt:s.tOn[n]?{after:+s.tAfter[n]||0,per:+s.tPer[n]||0,min:+s.tMin[n]||0}:null,pb:s.pb&&s.pb.on?{pct:(s.pb.pct||[]).map(Number),at:(s.pb[n]||[]).map(Number)}:null}};
 /* v21.46 · the OI Flow events with the option at a chosen distance (100 = the main list; 200–500 from feed/oifev_<IX>_<D>) */
 OF.EA={NIFTY:{},SENSEX:{}};
 function ofEvs(n,D){D=+D||100;if(D===100)return OF.E[n]||[];const A=new Map(((OF.EA[n]||{})[D]||[]).map(a=>[a.id,a]));return (OF.E[n]||[]).map(e=>{const a=A.get(e.id);return a?{...e,k:a.k,key:a.key,bars:a.bars||[],fin:a.fin}:{...e,key:null,bars:[]}})}
@@ -4033,19 +4035,21 @@ async function ofLoad(force){if(!force&&Date.now()-OF.at<120000)return;OF.at=Dat
 setInterval(()=>{if(OF.on&&S.view==='opt'&&!document.hidden)ofLoad()},30000);
 const ofDayT=(d,m)=>Date.parse(d+'T00:00:00+05:30')/1000+m*60;
 // replay the strategy over the recorded days with one trailing-stop value (₹ on premium; 0 = no trailing stop)
-function ofSim(n,trail,lots,o={}){const C=ofCfg(n);o={sl:C.sl,sq:C.sq,tg:C.tgt,dist:C.dist,mx:OAS().maxTrades,...o};const F=OF.F&&OF.F[n],E=o.evs||ofEvs(n,o.dist);if(!F||!F.days)return {trades:[],open:null};const lot=F.lot||(n==='SENSEX'?20:65),q=lots*lot,slip=OF_SLIP[n],W=(OF.F.win||[600,905]);
+function ofSim(n,trail,lots,o={}){const C=ofCfg(n);o={sl:C.sl,sq:C.sq,tg:C.tgt,dist:C.dist,mx:OAS().maxTrades,tt:C.tt,pb:C.pb,...o};const F=OF.F&&OF.F[n],E=o.evs||ofEvs(n,o.dist);if(!F||!F.days)return {trades:[],open:null};const lot=F.lot||(n==='SENSEX'?20:65),q=lots*lot,slip=OF_SLIP[n],W=(OF.F.win||[600,905]);
   /* v21.51 test options (defaults = live rules): evs custom event list (this-week expiry, delta strike) · slPct stop = % of sold premium · trailPct trail = % of lowest ·
      be lock breakeven after the premium fell this share · idx exit when the index moved this many points against · yel exit on 🟡 · last no entries after minute ·
      flip2 the opposite colour must hold 2 readings · skip(e) filter for segment rules */
   const evAt=new Map(E.map(e=>[e.d+'|'+e.m,e])),barMap=new Map();const bar=(e,t)=>{let m=barMap.get(e.id);if(!m){m=new Map((e.bars||[]).map(b=>[b[0],b]));barMap.set(e.id,m)}return m.get(t)};
-  const stopOf=p=>{const sl=o.slPct?p.entry*o.slPct:o.sl,tr=o.trailPct?p.best*o.trailPct:trail;let s=Math.min(sl?p.entry+sl:Infinity,tr>0?p.best+tr:Infinity);if(o.be&&p.best<=p.entry*(1-o.be))s=Math.min(s,p.entry);return s};
+  const stopOf=p=>{const sl=o.slPct?p.entry*o.slPct:o.sl;let tr=o.trailPct?p.best*o.trailPct:trail;if(tr>0&&o.tt&&o.tt.per>0){const pr=p.entry-p.best;if(pr>=o.tt.after)tr=Math.max(o.tt.min,tr-Math.floor((pr-o.tt.after)/o.tt.per))}let s=Math.min(sl?p.entry+sl:Infinity,tr>0?p.best+tr:Infinity);if(o.be&&p.best<=p.entry*(1-o.be))s=Math.min(s,p.entry);return s};
   const anyStop=trail>0||o.sl||o.slPct||o.trailPct||o.be;
   const trades=[];let pos=null,pend=null,nDay=0;
-  const close=(t,px,why,d,m)=>{const ex=px+slip,pnl=(pos.entry-ex)*q-jrChg('CE',ex*q,pos.entry*q);trades.push({...pos,exitT:t,exitD:d,exitM:m,exit:+ex.toFixed(2),why,pnl:Math.round(pnl)});pos=null};
+  const close=(t,px,why,d,m)=>{const qq=pos.lotsLeft*lot,ex=px+slip,pnl=(pos.entry-ex)*qq-jrChg('CE',ex*qq,pos.entry*qq);trades.push({...pos,exitT:t,exitD:d,exitM:m,exit:+ex.toFixed(2),why,pnl:Math.round(pnl),lots:pos.lotsLeft});pos=null};
+  const part=(t,d,m,b)=>{if(!o.pb||lots<2||!pos)return;for(let i=0;i<3;i++){if(pos.pbDone[i]||!(o.pb.at[i]>0)||!(o.pb.pct[i]>0)||b[3]>pos.entry-o.pb.at[i])continue;pos.pbDone[i]=1;const k=Math.min(pos.lotsLeft-1,Math.max(1,Math.round(lots*o.pb.pct[i]/100)));if(k<1)continue;
+    const qq=k*lot,ex=pos.entry-o.pb.at[i],pnl=(pos.entry-ex)*qq-jrChg('CE',ex*qq,pos.entry*qq);trades.push({...pos,exitT:t,exitD:d,exitM:m,exit:+ex.toFixed(2),why:'book',pnl:Math.round(pnl),lots:k});pos.lotsLeft-=k}};
   for(const day of F.days){const P=day.pts;nDay=0;if(o.sq)pend=null;   // intraday mode (AlgoBot): nothing carries over to the next day
     for(let k=0;k<P.length;k++){const m=P[k][0],rg=day.reg[k],t=ofDayT(day.d,m),inW=m>=W[0]&&m<=W[1];
       if(pos){const b=bar(pos.ev,t);
-        if(b&&(anyStop||o.tg>0)){if(anyStop&&b[2]>=pos.stop){const full=o.slPct?pos.entry*o.slPct:o.sl;close(t,Math.max(pos.stop,b[1]),pos.stop<pos.entry+(full||9e9)-0.001?'trail':'stop',day.d,m)}else if(o.tg>0&&b[3]<=pos.entry-o.tg){close(t,Math.min(b[1],pos.entry-o.tg)-slip,'target',day.d,m)}else{pos.best=Math.min(pos.best,b[3]);pos.stop=stopOf(pos)}}
+        if(b&&(anyStop||o.tg>0)){if(anyStop&&b[2]>=pos.stop){const full=o.slPct?pos.entry*o.slPct:o.sl;close(t,Math.max(pos.stop,b[1]),pos.stop<pos.entry+(full||9e9)-0.001?'trail':'stop',day.d,m)}else if(o.tg>0&&b[3]<=pos.entry-o.tg){close(t,Math.min(b[1],pos.entry-o.tg)-slip,'target',day.d,m)}else{pos.best=Math.min(pos.best,b[3]);pos.stop=stopOf(pos);part(t,day.d,m,b)}}
         if(pos&&b){pos.last=b[4];pos.lastT=t}
         if(pos&&pos.ev.exp===day.d&&m>=W[1]&&b)close(t,b[4],'expiry',day.d,m);
         if(pos&&o.sq&&m>=o.sq&&b)close(t,b[4],'sqoff',day.d,m);
@@ -4054,8 +4058,8 @@ function ofSim(n,trail,lots,o={}){const C=ofCfg(n);o={sl:C.sl,sq:C.sq,tg:C.tgt,d
         if(pos&&inW&&b&&o.yel&&rg===0)close(t,b[4],'yellow',day.d,m)}
       const ev=evAt.get(day.d+'|'+m);if(ev&&!(o.skip&&o.skip(ev)))pend=ev;
       if(pend&&rg!==pend.side&&rg!==0)pend=null;
-      if(!pos&&pend&&inW&&!(o.last&&m>o.last)&&!(o.sq&&m>=o.sq)&&!(o.mx>0&&nDay>=o.mx)&&rg===pend.side&&pend.key&&!(pend.exp===day.d&&m>=W[1])){const b=bar(pend,t);if(b){const en=b[4]-slip;if(en>0){nDay++;pos={ev:pend,side:pend.side,d:day.d,m,entryT:t,entry:+en.toFixed(2),best:b[4],spot:P[k][2],last:b[4],lastT:t,k:pend.k,type:pend.type,exp:pend.exp};pos.stop=stopOf(pos)}pend=null}}}}
-  let open=null;if(pos){const ex=pos.last+slip;open={...pos,mtm:Math.round((pos.entry-ex)*q-jrChg('CE',ex*q,pos.entry*q))}}
+      if(!pos&&pend&&inW&&!(o.last&&m>o.last)&&!(o.sq&&m>=o.sq)&&!(o.mx>0&&nDay>=o.mx)&&rg===pend.side&&pend.key&&!(pend.exp===day.d&&m>=W[1])){const b=bar(pend,t);if(b){const en=b[4]-slip;if(en>0){nDay++;pos={ev:pend,side:pend.side,d:day.d,m,entryT:t,entry:+en.toFixed(2),best:b[4],spot:P[k][2],last:b[4],lastT:t,k:pend.k,type:pend.type,exp:pend.exp,lotsLeft:lots,pbDone:[0,0,0]};pos.stop=stopOf(pos)}pend=null}}}}
+  let open=null;if(pos){const ex=pos.last+slip,qq=pos.lotsLeft*lot;open={...pos,mtm:Math.round((pos.entry-ex)*qq-jrChg('CE',ex*qq,pos.entry*qq))}}
   return {trades,open,q,lot}}
 function ofStats(r){const T=r.trades,n=T.length,w=T.filter(x=>x.pnl>0).length,net=T.reduce((a,x)=>a+x.pnl,0);let peak=0,cum=0,dd=0;for(const x of T){cum+=x.pnl;peak=Math.max(peak,cum);dd=Math.min(dd,cum-peak)}
   const why={};for(const x of T)why[x.why]=(why[x.why]||0)+1;return {n,w,net,avg:n?net/n:0,dd,best:n?Math.max(...T.map(x=>x.pnl)):0,worst:n?Math.min(...T.map(x=>x.pnl)):0,why}}
@@ -4096,7 +4100,7 @@ function ofDraw(day){const el=$('#ofChart');if(!el)return;const css=k=>getComput
     if(po)lv.push({time:snap(po.inT+IST),position:po.side>0?'aboveBar':'belowBar',color:'#ffd54f',shape:'circle',text:sl(po)});
     line.setMarkers([...sig,...lv].filter(m=>okT.has(m.time)).sort((a,b)=>a.time-b.time))}
   else line.setMarkers(mk.filter(m=>okT.has(m.time)).sort((a,b)=>a.time-b.time));
-  c.timeScale().fitContent()}
+  c.__vmute=1;c.timeScale().fitContent();viewApply(c,'oi.'+OF.ix+'.'+day.d);setTimeout(()=>{c.__vmute=0},200)}
 function ofRender(){const b=$('#ofBody');if(!b||b.hidden)return;const n=OF.ix,F=OF.F&&OF.F[n],cfg=ofCfg(n),days=(F&&F.days)||[];
   const tabs=`<div class="seg gzt">${['NIFTY','SENSEX'].map(x=>`<button class="${x===n?'on':''}" data-ofi="${x}">${x}</button>`).join('')}</div>`;
   if(!OF.F){b.innerHTML=tabs+`<div class="panel"><p class="note">Loading the OI flow from the server… (needs the server update with <b>oiflow</b> deployed; it records every 5 minutes on market days)</p></div>`;ofWire();return}
@@ -4116,7 +4120,7 @@ function ofRender(){const b=$('#ofBody');if(!b||b.hidden)return;const n=OF.ix,F=
     <button class="btn ghost" id="ofSave">Save</button>
     <p class="note">These are the same settings as AlgoBot (change them here or there). 🟢 BULL → sell PE ${cfg.dist} pts below spot · 🔴 BEAR → sell CE ${cfg.dist} pts above · next week's expiry · 🟡 hold · exit on the opposite colour, stop-loss, trailing stop, target, or the daily square-off at ${hmTx(cfg.sq)}. New trades only ${hmTx(OAS().from)} – ${hmTx(OAS().to)}.<br>⚠ Naked option selling: unlimited risk on gap days, margin about ₹1.2–1.6 lakh per NIFTY lot (check your broker). Paper only.</p></details>`;
   const bt=OF.bt?ofBtHTML(n)+'<div class="panel" id="ofCmp"><p class="note">Loading the 5-minute vs 3-minute comparison…</p></div>':`<div class="panel"><button class="btn" id="ofBt">🧪 Run backtest on ${days.length} recorded day${days.length>1?'s':''}</button><p class="note">Replays the strategy exactly as above on every recorded 5-minute reading and real option premium. Free data has no intraday OI for expired weeks, so the history starts from the server's first days and grows daily.</p></div>`;
-  b.innerHTML=tabs+`<div class="ofgrid"><div class="ofmain">`+dsel+`<div class="panel" style="padding:6px"><div class="label" style="margin:2px 6px">Diff (K) = put OI − call OI · ${n} · ${esc(day.d)} <span class="dim">(right scale; spot on the left)</span></div><div id="ofChart" style="height:320px"></div></div><div class="panel" style="padding:6px" id="ofOptP"><div class="label" style="margin:2px 6px" id="ofOptL">Sold option · premium & VWAP</div><div id="ofOpt" style="height:190px"></div><p class="note" id="ofOptN" style="margin:4px 6px"></p></div></div><div class="ofside">`+live+set+`</div></div>`+bt;
+  b.innerHTML=tabs+`<div class="ofgrid"><div class="ofmain">`+dsel+`<div class="panel" style="padding:6px"><div class="label" style="margin:2px 6px">Diff (K) = put OI − call OI · ${n} · ${esc(day.d)} <span class="dim">(right scale; spot on the left)</span> <button class="btn mini" id="ofVR" title="Reset zoom">⟲ reset view</button></div><div id="ofChart" style="height:320px"></div></div><div class="panel" style="padding:6px" id="ofOptP"><div class="label" style="margin:2px 6px" id="ofOptL">Sold option · premium & VWAP</div><div id="ofOpt" style="height:190px"></div><p class="note" id="ofOptN" style="margin:4px 6px"></p></div></div><div class="ofside">`+live+set+`</div></div>`+bt;
   if(OF.ch){try{OF.ch.c.remove()}catch(e){}OF.ch=null}ofDraw(day);ofWire();ofOptDraw(n,day,sim)}
 /* v21.45 · the option the strategy sells on this day: its 1-minute premium, VWAP (volume-weighted average price), sold price and stop.
    Premium below VWAP = sellers in control (good for our short); a rise above VWAP is an early warning. Information only — not a rule yet. */
@@ -4134,7 +4138,7 @@ async function ofOptDraw(n,day,sim){const el=$('#ofOpt');if(!el)return;const A=[
   const pr=c.addLineSeries({color:'#e8ecff',lineWidth:2,priceLineVisible:false,title:'premium'}),vw=c.addLineSeries({color:'#ff9f43',lineWidth:2,lineStyle:0,priceLineVisible:false,title:'VWAP'});
   pr.setData(rows.map(x=>({time:x.t+IST,value:x.c})));vw.setData(V);
   if(o.entry)pr.createPriceLine({price:o.entry,color:'#ffd54f',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:'sold'});if(o.stop)pr.createPriceLine({price:+o.stop,color:'#ff4d6d',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:'stop'});
-  if(o.exit)pr.createPriceLine({price:o.exit,color:'#22e39a',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:'exit'});c.timeScale().fitContent();
+  if(o.exit)pr.createPriceLine({price:o.exit,color:'#22e39a',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:'exit'});c.__vmute=1;c.timeScale().fitContent();viewApply(c,'aopt.'+n+'.'+day.d);setTimeout(()=>{c.__vmute=0},200);
   const last=rows[rows.length-1].c,lv=V[V.length-1].value;$("#ofOptN").innerHTML=`Now ₹${(+last).toFixed(2)} vs VWAP ₹${lv} → ${last<lv?'<b class="up">below VWAP: sellers in control</b>':'<b class="dn">above VWAP: buyers pushing — warning for a short</b>'} · information only`}
 const hmTx=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
 function ofBtHTML(n){const R=OF.bt,cfg=ofCfg(n),s=ofStats(R.main),F=OF.F[n],days=F.days.length,rs=v=>(v>=0?'+':'−')+'₹'+Math.abs(Math.round(v)).toLocaleString('en-IN');
@@ -4161,7 +4165,7 @@ function ofWire(){const b=$('#ofBody');
     await oaSave({dist:{...s.dist,[n]:D},lots:{...s.lots,[n]:Math.max(1,Math.round(+$('#ofLots').value||1))},sl:{...s.sl,[n]:v('#ofSl')},trail:{...s.trail,[n]:v('#ofTrail')},tgt:{...s.tgt,[n]:v('#ofTg')}});OF.bt=null;ofRender()};
   const bt=$('#ofBt');if(bt)bt.onclick=()=>{const n=OF.ix,cfg=ofCfg(n),base=n==='SENSEX'?[40,60,80,120,160,0]:[15,20,30,40,60,0];if(!base.includes(cfg.trail))base.unshift(cfg.trail);
     OF.bt={main:ofSim(n,cfg.trail,cfg.lots),sweep:base.map(t=>({trail:t,s:ofStats(ofSim(n,t,cfg.lots))}))};ofRender()};
-  const bx=$('#ofBtX');if(bx)bx.onclick=()=>{OF.bt=null;ofRender()};ofEq();if(OF.bt)ofCmpFill(OF.ix)}
+  const bx=$('#ofBtX');if(bx)bx.onclick=()=>{OF.bt=null;ofRender()};const vr=$('#ofVR');if(vr)vr.onclick=()=>{viewReset(OF.ch&&OF.ch.c);viewReset(OFO.ch)};ofEq();if(OF.bt)ofCmpFill(OF.ix)}
 /* v21.48 · 5-minute vs 3-minute OI readings (comparison only — the live signal stays on 5 minutes).
    Same colour rules on both; each signal is "traded" on the index itself: in at the first reading inside the entry window, out on the opposite colour
    or at square-off. Points captured = how far the index moved in the signal's favour. Shows whether faster readings help or just flip more. */
@@ -6246,9 +6250,9 @@ function upstoxLoginUrl(){const s=AS();return `https://api.upstox.com/v2/login/a
 /* v21.45 · 🤖 OI FLOW ALGOBOT (PAPER) — runs every minute on the Paisa server (oifalgo.js), even with the app closed.
    Shorts the OI Flow option on each 🟢/🔴 signal (NIFTY + SENSEX, one position each), exits on stop-loss / trailing stop / opposite colour /
    daily square-off / Exit all / kill switch / daily loss limit. Every closed trade goes to the book (CSV / PDF). Never places real orders. */
-const OA_DEF={on:false,idx:{NIFTY:true,SENSEX:true},lots:{NIFTY:1,SENSEX:1},trail:{NIFTY:30,SENSEX:80},sl:{NIFTY:25,SENSEX:60},dist:{NIFTY:100,SENSEX:300},tgt:{NIFTY:0,SENSEX:0},maxTrades:0,dayLimit:5000,limitExit:true,from:600,to:905,sqOff:910};
-const OA_SLIP={NIFTY:0.5,SENSEX:1},OA_WHY={target:'Target',stop:'Stop-loss',trail:'Trailing stop',flip:'Opposite colour',sqoff:'Square-off',exitall:'Exit all',kill:'Kill switch',limit:'Loss limit',stale:'Late square-off'};
-const OAS=()=>{const s=(window.PAISA_ROLE==='oif'?window.OIF_RULES:ALGO.oifSet)||{},m=k=>({...OA_DEF[k],...(s[k]||{})});return {...OA_DEF,...s,idx:m('idx'),lots:m('lots'),trail:m('trail'),sl:m('sl'),dist:m('dist'),tgt:m('tgt')}};
+const OA_DEF={on:false,idx:{NIFTY:true,SENSEX:true},lots:{NIFTY:1,SENSEX:1},trail:{NIFTY:30,SENSEX:80},sl:{NIFTY:25,SENSEX:60},dist:{NIFTY:100,SENSEX:300},tgt:{NIFTY:0,SENSEX:0},maxTrades:0,dayLimit:5000,trOn:{NIFTY:true,SENSEX:true},tOn:{NIFTY:false,SENSEX:false},tAfter:{NIFTY:15,SENSEX:40},tPer:{NIFTY:5,SENSEX:10},tMin:{NIFTY:10,SENSEX:30},pb:{on:false,pct:[25,25,25],NIFTY:[15,30,45],SENSEX:[40,80,120]},fromD:'',limitExit:true,from:600,to:905,sqOff:910};
+const OA_SLIP={NIFTY:0.5,SENSEX:1},OA_WHY={book:'Partial booking',target:'Target',stop:'Stop-loss',trail:'Trailing stop',flip:'Opposite colour',sqoff:'Square-off',exitall:'Exit all',kill:'Kill switch',limit:'Loss limit',stale:'Late square-off'};
+const OAS=()=>{const s=(window.PAISA_ROLE==='oif'?window.OIF_RULES:ALGO.oifSet)||{},m=k=>({...OA_DEF[k],...(s[k]||{})});return {...OA_DEF,...s,idx:m('idx'),lots:m('lots'),trail:m('trail'),sl:m('sl'),dist:m('dist'),tgt:m('tgt'),trOn:m('trOn'),tOn:m('tOn'),tAfter:m('tAfter'),tPer:m('tPer'),tMin:m('tMin'),pb:m('pb')}};
 const OA_DISTS=[100,200,300,400,500];
 ALGO.oaLtp={};ALGO.oaShow=30;
 const oaHm=m=>`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`,oaMin=v=>{const [h,m]=String(v||'').split(':').map(Number);return h*60+(m||0)};
@@ -6257,7 +6261,7 @@ const oaDT=sec=>{const d=new Date((sec+IST)*1000).toISOString();return [d.slice(
 async function oaSave(patch){const v={...OAS(),...patch};ALGO.oifSet=v;oaRenderLive();try{await window.paisaAlgo.oifSet(v);if(window.paisaAdmin&&window.paisaAdmin.is())await window.paisaPubRules(v)}catch(e){toast('sell','Could not save AlgoBot settings',e.message)}}
 async function oaCmd(t){try{await window.paisaAlgo.oifCmd(t);toast('info','AlgoBot (paper)',{exitall:'Closing all paper positions within a minute…',kill:'Kill switch sent: closes all positions and stops for today…',resume:'Resumed for today.'}[t]||'Sent')}catch(e){toast('sell','AlgoBot',e.message)}}
 function oaLive(p){const q=ALGO.oaLtp[p.key],px=q&&Date.now()-q.at<30000?q.p:p.last;return {px,live:!!(q&&Date.now()-q.at<30000),mtm:Math.round((p.entry-(px+OA_SLIP[p.ix]))*p.qty)}}
-function oaBook(){return ((ALGO.oifBook&&ALGO.oifBook.t)||[]).slice().sort((a,b)=>b.outT-a.outT)}
+function oaBook(){const f=OAS().fromD;return ((ALGO.oifBook&&ALGO.oifBook.t)||[]).filter(x=>!f||oaDT(x.outT)[0]>=f).slice().sort((a,b)=>b.outT-a.outT)}
 function oaStats(T){const n=T.length,w=T.filter(x=>x.pnl>0).length,net=T.reduce((a,x)=>a+x.pnl,0);let streak=0,worstStreak=0,peak=0,cum=0,dd=0;
   for(const x of T.slice().sort((a,b)=>a.outT-b.outT)){if(x.pnl<=0){streak++;worstStreak=Math.max(worstStreak,streak)}else streak=0;cum+=x.pnl;peak=Math.max(peak,cum);dd=Math.min(dd,cum-peak)}
   const grp=f=>{const g=T.filter(f);return g.length?{n:g.length,w:Math.round(100*g.filter(x=>x.pnl>0).length/g.length),net:g.reduce((a,x)=>a+x.pnl,0)}:null};
@@ -6290,9 +6294,19 @@ function oaRenderSet(force){const el=$('#oaSetW');if(!el)return;
     <label class="field"><span class="label">Lots</span><input type="number" min="1" max="50" step="1" data-ol="${n}" value="${s.lots[n]}"></label>
     <label class="field"><span class="label">Stop-loss ₹ above sold</span><input type="number" min="0" step="1" data-os="${n}" value="${s.sl[n]}"></label>
     <label class="field"><span class="label">Trailing ₹ above lowest</span><input type="number" min="0" step="1" data-ot="${n}" value="${s.trail[n]}"></label>
-    <label class="field"><span class="label">Target ₹ below sold</span><input type="number" min="0" step="1" data-og="${n}" value="${s.tgt[n]}"></label></div>`;
+    <label class="field"><span class="label">Target ₹ below sold</span><input type="number" min="0" step="1" data-og="${n}" value="${s.tgt[n]}"></label></div>
+    <div class="oarow oatrl"><label class="tg mini"><span>Trailing ${n}</span><span class="switch"><input type="checkbox" data-otr="${n}" ${s.trOn[n]!==false?'checked':''}><span></span></span></label>
+    <label class="tg mini"><span>Tighten as profit grows</span><span class="switch"><input type="checkbox" data-ott="${n}" ${s.tOn[n]?'checked':''}><span></span></span></label>
+    <label class="field"><span class="label">Start after ₹ profit</span><input type="number" min="0" step="1" data-ota="${n}" value="${s.tAfter[n]}"></label>
+    <label class="field"><span class="label">₹1 tighter per ₹ fall</span><input type="number" min="1" step="1" data-otp="${n}" value="${s.tPer[n]}"></label>
+    <label class="field"><span class="label">Minimum gap ₹</span><input type="number" min="1" step="1" data-otm="${n}" value="${s.tMin[n]}"></label></div>`;
   el.innerHTML=`<details class="aset" id="oaSetBox" ${ALGO.oaSetOpen?'open':''}><summary>⚙ AlgoBot settings · ${['NIFTY','SENSEX'].filter(k=>s.idx[k]).map(k=>`${k} ${s.dist[k]} pts, ${s.lots[k]} lot, SL ₹${s.sl[k]||'off'}, trail ₹${s.trail[k]||'off'}${s.tgt[k]?', target ₹'+s.tgt[k]:''}`).join(' · ')} · loss limit ${s.dayLimit>0?aRs0(s.dayLimit):'off'}</summary>
     ${row('NIFTY')}${row('SENSEX')}<p class="note"><b>Distance</b>: how far from the index the option is sold (🟢 put below / 🔴 call above), next week's expiry. <b>Stop-loss</b> and <b>trailing</b> work together: the stop is whichever is lower. <b>Target</b>: buy back when the premium has fallen this many ₹ (0 = off, ride until another exit). Lot size comes from the exchange.</p>
+    <p class="note"><b>Trailing</b>: stop = lowest price + gap (the "Trailing ₹" above). <b>Tighten</b>: after the premium has fallen "Start after ₹", the gap shrinks ₹1 for every "₹ per step" it falls further, down to the minimum — e.g. gap 25 → 24 → 23… locks more profit.</p>
+    <div class="oapb"><label class="tg"><span><b>Partial booking</b> (needs 2+ lots; at least 1 lot always stays for the normal exit)</span><span class="switch"><input type="checkbox" id="oaPbOn" ${s.pb.on?'checked':''}><span></span></span></label>
+      <table class="oatbl"><tr><th>Level</th><th>Book % of lots</th><th>NIFTY at ₹ profit</th><th>SENSEX at ₹ profit</th></tr>${[0,1,2].map(i=>`<tr><td>${i+1}</td><td><input type="number" min="0" max="100" step="5" data-pbp="${i}" value="${s.pb.pct[i]}"></td><td><input type="number" min="0" step="1" data-pbn="${i}" value="${s.pb.NIFTY[i]}"></td><td><input type="number" min="0" step="1" data-pbs="${i}" value="${s.pb.SENSEX[i]}"></td></tr>`).join('')}</table>
+      <p class="note">Example with 4 lots: book 1 lot at ₹15 profit, 1 at ₹30, 1 at ₹45; the last lot follows the trailing stop / normal exit. 0 = level off.</p></div>
+    <label class="field"><span class="label">Count my AlgoBot results from (blank = from the start; older trades stay saved)</span><div class="oafrom"><input type="date" id="oaFromD" value="${esc(s.fromD||'')}"><button class="btn mini" id="oaFromT">From today</button><button class="btn mini" id="oaFromX">All</button></div></label>
     <label class="field"><span class="label">Max trades per day, both indices together (0 = no limit)</span><input type="number" min="0" max="20" step="1" id="oaMax" value="${s.maxTrades}"></label>
     <label class="field"><span class="label">Daily loss limit ₹ (booked + open; 0 = off)</span><input type="number" min="0" step="500" id="oaLim" value="${s.dayLimit}"></label>
     <label class="tg"><span>When the limit is hit, also close open positions (otherwise only new trades stop)</span><span class="switch"><input type="checkbox" id="oaLimX" ${s.limitExit?'checked':''}><span></span></span></label>
@@ -6304,14 +6318,20 @@ function oaRenderSet(force){const el=$('#oaSetW');if(!el)return;
   el.querySelectorAll('[data-os]').forEach(x=>x.onchange=()=>per('sl',x.dataset.os,Math.max(0,+x.value||0)));
   el.querySelectorAll('[data-ot]').forEach(x=>x.onchange=()=>per('trail',x.dataset.ot,Math.max(0,+x.value||0)));
   el.querySelectorAll('[data-og]').forEach(x=>x.onchange=()=>per('tgt',x.dataset.og,Math.max(0,+x.value||0)));
-  el.querySelectorAll('[data-od]').forEach(x=>x.onchange=()=>per('dist',x.dataset.od,+x.value));$('#oaMax').onchange=e=>oaSave({maxTrades:Math.max(0,Math.round(+e.target.value||0))});
+  el.querySelectorAll('[data-od]').forEach(x=>x.onchange=()=>per('dist',x.dataset.od,+x.value));
+  el.querySelectorAll('[data-otr]').forEach(x=>x.onchange=()=>per('trOn',x.dataset.otr,x.checked));el.querySelectorAll('[data-ott]').forEach(x=>x.onchange=()=>per('tOn',x.dataset.ott,x.checked));
+  el.querySelectorAll('[data-ota]').forEach(x=>x.onchange=()=>per('tAfter',x.dataset.ota,Math.max(0,+x.value||0)));el.querySelectorAll('[data-otp]').forEach(x=>x.onchange=()=>per('tPer',x.dataset.otp,Math.max(1,+x.value||1)));
+  el.querySelectorAll('[data-otm]').forEach(x=>x.onchange=()=>per('tMin',x.dataset.otm,Math.max(1,+x.value||1)));
+  const pbSave=()=>{const g=(a,i)=>Math.max(0,+(el.querySelector(`[data-${a}="${i}"]`)||{}).value||0);oaSave({pb:{on:$('#oaPbOn').checked,pct:[0,1,2].map(i=>Math.min(100,g('pbp',i))),NIFTY:[0,1,2].map(i=>g('pbn',i)),SENSEX:[0,1,2].map(i=>g('pbs',i))}})};
+  $('#oaPbOn').onchange=pbSave;el.querySelectorAll('[data-pbp],[data-pbn],[data-pbs]').forEach(x=>x.onchange=pbSave);
+  $('#oaFromD').onchange=e=>{oaSave({fromD:e.target.value||''});oaRenderBook()};$('#oaFromT').onclick=e=>{e.preventDefault();oaSave({fromD:ymdIST(Date.now())});oaRenderSet(true);oaRenderBook()};$('#oaFromX').onclick=e=>{e.preventDefault();oaSave({fromD:''});oaRenderSet(true);oaRenderBook()};$('#oaMax').onchange=e=>oaSave({maxTrades:Math.max(0,Math.round(+e.target.value||0))});
   $('#oaLim').onchange=e=>oaSave({dayLimit:Math.max(0,+e.target.value||0)});$('#oaLimX').onchange=e=>oaSave({limitExit:e.target.checked});
   const tm=(id,k,lo,hi)=>$(id).onchange=e=>{const v=oaMin(e.target.value);if(v>=lo&&v<=hi)oaSave({[k]:v});else{toast('sell','Time out of range',`Use ${oaHm(lo)} – ${oaHm(hi)}`);oaRenderSet(true)}};
   tm('#oaFrom','from',555,900);tm('#oaTo','to',570,920);tm('#oaSq','sqOff',580,925);$('#oaBt').onclick=oaBacktest}
 async function oaBacktest(){const out=$('#oaBtOut');if(!out)return;out.innerHTML='<p class="note">Loading recorded OI Flow days at all 5 distances…</p>';const s=OAS(),keep={F:OF.F,E:{...OF.E}};
   try{const f=await fpFeed('oiflow');if(!f)throw new Error('no OI Flow data yet');OF.F=f;const IX=['NIFTY','SENSEX'].filter(n=>s.idx[n]);
     for(const n of IX){const e=await fpFeed('oifev_'+n);OF.E[n]=(e&&e.ev)||[];for(const D of OA_DISTS)await ofLoadAlt(n,D)}
-    const R=IX.map(n=>({n,days:(f[n]&&f[n].days||[]).length,rows:OA_DISTS.map(D=>{const r=ofSim(n,s.trail[n],s.lots[n],{sl:s.sl[n],sq:s.sqOff,tg:s.tgt[n],dist:D});return {D,st:ofStats(r),cnt:ofEvs(n,D).filter(e=>e.key).length}})}));
+    const R=IX.map(n=>({n,days:(f[n]&&f[n].days||[]).length,rows:OA_DISTS.map(D=>{const r=ofSim(n,s.trOn[n]===false?0:s.trail[n],s.lots[n],{sl:s.sl[n],sq:s.sqOff,tg:s.tgt[n],dist:D});return {D,st:ofStats(r),cnt:ofEvs(n,D).filter(e=>e.key).length}})}));
     out.innerHTML=R.map(x=>`<div class="label" style="margin-top:8px">${x.n} · ${x.days} recorded day${x.days===1?'':'s'} · your SL ₹${s.sl[x.n]||'off'}, trail ₹${s.trail[x.n]||'off'}${s.tgt[x.n]?', target ₹'+s.tgt[x.n]:''}, ${s.lots[x.n]} lot, square-off ${hmTx(s.sqOff)}</div>
       <table class="oatbl"><tr><th>Distance</th><th>Trades</th><th>Win</th><th>Net after charges</th><th>Avg / trade</th><th>Worst drawdown</th></tr>${x.rows.map(r=>`<tr${r.D===+s.dist[x.n]?' style="background:rgba(34,211,238,.10)"':''}><td><b>${r.D} pts</b>${r.D===+s.dist[x.n]?' ◀ yours':''}</td><td>${r.st.n}</td><td>${r.st.n?Math.round(100*r.st.w/r.st.n)+'%':'—'}</td><td class="${r.st.net>=0?'up':'dn'}">${r.st.n?aRs(r.st.net):'—'}</td><td>${r.st.n?aRs(r.st.net/r.st.n):'—'}</td><td class="dn">${r.st.n?aRs(r.st.dd):'—'}</td></tr>`).join('')}</table>`).join('')+
       '<div id="oaLab"><p class="note">Running the strategy lab…</p></div>'+`<p class="note">Same rules as the live paper bot, on 5-minute premiums (the live bot checks every minute, so real fills differ a little). The same ₹ stop / trail / target is used at every distance — options further away are cheaper, so a ₹ stop is relatively looser there. Older weeks whose options have already expired can only be tested at 100 pts. ${R.some(x=>x.days<20)?'<b>Few days recorded — a rough first look, not proof.</b>':''}</p>`;
@@ -6321,6 +6341,10 @@ async function oaBacktest(){const out=$('#oaBtOut');if(!out)return;out.innerHTML
 // v21.51 · OI Flow tab: the open paper option's live price every 5 s (your Upstox token, read-only)
 setInterval(async()=>{const el=$('#ofNow');if(!el||document.hidden||!CFG.token||!el.dataset.key)return;try{const j=await upGet(`${UAPI}/v2/market-quote/ltp?instrument_key=${encodeURIComponent(el.dataset.key)}`);
   const v=Object.values((j&&j.data)||{})[0];if(!v||!v.last_price)return;const px=+v.last_price,q=+el.dataset.q,pl=Math.round((+el.dataset.entry-(px+ +el.dataset.slip))*q);el.innerHTML=`<b>₹${px.toFixed(2)}</b> <small class="${pl>=0?'up':'dn'}">● live ${pl>=0?'+':'−'}₹${Math.abs(pl).toLocaleString('en-IN')}</small>`}catch(e){}},5000);
+/* v21.53 · charts remember your zoom / scroll (per chart, index and day, on this device); ⟲ resets */
+function viewApply(c,key){if(!c)return;const k='pt.view.'+key;c.__vk=k;try{const v=JSON.parse(localStorage.getItem(k)||'null');if(v&&v.to>v.from)c.timeScale().setVisibleLogicalRange(v)}catch(e){}
+  if(!c.__vsub){c.__vsub=1;let t=null;setTimeout(()=>c.timeScale().subscribeVisibleLogicalRangeChange(r=>{if(!r||c.__vmute)return;clearTimeout(t);t=setTimeout(()=>{try{localStorage.setItem(c.__vk,JSON.stringify({from:r.from,to:r.to}))}catch(e){}},400)}),50)}}
+function viewReset(c){if(!c)return;try{localStorage.removeItem(c.__vk)}catch(e){}c.__vmute=1;c.timeScale().fitContent();c.priceScale('right').applyOptions({autoScale:true});try{c.priceScale('left').applyOptions({autoScale:true})}catch(e){}setTimeout(()=>{c.__vmute=0},300)}
 /* v21.51 · STRATEGY LAB — which rule change would have helped, on the same recorded days (both indices, your current settings as the base).
    Information for deciding later: change live rules only when a row stays better for several weeks. */
 OF.EW={NIFTY:{},SENSEX:{}};
@@ -6332,13 +6356,16 @@ function ofEvsDelta(n,target){return (OF.E[n]||[]).map(e=>{let best=null,bd=9;co
 function ofRegAt(n,d,m){const day=(OF.F&&OF.F[n]&&OF.F[n].days||[]).find(x=>x.d===d);if(!day)return null;let k=-1;for(let i=0;i<day.pts.length;i++)if(day.pts[i][0]<=m)k=i;if(k<0)return null;
   let span=0,lo=Infinity,hi=-Infinity;for(let i=0;i<=k;i++){lo=Math.min(lo,day.pts[i][1]);hi=Math.max(hi,day.pts[i][1])}span=Math.max(1,hi-lo);const j=Math.max(0,k-5);return {reg:day.reg[k],str:Math.abs(day.pts[k][1]-day.pts[j][1])/span}}
 async function ofLabRows(s){const IX=['NIFTY','SENSEX'].filter(n=>s.idx[n]);for(const n of IX)await ofLoadW(n,+s.dist[n]);
-  const other=n=>n==='NIFTY'?'SENSEX':'NIFTY',base=n=>({sl:s.sl[n],sq:s.sqOff,tg:s.tgt[n],dist:s.dist[n]});
+  const other=n=>n==='NIFTY'?'SENSEX':'NIFTY',base=n=>({sl:s.sl[n],sq:s.sqOff,tg:s.tgt[n],dist:s.dist[n],tt:ofCfg(n).tt,pb:ofCfg(n).pb});
   const agree=n=>e=>{const r=ofRegAt(other(n),e.d,e.m);return !(r&&r.reg===e.side)},stronger=n=>e=>{const r=ofRegAt(other(n),e.d,e.m),me=ofRegAt(n,e.d,e.m);return !!(r&&r.reg===-e.side&&me&&r.str>me.str)};
   const R=[['Current rules (live)',n=>({})],['Expiry: THIS week instead of next',n=>({evs:ofEvsW(n,+s.dist[n])})],['Stop-loss 20% of the sold premium',n=>({sl:0,slPct:.2})],['Stop-loss 30% of the sold premium',n=>({sl:0,slPct:.3})],
     [`Index stop: exit if the index moves ${'NIFTY 60 / SENSEX 200'} pts against`,n=>({idx:n==='NIFTY'?60:200})],['Trailing 20% above the lowest price',n=>({trailPct:.2})],['Breakeven lock after the premium fell 20%',n=>({be:.2})],
     ['Exit on 🟡 yellow (test only)',n=>({yel:true})],['No new trades after 2:30 pm',n=>({last:870})],['Opposite colour must hold 2 readings',n=>({flip2:true})],['Strike by delta ≈ 0.30 (not fixed points)',n=>({evs:ofEvsDelta(n,.3)})],
-    ['Only when NIFTY and SENSEX agree',n=>({skip:agree(n)})],['If they disagree: only the stronger one',n=>({skip:stronger(n)})]];
-  return R.map(([lab,f])=>{const per={};let all=[];for(const n of IX){const r=ofSim(n,s.trail[n],s.lots[n],{...base(n),...f(n)});per[n]=ofStats(r).net;all=all.concat(r.trades)}const st=ofStats({trades:all});return {lab,per,st,n:all.length,w:all.filter(x=>x.pnl>0).length}})}
+    ['Only when NIFTY and SENSEX agree',n=>({skip:agree(n)})],['If they disagree: only the stronger one',n=>({skip:stronger(n)})],
+    [`Tightening trail ON (after ₹${s.tAfter.NIFTY}/${s.tAfter.SENSEX}, ₹1 per ₹${s.tPer.NIFTY}/${s.tPer.SENSEX}, min ₹${s.tMin.NIFTY}/${s.tMin.SENSEX})`,n=>({tt:{after:+s.tAfter[n]||0,per:+s.tPer[n]||1,min:+s.tMin[n]||0}})],
+    [`Partial booking ${s.pb.pct.join('/')}% (4-lot test, shown per your lots)`,n=>({pb:{pct:s.pb.pct.map(Number),at:(s.pb[n]||[]).map(Number)},__lots:4})]];
+  return R.map(([lab,f],i)=>{const per={};let all=[];for(const n of IX){const o=f(n),L=o.__lots||s.lots[n],sc=s.lots[n]/L;delete o.__lots;const r=ofSim(n,s.trOn[n]===false?0:s.trail[n],L,{...base(n),...o});const T=r.trades.map(x=>({...x,pnl:Math.round(x.pnl*sc)}));per[n]=ofStats({trades:T}).net;all=all.concat(T)}
+    const ids=new Set(all.map(x=>x.ev&&x.ev.id+'|'+x.entryT));const st=ofStats({trades:all});return {lab,per,st,n:ids.size,w:[...ids].filter(id=>all.filter(x=>x.ev&&x.ev.id+'|'+x.entryT===id).reduce((a,x)=>a+x.pnl,0)>0).length}})}
 function ofLabHTML(rows,IX){const b=rows[0].st.net,rs=v=>`${v>=0?'+':'−'}₹${Math.abs(Math.round(v)).toLocaleString('en-IN')}`;
   return `<div class="label" style="margin-top:12px">🧪 Strategy lab · same days, your settings as the base · ${IX.join(' + ')}</div><table class="oatbl"><tr><th>Rule</th><th>Trades</th><th>Win</th>${IX.map(n=>`<th>${n}</th>`).join('')}<th>Total</th><th>Worst drawdown</th><th>vs live rules</th></tr>
     ${rows.map((r,i)=>`<tr${i===0?' style="background:rgba(34,211,238,.10)"':''}><td>${esc(r.lab)}</td><td>${r.n}</td><td>${r.n?Math.round(100*r.w/r.n)+'%':'—'}</td>${IX.map(n=>`<td class="${r.per[n]>=0?'up':'dn'}">${rs(r.per[n])}</td>`).join('')}<td class="${r.st.net>=0?'up':'dn'}"><b>${rs(r.st.net)}</b></td><td class="dn">${rs(r.st.dd)}</td><td class="${r.st.net-b>0?'up':r.st.net-b<0?'dn':''}">${i?rs(r.st.net-b):'—'}</td></tr>`).join('')}</table>
@@ -6405,32 +6432,35 @@ const fvHm=m=>{const h=Math.floor(m/60),x=m%60;return `${h>12?h-12:h}:${String(x
 const fvExp=e=>{if(!e)return '';const d=new Date(e+'T00:00:00Z');return d.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()]+' '+d.getUTCFullYear()};
 async function fvLoad(force){if(!force&&Date.now()-FV.at<60000)return;FV.at=Date.now();try{const f=await fpFeed('oiflow');if(f)OF.F=f;const D=OAS().dist;
   for(const n of ['NIFTY','SENSEX']){const e=await fpFeed('oifev_'+n);OF.E[n]=(e&&e.ev)||[];await ofLoadAlt(n,D[n])}}catch(e){}fvRender()}
-function fvBoot(){document.body.classList.add('oifonly');if(window.MEMBER&&window.MEMBER.lots)FV.lots={...FV.lots,...window.MEMBER.lots};let r=$('#fvRoot');if(!r){r=document.createElement('div');r.id='fvRoot';document.body.appendChild(r)}
+function fvBoot(){document.body.classList.add('oifonly');if(window.MEMBER&&window.MEMBER.lots)FV.lots={...FV.lots,...window.MEMBER.lots};if(window.MEMBER&&window.MEMBER.from!==undefined)FV.from=window.MEMBER.from;let r=$('#fvRoot');if(!r){r=document.createElement('div');r.id='fvRoot';document.body.appendChild(r)}
   fvRender();fvLoad(true);setInterval(()=>fvLoad(false),60000);setInterval(()=>{if(!document.hidden)fvRender(true)},5000);
   addEventListener('paisa-feed',e=>{if(['oifRules','oifPaperState','oifPaperBook'].includes(e.detail))fvRender()})}
 function fvState(){const st=(window.FEED&&window.FEED.oifPaperState)||{},today=ymdIST(Date.now());return {st,today,pos:st.day&&st.day.d===today?(st.pos||{}):{},day:st.day&&st.day.d===today?st.day:{realized:0,trades:0}}}
 function fvLots(n){const r=OAS();return Math.max(1,Math.min(50,+(FV.lots[n]||r.lots[n]||1)))}
 /* v21.52 · member screen in 4 tabs: 🏠 Home · 📒 History · 📘 Guide · ⚙ Settings. One clear state on Home: SELL NOW · HOLD · EXIT NOW · NEXT / NO TRADE. */
-FV.tab=store.get('pt.fvTab','home');FV.per=store.get('pt.fvPer','day');FV.hix=store.get('pt.fvHix','ALL');
+FV.tab=store.get('pt.fvTab','home');FV.from=store.get('pt.fvFrom','');FV.per=store.get('pt.fvPer','day');FV.hix=store.get('pt.fvHix','ALL');
 const fvSlip=n=>n==='SENSEX'?1:0.5;
-function fvBook(){return ((window.FEED.oifPaperBook||{}).t||[]).map(x=>({...x,pnlL:Math.round(x.pnl*fvLots(x.ix)/(x.lots||1)),qtyL:Math.round((x.qty||0)*fvLots(x.ix)/(x.lots||1))}))}
-function fvOpenPnl(p){return p?Math.round((p.entry-(p.last+fvSlip(p.ix)))*p.qty*fvLots(p.ix)/(p.lots||1)):0}
+function fvFromSec(){const R=window.OIF_RULES||{},f=FV.from?Date.parse(FV.from+'T00:00:00+05:30')/1000:0,s=R.since?R.since/1000:0;return Math.max(f,s)}
+function fvBook(){const f=fvFromSec();return ((window.FEED.oifPaperBook||{}).t||[]).filter(x=>x.outT>=f).map(x=>{const fr=x.frac??1,per=x.pnl/(x.lots||1),lotSz=(x.qty||0)/(x.lots||1);return {...x,pnlL:Math.round(per*fvLots(x.ix)*fr),qtyL:Math.round(lotSz*fvLots(x.ix)*fr)}})}
+function fvOpenPnl(p){if(!p)return 0;const lotSz=p.qty/(p.lots||1),fr=(p.lots||1)/(p.lots0||p.lots||1);return Math.round((p.entry-(p.last+fvSlip(p.ix)))*lotSz*fvLots(p.ix)*fr)}
 function fvSt(n){const {pos,today,st}=fvState(),F=OF.F&&OF.F[n],L=F&&F.live&&F.live.d===today?F.live:null,R=OAS(),now=Date.now()/1000,hm=hmIST(Date.now());
   const p=pos[n],B=fvBook().filter(x=>x.ix===n&&oaDT(x.outT)[0]===today),lt=B[B.length-1],evs=ofEvs(n,R.dist[n]).filter(e=>e.d===today),last=evs[evs.length-1];
+  if(p&&p.bookT&&now-p.bookT<600){const bk=fvBook().filter(x=>x.why==='book'&&x.ix===n&&String(x.id).startsWith(p.id)).slice(-1)[0];if(bk)return {k:'book',p,bk,L,evs}}
   if(p&&now-p.inT<600)return {k:'sell',p,L,evs};if(p)return {k:'hold',p,L,evs};if(lt&&now-lt.outT<600)return {k:'exit',lt,L,evs};
   if(L&&L.reg&&last&&last.side===L.reg&&hm<R.from)return {k:'next',ev:last,L,evs};return {k:'none',L,lt,evs,F}}
 function fvOiNow(L,F){if(!L){const LL=F&&F.live;return LL?`Market closed · last reading ${LL.d.slice(8)}/${LL.d.slice(5,7)} ${fvHm(LL.m)}: ${LL.reg>0?'🟢 bullish':LL.reg<0?'🔴 bearish':'🟡 no clear direction'}`:'Waiting for the first OI reading (about 9:20 am)'}
   return `OI Flow now: ${L.reg>0?'<b class="up">🟢 BULLISH</b>':L.reg<0?'<b class="dn">🔴 BEARISH</b>':'<b style="color:#ffc24d">🟡 NO CLEAR DIRECTION</b>'} · ${fvHm(L.m)}`}
 function fvHero(n,S){const R=OAS(),F=OF.F&&OF.F[n],chip=`<div class="fvmeta"><span>${fvOiNow(S.L,F)}</span><span>New trades ${fvHm(R.from)} – ${fvHm(R.to)} · exit by ${fvHm(R.sqOff)}</span></div>`;
   if(S.k==='sell'){const p=S.p;return `<div class="fvhero ${p.side>0?'bull':'bear'} fvblinkin"><div class="fvpulse"></div><div class="fvlbl">${p.side>0?'🟢':'🔴'} NEW TRADE · SELL NOW</div><h1 class="fvh1s">SELL ${n} ${p.k} ${p.type}</h1><p>Sold by our paper bot at ${fvT(p.inT)}. Place the SELL order and, right after it, the <b>stop-loss order at ${fvPx(p.stop)}</b>.</p>${chip}</div>`}
+  if(S.k==='book'){const p=S.p,b=S.bk,my=fvLots(n),k=Math.round(my*(b.frac||0));return `<div class="fvhero exit fvblinkin"><div class="fvpulse"></div><div class="fvlbl">💰 BOOK PROFIT NOW · PARTIAL</div><h1 class="fvh1s">Buy back ${Math.round((b.frac||0)*100)}% of ${n} ${p.k} ${p.type}</h1><p>${my>=2&&k>=1?`That is <b>${k} of your ${my} lots</b>`:'With 1 lot you simply keep holding'}, around <b>${fvPx(b.exit)}</b> (profit ₹${(b.entry-b.exit).toFixed(0)} per unit). Keep the rest with the stop-loss ${fvPx(p.stop)}.</p>${chip}</div>`}
   if(S.k==='hold'){const p=S.p;return `<div class="fvhero hold"><div class="fvlbl">🔵 OPEN TRADE · HOLD</div><h1 class="fvh1s">Keep holding ${n} ${p.k} ${p.type}</h1><p>No action needed now. We will alert you to exit: OI Flow turns ${p.side>0?'🔴 red':'🟢 green'}, the stop-loss (${fvPx(p.stop)}) or ${fvHm(R.sqOff)}.${S.L&&S.L.reg===0?' 🟡 yellow only means "no clear direction" — the trade stays open.':''}</p>${chip}</div>`}
   if(S.k==='exit'){const x=S.lt;return `<div class="fvhero exit fvblinkin"><div class="fvpulse"></div><div class="fvlbl">🔔 EXIT NOW · BUY BACK</div><h1 class="fvh1s">BUY BACK ${n} ${x.k} ${x.type}</h1><p>${OA_WHY[x.why]||x.why} at ${fvT(x.outT)}, around <b>${fvPx(x.exit)}</b>. Buy it back and <b>cancel your stop-loss order</b>. Paper result <b>${fvRs(x.pnlL)}</b>.</p>${chip}</div>`}
   if(S.k==='next'){const e=S.ev;return `<div class="fvhero ${e.side>0?'bull':'bear'}"><div class="fvlbl">⏳ NEXT TRADE</div><h1 class="fvh1s">At ${fvHm(R.from)} we sell ${n} ${e.k} ${e.type}</h1><p>If OI Flow is still ${e.side>0?'🟢 bullish':'🔴 bearish'} at ${fvHm(R.from)}. You will get an alert.</p>${chip}</div>`}
   const reg=S.L&&S.L.reg,t=!S.L?'Market closed':reg?'No new trade now':'Wait';
   return `<div class="fvhero ${reg>0?'bull':reg<0?'bear':'wait'} calm"><div class="fvlbl">⚪ NO TRADE</div><h1 class="fvh1s">${t}</h1><p>${!S.L?'See you in the next session (from 9:15 am).':reg?`OI Flow is ${reg>0?'🟢 bullish':'🔴 bearish'}, but this signal's trade is already done. A new trade comes only on a <b>new</b> green / red signal.`:'OI Flow shows no clear direction. Wait for 🟢 green or 🔴 red — we will alert you.'}</p>${chip}</div>`}
-function fvOrder(n,S){const R=OAS(),F=OF.F&&OF.F[n],lot=(F&&F.lot)||(n==='SENSEX'?20:65),lots=fvLots(n),q=lots*lot;
+function fvOrder(n,S){const R=OAS(),F=OF.F&&OF.F[n],lot=(F&&F.lot)||(n==='SENSEX'?20:65),lots=fvLots(n);let q=lots*lot;
   if(S.k==='exit'){const x=S.lt;return `<div class="fvc"><div class="fvh"><span>ORDER DETAILS · EXIT</span></div><div class="fvg"><div><i>Option</i><b>${n} ${x.k} ${x.type}</b></div><div><i>Expiry</i><b>${fvExp(x.exp)}</b></div><div><i>Action</i><b class="up">BUY back</b></div><div><i>Around</i><b>${fvPx(x.exit)}</b></div></div><p class="fvrisk">Quantity: <b>${q}</b> (${lots} lot${lots>1?'s':''}) · then cancel the stop-loss order.</p></div>`}
-  if(!S.p)return '';const p=S.p,live=p.last,trailed=p.stop<p.entry+(p.sl||9e9)-0.01,risk=Math.round((p.stop+fvSlip(n)-p.entry)*q+jrChg('CE',p.stop*q,p.entry*q)),keep=Math.round((p.entry-p.stop-fvSlip(n))*q-jrChg('CE',p.stop*q,p.entry*q));
+  if(!S.p)return '';const p=S.p,fr=(p.lots||1)/(p.lots0||p.lots||1),left=Math.max(1,Math.round(lots*fr));q=left*lot;const live=p.last,trailed=p.stop<p.entry+(p.sl||9e9)-0.01,risk=Math.round((p.stop+fvSlip(n)-p.entry)*q+jrChg('CE',p.stop*q,p.entry*q)),keep=Math.round((p.entry-p.stop-fvSlip(n))*q-jrChg('CE',p.stop*q,p.entry*q));
   const S2=fvState().st,sp=S2.spot&&S2.spot[n]?S2.spot[n].px:F&&F.live?F.live.spot:0,W=p.warn||[];
   return `<div class="fvc ${W.length?'fvwarnbox':''}"><div class="fvh"><span>ORDER DETAILS · ${S.k==='sell'?'SELL NOW':'HOLD'}</span><span class="fvtag">sold ${fvT(p.inT)}</span></div>
     ${W.length?`<div class="fvwarn">${W.map(w=>`<div>⚠ ${esc(w)}</div>`).join('')}</div>`:''}
@@ -6438,8 +6468,8 @@ function fvOrder(n,S){const R=OAS(),F=OF.F&&OF.F[n],lot=(F&&F.lot)||(n==='SENSEX
       <div><i>Sold at</i><b>${fvPx(p.entry)}</b></div><div class="${live<=p.entry?'ok':'bad'}"><i>Live now</i><b>${fvPx(live)}</b></div>
       <div class="bad"><i>Stop-loss (SL order)</i><b>${fvPx(p.stop)}</b></div><div><i>${p.tgt?'Target':'Exit at the latest'}</i><b>${p.tgt?fvPx(p.entry-p.tgt):fvHm(R.sqOff)}</b></div></div>
     ${trailed?`<p class="fvnote">🔄 The stop has moved down (trailing) to <b>${fvPx(p.stop)}</b>. <b>Modify your SL order</b> to this price.</p>`:''}
-    <div class="fvq"><div><b>Quantity</b><small>1 lot = ${lot} qty · ${q} qty</small></div><div class="fvst"><button data-fvl="${n}" data-d="-1" aria-label="less">−</button><span>${lots} lot${lots>1?'s':''}</span><button data-fvl="${n}" data-d="1" aria-label="more">+</button></div></div>
-    <p class="fvrisk">${p.stop>p.entry?`If the stop-loss hits you lose about <b>₹${Math.max(0,risk).toLocaleString('en-IN')}</b>`:`The stop is <b>below your sold price</b>: if it is hit you still keep about <b class="up">₹${Math.max(0,keep).toLocaleString('en-IN')}</b> profit`} (${lots} lot${lots>1?'s':''}). Margin: check your broker (roughly ₹1–1.6 lakh per lot).</p>
+    <div class="fvq"><div><b>Quantity</b><small>1 lot = ${lot} qty · ${fr<1?`<b>${left} of ${lots} lots still open</b> (${q} qty)`:`${q} qty`}</small></div><div class="fvst"><button data-fvl="${n}" data-d="-1" aria-label="less">−</button><span>${lots} lot${lots>1?'s':''}</span><button data-fvl="${n}" data-d="1" aria-label="more">+</button></div></div>
+    <p class="fvrisk">${p.stop>p.entry?`If the stop-loss hits you lose about <b>₹${Math.max(0,risk).toLocaleString('en-IN')}</b>`:`The stop is <b>below your sold price</b>: if it is hit you still keep about <b class="up">₹${Math.max(0,keep).toLocaleString('en-IN')}</b> profit`} (${left} lot${left>1?'s':''} open). Margin: check your broker (roughly ₹1–1.6 lakh per lot).</p>
     <div class="fvb" style="grid-template-columns:1fr"><button class="fvbtn" data-fvm="how">❓ How to place this order in your broker app</button></div>
     ${gkHTML(n,bsGreeks(sp,p.k,p.exp,p.type,live),q)}</div>`}
 function fvPnlStrip(){const {pos}=fvState(),B=fvBook(),today=ymdIST(Date.now());let tb=0,op=0;for(const x of B)if(oaDT(x.outT)[0]===today)tb+=x.pnlL;for(const p of Object.values(pos))op+=fvOpenPnl(p);
@@ -6450,7 +6480,7 @@ function fvTodayList(n){const {pos}=fvState(),today=ymdIST(Date.now()),p=pos[n],
   return `<div class="fvc"><div class="fvh"><span>TODAY'S TRADES · ${n}</span><span>your ${fvLots(n)} lot${fvLots(n)>1?'s':''}</span></div>${rows.length?`<div class="fvrows">${rows.map(r=>`<div>${r.h}</div>`).join('')}</div>`:'<p class="dim">No trades today yet.</p>'}<p class="dim" style="font-size:11.5px;margin-top:6px">Paper results after charges. Full history: 📒 History tab.</p></div>`}
 function fvHome(n){const {st}=fvState(),S=fvSt(n),ev=S.evs||[];
   return `<div class="fvcols"><div class="fvcol">${fvPnlStrip()}${fvHero(n,S)}${fvOrder(n,S)}${fvTodayList(n)}</div><div class="fvcol">
-    <div class="fvc"><div class="fvh"><span>OI FLOW CHART · ${n}</span><span>tap to see values</span></div><div id="ofChart" style="height:260px"></div><p class="fvtip" id="fvTip">Tap or drag on the chart to see the time, OI and ${n} price.</p>
+    <div class="fvc"><div class="fvh"><span>OI FLOW CHART · ${n}</span><button class="fvmini" data-fvreset>⟲ reset view</button></div><div id="ofChart" style="height:260px"></div><p class="fvtip" id="fvTip">Tap or drag on the chart to see the time, OI and ${n} price.</p>
       <div class="fvleg"><span class="up">━ OI flow (right scale)</span><span style="color:#fff">━ ${n} price (left scale)</span><span>⬆⬇ signal · HOLD</span><span style="color:#ffd54f">● SELL</span><span>■ EXIT</span></div>
       ${ev.length?`<div class="fvsig">${ev.map(e=>`<span class="${e.side>0?'up':'dn'}">${fvHm(e.m)} ${e.side>0?'🟢':'🔴'}</span>`).join('')}</div>`:''}</div>
     ${st.ser&&st.ser[n]?`<div class="fvc"><div class="fvh"><span>OPTION PRICE · ${st.ser[n].k} ${st.ser[n].type}</span><span>${st.ser[n].open?'open trade':'today\'s last trade'}</span></div><div id="fvOpt" style="height:210px"></div><div class="fvleg"><span style="color:#fff">━ option price</span><span style="color:#ff9f43">━ VWAP</span><span style="color:#ffd54f">┅ SOLD</span>${st.ser[n].open?'<span style="color:#ff4d6d">┅ STOP</span>':'<span style="color:#22e39a">┅ EXIT</span>'}</div><p class="fvtip" id="fvOptN"></p></div>`:''}
@@ -6504,15 +6534,16 @@ function fvGuide(){const R=OAS(),rep=n=>{const F=OF.F&&OF.F[n];if(!F)return '';c
     <details class="fvc"><summary>⏪ Replay of older days</summary>${rep('NIFTY')}${rep('SENSEX')}<p class="dim" style="font-size:12px;margin-top:6px">Replay with today's rules and your lots. <b>Less reliable than the live record</b> in History: before 1 Jan 2027 the readings could change after the fact. Few days = rough first look, not proof.</p></details></div>`}
 function fvSettings(){const alertsOn=(()=>{try{return window.paisaPush.info().state==='on'}catch(e){return false}})();
   return `<div class="fvwide"><div class="fvc"><div class="fvh"><span>MY QUANTITY</span><span>saved to your account</span></div>${['NIFTY','SENSEX'].map(k=>{const lt=(OF.F&&OF.F[k]&&OF.F[k].lot)||(k==='SENSEX'?20:65);return `<div class="fvq" style="margin-top:8px"><div><b>${k}</b><small>${fvLots(k)} lot${fvLots(k)>1?'s':''} = ${fvLots(k)*lt} qty</small></div><div class="fvst"><button data-fvl="${k}" data-d="-1" aria-label="less">−</button><span>${fvLots(k)} lot${fvLots(k)>1?'s':''}</span><button data-fvl="${k}" data-d="1" aria-label="more">+</button></div></div>`}).join('')}<p class="dim" style="font-size:12px;margin-top:8px">Used on the order card and for your results. Exits follow the strategy for everyone, so the results stay honest.</p></div>
+    <div class="fvc"><div class="fvh"><span>📅 COUNT MY RESULTS FROM</span></div><div class="oafrom"><input type="date" id="fvFrom" value="${esc(FV.from||'')}"><button class="fvbtn" id="fvFromT">From today</button><button class="fvbtn" id="fvFromX">All</button></div><p class="dim" style="font-size:12px;margin-top:8px">TODAY, SINCE START and History count only from this date. Older trades stay saved.${(window.OIF_RULES||{}).since?` The admin restarted the strategy record on ${new Date(window.OIF_RULES.since).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric'})}.`:''}</p></div>
     <div class="fvc"><div class="fvh"><span>✅ DAILY CHECKLIST</span></div>${fvModalBody('check')}</div>
     <div class="fvc"><div class="fvh"><span>🔔 ALERTS</span><span>${alertsOn?'<b class="up">ON on this device</b>':'off on this device'}</span></div><p class="dim" style="font-size:13px">SELL NOW, EXIT NOW and warnings, even when the app is closed.</p><div class="fvb" style="grid-template-columns:1fr"><button class="fvbtn ${alertsOn?'':'pri'}" data-fvm="alerts">${alertsOn?'Alerts are on — tap to refresh':'Turn on alerts on this device'}</button></div></div>
-    <div class="fvc"><div class="fvh"><span>👤 ACCOUNT</span></div><p>Signed in as <b>${esc(window.__me||'')}</b></p><div class="fvb"><button class="fvbtn" id="fvPw">Change password</button><button class="fvbtn" id="fvOut">Sign out</button></div><p class="dim" style="font-size:12px;margin-top:8px">TradeBot · OI Flow v21.52 · access given by your admin.</p></div></div>`}
+    <div class="fvc"><div class="fvh"><span>👤 ACCOUNT</span></div><p>Signed in as <b>${esc(window.__me||'')}</b></p><div class="fvb"><button class="fvbtn" id="fvPw">Change password</button><button class="fvbtn" id="fvOut">Sign out</button></div><p class="dim" style="font-size:12px;margin-top:8px">TradeBot · OI Flow v21.53 · access given by your admin.</p></div></div>`}
 function fvRender(soft){const r=$('#fvRoot');if(!r)return;const n=FV.ix,now=Date.now(),{st,today}=fvState(),F=OF.F&&OF.F[n],hm=hmIST(now),wd=[1,2,3,4,5].includes(new Date(now+IST*1000).getUTCDay()),open=wd&&hm>=555&&hm<930;
   if(soft){const mn=Math.floor(now/60000);if(FV.modal||FV.lastMin===mn||FV.tab==='history'||FV.tab==='settings')return;FV.lastMin=mn}
   const sp=k=>{const y=st.spot&&st.spot[k],x=OF.F&&OF.F[k]&&OF.F[k].live,v=y&&now/1000-y.t<600?y.px:x&&x.spot;return v?(+v).toLocaleString('en-IN',{maximumFractionDigits:0}):''};
   const TABS=[['home','🏠','Home'],['history','📒','History'],['guide','📘','Guide'],['settings','⚙','Settings']],tabBtns=TABS.map(([k,i,t])=>`<button data-fvt="${k}" class="${FV.tab===k?'on':''}"><span>${i}</span>${t}</button>`).join('');
   const body=FV.tab==='history'?fvHistory():FV.tab==='guide'?fvGuide():FV.tab==='settings'?fvSettings():fvHome(n);
-  r.innerHTML=`<div class="fvtop"><img class="fvlogo" src="apple-touch-icon.png" alt="TradeBot" onerror="this.outerHTML='<div class=fvlogo>₹</div>'"><div class="fvttl"><b>TradeBot · OI Flow</b><small>${esc((window.__me||'').split('@')[0])}</small></div><nav class="fvtabs">${tabBtns}</nav><span class="fvver">v21.52</span></div>
+  r.innerHTML=`<div class="fvtop"><img class="fvlogo" src="apple-touch-icon.png" alt="TradeBot" onerror="this.outerHTML='<div class=fvlogo>₹</div>'"><div class="fvttl"><b>TradeBot · OI Flow</b><small>${esc((window.__me||'').split('@')[0])}</small></div><nav class="fvtabs">${tabBtns}</nav><span class="fvver">v21.53</span></div>
     ${FV.tab==='home'?`<div class="fvmk"><span><span class="${open?'up':'dim'}">●</span> NSE ${open?'open':'closed'} · ${fvT(Math.floor(now/1000))}</span><span>${F&&F.live?'OI updated '+fvHm(F.live.m):'Loading…'}</span><span>prices every minute</span></div>
     <div class="fvseg">${['NIFTY','SENSEX'].map(k=>`<button class="${k===n?'on':''}" data-fvi="${k}">${k} ${sp(k)}</button>`).join('')}</div>`:''}
     ${body}
@@ -6526,6 +6557,8 @@ function fvRender(soft){const r=$('#fvRoot');if(!r)return;const n=FV.ix,now=Date
   r.querySelectorAll('[data-fvm]').forEach(b=>b.onclick=()=>{const m=b.dataset.fvm;if(m==='alerts')return fvAlerts();FV.modal=m;fvRender()});
   const x=r.querySelector('[data-fvx]');if(x)x.onclick=()=>{FV.modal=null;fvRender()};const so=r.querySelector('#fvOut');if(so)so.onclick=fvSignOut;const pw=r.querySelector('#fvPw');if(pw)pw.onclick=fvPwChange;
   const c1=$('#fvCsv');if(c1)c1.onclick=fvCsv;const c2=$('#fvPdf');if(c2)c2.onclick=fvPdf;
+  const setFrom=d=>{FV.from=d||'';store.set('pt.fvFrom',FV.from);try{window.paisaMyFrom&&window.paisaMyFrom(FV.from)}catch(e){}fvRender()};const ff=$('#fvFrom');if(ff)ff.onchange=e=>setFrom(e.target.value);const ft=$('#fvFromT');if(ft)ft.onclick=()=>setFrom(ymdIST(Date.now()));const fx=$('#fvFromX');if(fx)fx.onclick=()=>setFrom('');
+  const rv=r.querySelector('[data-fvreset]');if(rv)rv.onclick=()=>{viewReset(OF.ch&&OF.ch.c);viewReset(FV.och)};
   if(FV.tab==='home'&&!FV.modal&&F&&F.days&&F.days.length){OF.ix=n;const d=F.days.find(x=>x.d===today)||F.days[F.days.length-1];if(OF.ch){try{OF.ch.c.remove()}catch(e){}OF.ch=null}try{ofDraw(d);fvTipWire(d,n)}catch(e){}try{fvOptDraw(n,st)}catch(e){}}}
 
 // tap / drag on the OI chart → the values at that reading
@@ -6536,13 +6569,13 @@ function fvTipWire(day,n){const c=OF.ch&&OF.ch.c,el=$('#fvTip');if(!c||!el)retur
 function fvOptDraw(n,st){const el=$('#fvOpt'),S=st.ser&&st.ser[n];if(!el||!S||!S.pts||!S.pts.length)return;if(FV.och){try{FV.och.remove()}catch(e){}}
   const c=LightweightCharts.createChart(el,{autoSize:true,layout:{background:{type:'solid',color:'transparent'},textColor:'#8f9bc2',fontSize:10,fontFamily:'-apple-system,"Segoe UI",Roboto,sans-serif'},grid:{vertLines:{visible:false},horzLines:{color:'rgba(110,150,255,.07)'}},rightPriceScale:{borderVisible:false},timeScale:{borderVisible:false,timeVisible:true,secondsVisible:false},crosshair:{mode:0}});FV.och=c;
   let pv=0,vv=0;const V=S.pts.map(x=>{pv+=x[1]*(x[2]||0);vv+=x[2]||0;return {time:x[0]+IST,value:+(vv?pv/vv:x[1]).toFixed(2)}});
-  const pr=c.addLineSeries({color:'#e8ecff',lineWidth:2,priceLineVisible:false}),vw=c.addLineSeries({color:'#ff9f43',lineWidth:2,priceLineVisible:false,lastValueVisible:false});
+  const pr=c.addLineSeries({color:'#e8ecff',lineWidth:2,priceLineVisible:false}),vw=c.addLineSeries({color:'#ff9f43',lineWidth:2,priceLineVisible:false,lastValueVisible:true,title:'VWAP'});
   pr.setData(S.pts.map(x=>({time:x[0]+IST,value:x[1]})));vw.setData(V);
   const keep=[+S.entry,S.open&&S.stop?+S.stop:null,!S.open&&S.exit?+S.exit:null].filter(v=>v>0);pr.applyOptions({autoscaleInfoProvider:orig=>{const r=orig();if(r&&r.priceRange){r.priceRange.minValue=Math.min(r.priceRange.minValue,...keep);r.priceRange.maxValue=Math.max(r.priceRange.maxValue,...keep)}return r}});
   pr.createPriceLine({price:+S.entry,color:'#ffd54f',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:'SOLD'});if(S.open&&S.stop)pr.createPriceLine({price:+S.stop,color:'#ff4d6d',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:'STOP'});
   if(!S.open&&S.exit)pr.createPriceLine({price:+S.exit,color:'#22e39a',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:'EXIT'});
   const mk=[];const near=t=>{let b=S.pts[0][0];for(const x of S.pts)if(x[0]<=t)b=x[0];return b+IST};if(S.inT)mk.push({time:near(S.inT-60),position:'aboveBar',color:'#ffd54f',shape:'circle',text:'SELL'});if(S.outT)mk.push({time:near(S.outT-60),position:'belowBar',color:'#22e39a',shape:'square',text:'EXIT'});
-  try{pr.setMarkers(mk.sort((a,b)=>a.time-b.time))}catch(e){}c.timeScale().fitContent();
+  try{pr.setMarkers(mk.sort((a,b)=>a.time-b.time))}catch(e){}c.__vmute=1;c.timeScale().fitContent();viewApply(c,'fopt.'+n+'.'+ymdIST(Date.now()));setTimeout(()=>{c.__vmute=0},200);
   const last=S.pts[S.pts.length-1][1],lv=V[V.length-1].value,nEl=$('#fvOptN');if(nEl)nEl.innerHTML=`Now <b>${fvPx(last)}</b> · VWAP <b>${fvPx(lv)}</b> → ${last<lv?'<b class="up">below VWAP: sellers in control</b>':'<b class="dn">above VWAP: buyers pushing (warning for a seller)</b>'}`}
 const dayStart=d=>Date.parse(d+'T00:00:00+05:30')/1000;
 function fvCopy(n){const {pos}=fvState(),p=pos[n];if(!p)return;const F=OF.F&&OF.F[n],lot=(F&&F.lot)||(n==='SENSEX'?20:65),lots=fvLots(n);
@@ -6573,6 +6606,7 @@ function memRender(){const el=$('#memBox');if(!el||!window.paisaAdmin||!window.p
     <div class="btns"><button class="btn pri" id="mAdd">Add member</button><span class="msg" id="mMsg">${esc(MEM.err||'')}</span></div>
     ${L.length?L.map(m=>`<div class="memrow"><div><b>${esc(m.name||m.email)}</b> <small class="dim">${esc(m.email)}</small><br><small class="dim">${m.active===false?'⏸ paused · ':''}${m.mustChange?'waiting for first login · ':''}${m.lots?`lots NIFTY ${m.lots.NIFTY||1} · SENSEX ${m.lots.SENSEX||1} · `:''}last login ${tm(m.lastLogin)}${m.device?' · '+esc(m.device):''} · ${m.logins||0} logins</small></div>
       <div class="membtn"><button class="btn mini" data-mr="${m.uid}">Reset password</button><button class="btn mini" data-mp="${m.uid}" data-off="${m.active!==false?1:0}">${m.active===false?'Resume':'Pause'}</button><button class="btn mini danger" data-mx="${m.uid}">${MEM.arm[m.uid]&&Date.now()-MEM.arm[m.uid]<4000?'Tap again':'Remove'}</button></div></div>`).join(''):'<p class="note">No members yet.</p>'}
+    <div class="btns" style="margin-top:10px"><button class="btn ${MEM.arm.rst&&Date.now()-MEM.arm.rst<4000?'warn':''}" id="mRestart">${MEM.arm.rst&&Date.now()-MEM.arm.rst<4000?'Tap again: restart for everyone':'🔄 Restart strategy record for everyone'}</button><span class="note">${(window.OIF_RULES||{}).since?'Last restart: '+tm(window.OIF_RULES.since):'Never restarted'} · hides older trades from friends' totals and History (nothing is deleted)</span></div>
     <h3 style="margin-top:14px">📜 Activity log</h3>
     <div class="memact">${MEM.act.slice(0,80).map(a=>`<div><span>${tm(a.at)}</span><b>${esc(a.email||'')}</b><span>${esc(a.ev)}${a.device?' · '+esc(a.device):''}${a.role==='oif'?' · OI Flow':''}${a.by&&a.ev!=='login'?' · by admin':''}</span></div>`).join('')||'<p class="note">No activity yet.</p>'}</div>
     <p class="note">Members' alerts and the "Trade to take now" card come from the shared paper trade on the server (every minute), using the settings above. Their real orders are placed by them in their own broker apps; TradeBot never trades for them.</p></details>`;
@@ -6581,6 +6615,7 @@ function memRender(){const el=$('#memBox');if(!el||!window.paisaAdmin||!window.p
     msg('Adding…');try{await window.paisaMembers.call('add',{email,pass,name});msg(`Added. Send ${email} the app link, the email and the temporary password.`);['#mEmail','#mPass','#mName'].forEach(k=>$(k).value='')}catch(e){msg(e.message||String(e))}};
   el.querySelectorAll('[data-mr]').forEach(b=>b.onclick=async()=>{const p=prompt('New temporary password (8+ characters). The member must change it at the next login.');if(!p)return;if(p.length<8)return msg('At least 8 characters.');try{await window.paisaMembers.call('reset',{uid:b.dataset.mr,pass:p});msg('Password reset. Tell the member the new temporary password.')}catch(e){msg(e.message)}});
   el.querySelectorAll('[data-mp]').forEach(b=>b.onclick=async()=>{try{await window.paisaMembers.call('pause',{uid:b.dataset.mp,off:b.dataset.off==='1'});msg(b.dataset.off==='1'?'Paused: cannot sign in, no alerts.':'Resumed.')}catch(e){msg(e.message)}});
+  const rb=$('#mRestart');if(rb)rb.onclick=async()=>{if(!(MEM.arm.rst&&Date.now()-MEM.arm.rst<4000)){MEM.arm.rst=Date.now();memRender();return}MEM.arm.rst=0;try{await window.paisaRestartRecord();window.OIF_RULES={...(window.OIF_RULES||{}),since:Date.now()};msg('Strategy record restarted for everyone.');memRender()}catch(e){msg(e.message)}};
   el.querySelectorAll('[data-mx]').forEach(b=>b.onclick=async()=>{const u=b.dataset.mx;if(!(MEM.arm[u]&&Date.now()-MEM.arm[u]<4000)){MEM.arm[u]=Date.now();memRender();return}MEM.arm[u]=0;try{await window.paisaMembers.call('remove',{uid:u});msg('Removed: login deleted.')}catch(e){msg(e.message)}})}
 
 function renderAlgoOld(){const el=$('#algoOldBody');if(!el)return;const st=ALGO.state,s=AS(),now=Date.now();
@@ -7230,7 +7265,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#anzExp');if(b)e
 let booted=false;window.startApp=()=>{if(booted)return;booted=true;document.body.classList.remove('locked');if(window.PAISA_ROLE==='oif'){fvBoot();return}boot();paneStart();setTimeout(backInit,1500);setTimeout(memInit,2500)};
 window.appToast=(t,b,ms)=>{try{toast('info',t,b,'',null,ms||5000)}catch(e){}};
 </script>
-<script type="module" src="auth.js?v=21.49"></script>
+<script type="module" src="auth.js?v=21.53"></script>
 <script>
 // login background: drifting neural network with signal pulses, and a boot line. Stops as soon as you're signed in.
 (()=>{const cv=document.getElementById('lgNet');if(!cv)return;const g=cv.getContext('2d');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
