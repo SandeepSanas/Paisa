@@ -263,7 +263,7 @@ window.paisaMembers = {
     memUnsubs.push(onSnapshot(query(collection(db, 'activity'), orderBy('at', 'desc'), limit(120)), s => cb('activity', s.docs.map(d => d.data())), e => cb('err', e.message))); },
 };
 // the admin's AlgoBot rules, published for members (distance, stop-loss, trail, target, lots, times, limits)
-window.paisaPubRules = async v => { if (!window.paisaAdmin.is()) return; const k = ['dist', 'sl', 'trail', 'tgt', 'lots', 'from', 'to', 'sqOff', 'maxTrades', 'dayLimit', 'limitExit', 'trOn', 'tOn', 'tAfter', 'tPer', 'tMin', 'pb'], o = {};
+window.paisaPubRules = async v => { if (!window.paisaAdmin.is()) return; const k = ['dist', 'sl', 'trail', 'tgt', 'lots', 'from', 'to', 'sqOff', 'maxTrades', 'dayLimit', 'limitExit', 'trOn', 'tOn', 'tAfter', 'tPer', 'tMin', 'pb', 'slMode', 'slPct', 'mxIx', 'wk', 'vwOn'], o = {};
   for (const x of k) if (v[x] !== undefined) o[x] = v[x]; await setDoc(doc(db, 'admin', 'oifRules'), { ...o, upd: Date.now(), by: cur.email }, { merge: true }); };
 // admin: restart the shared strategy record for everyone (trades before this moment are hidden from totals and History; nothing is deleted)
 window.paisaRestartRecord = async () => { if (!window.paisaAdmin.is()) throw new Error('Admin only'); await setDoc(doc(db, 'admin', 'oifRules'), { since: Date.now(), sinceBy: cur.email }, { merge: true }); };
