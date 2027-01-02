@@ -544,7 +544,7 @@ img.fvlogo{object-fit:cover;background:none}
 .fvst{display:flex;align-items:center;gap:10px}.fvst button{width:36px;height:36px;border-radius:10px;border:1px solid #2c3a6e;background:#1a2550;color:#fff;font-size:18px;cursor:pointer}.fvst span{font-weight:800;font-size:16px;min-width:58px;text-align:center}
 .fvrisk{margin-top:10px;font-size:12.5px;color:#c9d2f2;line-height:1.5}.fvrisk b{color:#ffcf5a}
 .fvb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.lvrow{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch}.lvrow input{flex:1 1 200px;min-width:0;background:#0b1230;border:1px solid #31407a;color:#e8ecff;border-radius:12px;padding:11px 12px;font:14px inherit}.lvrow .fvbtn{flex:0 0 auto;padding:11px 16px}
+.lvrow{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch}.lvrow input{-webkit-text-security:disc;flex:1 1 200px;min-width:0;background:#0b1230;border:1px solid #31407a;color:#e8ecff;border-radius:12px;padding:11px 12px;font:14px inherit}.lvrow .fvbtn{flex:0 0 auto;padding:11px 16px}
 .fvbtn{border-radius:12px;padding:12px;font:700 14px inherit;background:#1d2a57;border:1px solid #31407a;color:#e8ecff;cursor:pointer}.fvbtn.pri{background:linear-gradient(135deg,#22e39a,#1fb4e8);color:#04201a;border:0}
 .fvnone{font-size:17px;font-weight:700}.fvnone small{display:block;font-size:13px;color:#9fb0e0;font-weight:500;margin-top:5px;line-height:1.45}
 .fvex{font-size:13.5px;line-height:1.75}
@@ -1432,7 +1432,7 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.54</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.55</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1575,7 +1575,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.54 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.55 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div id="memBox"></div>
@@ -6590,12 +6590,12 @@ function fvSettings(){const alertsOn=(()=>{try{return window.paisaPush.info().st
     <div class="fvc"><div class="fvh"><span>✅ DAILY CHECKLIST</span></div>${fvModalBody('check')}</div>
     ${fvLiveCard()}
     <div class="fvc"><div class="fvh"><span>🔔 ALERTS</span><span>${alertsOn?'<b class="up">ON on this device</b>':'off on this device'}</span></div><p class="dim" style="font-size:13px">SELL NOW, EXIT NOW and warnings, even when the app is closed.</p><div class="fvb" style="grid-template-columns:1fr"><button class="fvbtn ${alertsOn?'':'pri'}" data-fvm="alerts">${alertsOn?'Alerts are on — tap to refresh':'Turn on alerts on this device'}</button></div></div>
-    <div class="fvc"><div class="fvh"><span>👤 ACCOUNT</span></div><p>Signed in as <b>${esc(window.__me||'')}</b></p><div class="fvb"><button class="fvbtn" id="fvPw">Change password</button><button class="fvbtn" id="fvOut">Sign out</button></div><p class="dim" style="font-size:12px;margin-top:8px">TradeBot · OI Flow v21.54 · access given by your admin.</p></div></div>`}
+    <div class="fvc"><div class="fvh"><span>👤 ACCOUNT</span></div><p>Signed in as <b>${esc(window.__me||'')}</b></p><div class="fvb"><button class="fvbtn" id="fvPw">Change password</button><button class="fvbtn" id="fvOut">Sign out</button></div><p class="dim" style="font-size:12px;margin-top:8px">TradeBot · OI Flow v21.55 · access given by your admin.</p></div></div>`}
 function fvLiveCard(){const t=lvTok(),live=Date.now()-LV.at<10000;
   return `<div class="fvc"><div class="fvh"><span>🔴 LIVE PRICES (optional)</span><span>${t?(live?'<b class="up">Live ✓</b>':LV.err?'<b class="dn">check token</b>':'saved'):'off'}</span></div>
     <p class="dim" style="font-size:13px">See the index and your option price update every 1–2 seconds, using <b>your own free Upstox Analytics token</b>. It is view-only (it cannot place orders), valid for 1 year, and kept <b>only on this device</b> — never sent to TradeBot. Without it, prices update every minute.</p>
     <ol class="fvol"><li>On a laptop or phone browser, open <a href="https://account.upstox.com/developer/apps" target="_blank" rel="noopener">Upstox Developer Apps</a> and log in with your Upstox account (a free Upstox account is enough).</li><li>Open the <b>Analytics</b> tab → <b>Generate Token</b> → confirm → tap the copy icon.</li><li>Paste it below and tap <b>Save</b>. Once a year, repeat when it expires.</li></ol>
-    <div class="lvrow"><input type="password" id="lvIn" autocomplete="off" spellcheck="false" placeholder="${t?'Saved ••••'+esc(t.slice(-4))+' — paste to replace':'Paste your Analytics token'}"><button class="fvbtn pri" id="lvSave">Save</button>${t?'<button class="fvbtn" id="lvDel">Remove</button>':''}</div>
+    <div class="lvrow"><input type="text" id="lvIn" name="lv-market-key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore inputmode="text" placeholder="${t?'Saved ••••'+esc(t.slice(-4))+' — paste to replace':'Paste your Analytics token'}"><button class="fvbtn pri" id="lvSave">Save</button>${t?'<button class="fvbtn" id="lvDel">Remove</button>':''}</div>
     <p class="dim" id="lvMsg" style="font-size:12px;margin-top:6px">${t?(live?'Connected ✓ · NIFTY '+(lvPx(LV_IX.NIFTY)||0).toLocaleString('en-IN',{maximumFractionDigits:2}):LV.err?esc(LV.err):lvOpen()?'Connecting…':'Saved. Live prices run while the market is open (9:15 am – 3:30 pm).'):'Each person must use their own token — never share it.'}</p></div>`}
 async function lvSave(){const inp=$('#lvIn'),m=$('#lvMsg'),v=(inp&&inp.value||'').trim().replace(/^Bearer\s+/i,'');if(!v){if(m)m.textContent='Paste the token first.';return}
   if(v.length<20||/\s/.test(v)){if(m)m.textContent='That does not look like a token — copy it again with the copy icon.';return}
@@ -6610,7 +6610,7 @@ function fvRender(soft){const r=$('#fvRoot');if(!r)return;const n=FV.ix,now=Date
   const sp=k=>{const y=st.spot&&st.spot[k],x=OF.F&&OF.F[k]&&OF.F[k].live,v=lvPx(LV_IX[k])||(y&&now/1000-y.t<600?y.px:x&&x.spot);return v?(+v).toLocaleString('en-IN',{maximumFractionDigits:0}):''};
   const TABS=[['home','🏠','Home'],['history','📒','History'],['guide','📘','Guide'],['settings','⚙','Settings']],tabBtns=TABS.map(([k,i,t])=>`<button data-fvt="${k}" class="${FV.tab===k?'on':''}"><span>${i}</span>${t}</button>`).join('');
   const body=FV.tab==='history'?fvHistory():FV.tab==='guide'?fvGuide():FV.tab==='settings'?fvSettings():fvHome(n);
-  r.innerHTML=`<div class="fvtop"><img class="fvlogo" src="apple-touch-icon.png" alt="TradeBot" onerror="this.outerHTML='<div class=fvlogo>₹</div>'"><div class="fvttl"><b>TradeBot · OI Flow</b><small>${esc((window.__me||'').split('@')[0])}</small></div><nav class="fvtabs">${tabBtns}</nav><span class="fvver">v21.54</span></div>
+  r.innerHTML=`<div class="fvtop"><img class="fvlogo" src="apple-touch-icon.png" alt="TradeBot" onerror="this.outerHTML='<div class=fvlogo>₹</div>'"><div class="fvttl"><b>TradeBot · OI Flow</b><small>${esc((window.__me||'').split('@')[0])}</small></div><nav class="fvtabs">${tabBtns}</nav><span class="fvver">v21.55</span></div>
     ${FV.tab==='home'?`<div class="fvmk"><span><span class="${open?'up':'dim'}">●</span> NSE ${open?'open':'closed'} · ${fvT(Math.floor(now/1000))}</span><span>${F&&F.live?'OI updated '+fvHm(F.live.m):'Loading…'}</span><span data-lvst>${fvLvTx(Date.now()-LV.at<10000)}</span></div>
     <div class="fvseg">${['NIFTY','SENSEX'].map(k=>`<button class="${k===n?'on':''}" data-fvi="${k}">${k} <span data-lvix="${k}">${sp(k)}</span></button>`).join('')}</div>`:''}
     ${body}
