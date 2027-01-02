@@ -152,7 +152,8 @@ function wireAccount(u) {
 }
 
 /* ---------------- market feeds written by the Paisa server ---------------- */
-const FEEDS = ['swing', 'swingx', 'expclose', 'gzone', 'oisess', 'breaking', 'fii', 'futures', 'signals', 'news', 'releases', 'calendar', 'macro', 'moves', 'nse', 'status', 'config'];
+const FEEDS = ['swing', 'swingx', 'tweets', 'breaking',   // v21.56: expclose / gzone / oisess retired, tweets added
+  'fii', 'futures', 'signals', 'news', 'releases', 'calendar', 'macro', 'moves', 'nse', 'status', 'config'];
 window.FEED = window.FEED || {};
 let unsubs = [];
 const ADMIN_EMAIL = 'sanassandeep507@gmail.com';   // the database rule allows only this login to change admin/switches
@@ -179,6 +180,7 @@ function stopFeeds() { for (const u of unsubs) try { u(); } catch (e) {} unsubs 
 let labUnsubs = [];
 window.paisaLab = on => {
   if (!on) { for (const u of labUnsubs) try { u(); } catch (e) {} labUnsubs = []; return; }
+  return;   // v21.56: Lab tab removed — its feeds are no longer read
   if (labUnsubs.length || !unsubs.length) return;
   for (const n of ['lab', 'labhist', 'labx', 'labhistx']) labUnsubs.push(onSnapshot(doc(db, 'feed', n), snap => { window.FEED[n] = snap.exists() ? snap.data() : null; window.dispatchEvent(new CustomEvent('paisa-feed', { detail: n })); }, () => {}));
 };

@@ -1393,6 +1393,30 @@ body:not(.locked) .login{display:none}
 [data-skin="neul"] .nav .dot{color:#fff}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:520px){.px{font-size:23px}.top{position:static}.logo{font-size:16px}.coin{width:32px;height:32px}.chartbox{height:min(58vh,520px)}.h2 h2{font-size:18px}}
+
+/* v21.56 · News layout + Tweets */
+#nwTabs,#twTabs{position:sticky;top:0;z-index:6;background:var(--bg,#0b1020);padding:6px 0;margin:4px 0 6px;box-shadow:0 8px 12px -12px rgba(0,0,0,.6)}
+.nwbar.one{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.nwbar.one::-webkit-scrollbar{display:none}.nwbar.one .chip{flex:none}
+.nwgrid{display:grid;gap:12px}.nwgrid>aside{display:flex;flex-direction:column;gap:10px;min-width:0}.nwgrid>div{min-width:0}
+@media(min-width:1000px){.nwgrid{grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);align-items:start}.nwgrid>aside{position:sticky;top:56px}}
+details.cr{padding:0 12px}details.cr>summary{padding:10px 0;cursor:pointer;font:600 13px var(--f-ui);list-style:none;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+details.cr>summary::-webkit-details-marker{display:none}details.cr>summary::after{content:'▾';margin-left:auto;color:var(--dim)}details.cr[open]>summary::after{content:'▴'}
+.mvstrip{display:flex;flex-direction:column;gap:6px}
+.mvc{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:baseline;padding:8px 11px;border-radius:12px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--sc)}
+.mvc b.p{font:700 15px var(--f-num);color:var(--sc)}.mvc .w{font:600 11px var(--f-ui);color:var(--dim)}.mvc .y{grid-column:1/-1;font-size:12.5px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.nwmore{align-self:flex-start;background:none;border:0;color:var(--acc,#5ad1ff);font:600 12px var(--f-ui);padding:4px 2px;cursor:pointer}
+.nwgh{display:flex;align-items:center;gap:8px;font:700 11px/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:14px 2px 6px}.nwgh i{flex:1;height:1px;background:var(--line)}.nwgh.imp{color:#ff9f43}
+.nwr .tt{font-size:14px;line-height:1.35}.nwr .mt{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:4px;font-size:12px;color:var(--dim)}
+.mtag.t-crypto{color:#f7931a;border-color:#f7931a66}.mtag.t-gold{color:#ffd24d;border-color:#ffd24d66}.mtag.t-oil{color:#d6a06b;border-color:#d6a06b66}.mtag.t-india{color:#ff9933;border-color:#ff993366}.mtag.t-us{color:#6ab0ff;border-color:#6ab0ff66}
+.mtag.n{color:var(--dim)}
+.twsrc{font-size:12px;color:var(--dim);padding:0 12px}.twsrc summary{padding:9px 0;cursor:pointer}.twsrc .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 12px;padding-bottom:10px}
+.twr{display:grid;grid-template-columns:34px 1fr;gap:8px;padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:inherit;text-decoration:none}
+.twr.l3{border-color:#ff9f4388;box-shadow:inset 3px 0 0 #ff9f43}.twr .fl{font-size:22px;line-height:1.1;text-align:center}
+.twr .who{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font:700 13px var(--f-ui)}.twr .who small{font:600 11px var(--f-ui);color:var(--dim)}
+.twr .k{font:700 9px/1 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;padding:3px 5px;border-radius:4px}.twr .k.off{color:#38e3a0;border:1px solid #38e3a066}.twr .k.news{color:var(--dim);border:1px solid var(--line-hi)}.twr .k.hot{color:#ff9f43;border:1px solid #ff9f4388}
+.twr .tx{font-size:14.5px;line-height:1.4;margin:3px 0 5px}.twr .twmv{display:flex;flex-wrap:wrap;gap:4px 10px;font:600 12px var(--f-num);color:var(--dim);margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.crtop{display:block}.nwgrid>aside .crside{display:none}@media(min-width:1000px){.crtop{display:none}.nwgrid>aside .crside{display:block}}
+.twside .twr{grid-template-columns:26px 1fr;padding:8px 10px}.twside .twr .tx{font-size:13px}
 </style>
 </head>
 <body class="locked">
@@ -1432,11 +1456,11 @@ body:not(.locked) .login{display:none}
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.55</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.56</span></div></div>
   </div>
   <div class="hbtns">
-    <button class="iconbtn anzBtn" id="anzBtn" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
-    <button class="iconbtn" id="dpBtn" aria-label="Pair planner" title="Pair planner (BTC / ETH / XAUT / NIFTY / SENSEX options)">🔀</button>
+    <button class="iconbtn anzBtn" id="anzBtn" hidden style="display:none" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
+    <button class="iconbtn" id="dpBtn" hidden style="display:none" aria-label="Pair planner" title="Pair planner (BTC / ETH / XAUT / NIFTY / SENSEX options)">🔀</button>
     <button class="iconbtn" id="bell" aria-label="Signal alerts on" title="Signal alerts on/off"></button>
     <button class="iconbtn" id="refreshAll" aria-label="Refresh all data" title="Refresh all data">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
@@ -1458,7 +1482,7 @@ body:not(.locked) .login{display:none}
     <button data-v="opt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M9 20V4M14 20v-7M19 20V8"/></svg>Options<span class="nbadge" aria-live="polite"></span></button>
     <button data-v="algo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5M3 13v2M21 13v2"/><circle cx="12" cy="3.5" r="1"/></svg>AlgoBot<span class="nbadge" aria-live="polite"></span></button>
     <button data-v="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>Signals</button>
-    <button data-v="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>Lab</button>
+    <button data-v="tw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 5.9c-.7.3-1.5.5-2.3.6.8-.5 1.5-1.3 1.8-2.2-.8.5-1.7.8-2.6 1a4.1 4.1 0 0 0-7 3.7A11.6 11.6 0 0 1 3.4 4.7a4.1 4.1 0 0 0 1.3 5.5c-.7 0-1.3-.2-1.9-.5 0 2 1.4 3.7 3.3 4.1-.6.2-1.2.2-1.9.1.5 1.6 2.1 2.8 3.9 2.9A8.3 8.3 0 0 1 2 18.5a11.7 11.7 0 0 0 6.3 1.8c7.5 0 11.7-6.3 11.7-11.7v-.5c.8-.6 1.5-1.3 2-2.2z"/></svg>Tweets<span class="dot" id="twDot" hidden></span></button>
     <button data-v="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h3.5"/></svg>News<span class="dot" id="newsDot" hidden></span></button>
     <button data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
   </nav>
@@ -1517,7 +1541,7 @@ body:not(.locked) .login{display:none}
     <section class="view" id="v-opt" hidden>
       <div class="ohead">
         <div class="h2"><h2>Options &amp; OI</h2></div>
-        <div class="seg" id="oMode"><button data-m="chain" class="on">Chain</button><button data-m="jp">🎰 Jackpot</button><button data-m="ec">⏱ Expiry close</button><button data-m="os">🕐 Sessions</button><button data-m="of">📈 OI Flow</button><button data-m="gz">🔥 2 PM pressure</button></div>
+        <div class="seg" id="oMode"><button data-m="chain" class="on">Chain</button><button data-m="of">📈 OI Flow</button></div>
         <select id="oIdx" aria-label="Index"></select>
         <select id="oExp" aria-label="Expiry"></select>
         <span class="label" id="oUpd"></span>
@@ -1549,6 +1573,12 @@ body:not(.locked) .login{display:none}
     </section>
 
     <!-- SETTINGS -->
+    <section class="view" id="v-tw" hidden>
+      <div class="h2"><h2>🐦 Tweets</h2><span class="sub" id="twSub">Connecting…</span></div>
+      <div class="seg nwtabs twtabs" id="twTabs"></div>
+      <div id="twBody"></div>
+      <p class="note" id="twFoot"></p>
+    </section>
     <section class="view" id="v-lab" hidden>
       <div class="h2"><h2>Strategy Lab</h2><span class="sub" id="lbSub">Five option strategies, paper-traded side by side on the server.</span></div>
       <div class="panel labctl">
@@ -1575,7 +1605,7 @@ body:not(.locked) .login{display:none}
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.55 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.56 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div id="memBox"></div>
@@ -1676,6 +1706,7 @@ body:not(.locked) .login{display:none}
           <p id="npState">Market news, US data releases and big moves, even when TradeBot is closed.</p>
           <div class="tg"><span>Trade signals (entries, targets, stops)</span><label class="switch"><input type="checkbox" id="npSig"><span></span></label></div>
           <div class="tg"><span>Breaking news (high impact)</span><label class="switch"><input type="checkbox" id="npNews"><span></span></label></div>
+          <div class="tg"><span>🐦 Important tweets (leaders, central banks)</span><label class="switch"><input type="checkbox" id="npTw"><span></span></label></div>
           <div class="tg"><span>Data releases (CPI, jobs, GDP, oil stocks)</span><label class="switch"><input type="checkbox" id="npData"><span></span></label></div>
           <div class="tg"><span>Big moves (BTC, gold, oil, NIFTY, BANK NIFTY)</span><label class="switch"><input type="checkbox" id="npMove"><span></span></label></div>
           <div class="tg"><span>NIFTY 50 company results</span><label class="switch"><input type="checkbox" id="npNse"><span></span></label></div>
@@ -2394,7 +2425,7 @@ function botLight(){const el=$('#botLogo');if(!el)return;let up=0,dn=0;for(const
 function optLiveInst(){const L=OLOCK;if(!L||L.done||!L.okey)return;const id='o:'+L.okey;if(S.inst.has(id))return;S.tmp=S.tmp||[];
   if(!S.tmp.find(d=>d.id===id)){S.tmp.unshift({id,src:'upstox',key:L.okey,name:`${L.ix} ${L.strike} ${L.type}`,tsym:`${L.ix} ${L.strike} ${L.type}`,grp:'opt',nse:1,opt:1,sig:false});S.tmp=S.tmp.slice(0,4);syncInstruments()}}
 async function heartbeat(){tickN++;if(tickN%15===0)for(const it of S.inst.values())try{if(it.active&&it.active.status==='open'&&!sigOff(it.def))fadeCheck(it)}catch(e){}try{tvInit()}catch(e){}if(tickN%5===0||tickN<3)try{mClockInit();mClock()}catch(e){}if(tickN%2===0&&S.view==='log'&&!document.hidden&&LOG.some(r=>r.r==null&&!(r.t<nowSec()-86400*2)))renderLog();if(tickN%5===0)optLiveInst();if(CFG.token&&nseOpen()){const hm=jpHm();if(S.view==='opt'&&JP.on&&tickN%15===0)jpLoad();else if(tickN%60===20&&hm>=570&&hm<=900&&(!JP.at||Date.now()-JP.at>30*60e3||JP.ix.some(i=>{const e=JP.exp[OPT_IDX[i].n];return e&&e[0]===ymdIST(Date.now())})))jpLoad();if(tickN%60===40&&JP.picks.some(p=>!p.done))jpEval()}if(tickN%3===0)botLight();if(tickN%60===30)try{divScan()}catch(e){}if(S.view==='chart')renderSigBox();if(S.view==='log'&&tickN%3===0)renderRunning();if(CFG.token&&nseOpen()){const bk=Math.floor(nowSec()/(CFG.tf*60));if(cfBk!=null&&bk!==cfBk&&(S.view==='opt'||CFG.alerts))setTimeout(()=>confLoad(true),15000);cfBk=bk}if(tickN%60===11)for(const it of S.inst.values())if(it.active&&!it.active.odds)oddsFor(it,it.active);{const S1=LAB.tf*60,bk=Math.floor(nowSec()/S1);if(labBk!=null&&bk!==labBk&&(S.view==='lab'||LAB.alerts))setTimeout(()=>labRun(true).then(()=>{labPreviewAll();renderLab()}),20000);labBk=bk;
-  if(S.view==='lab'&&tickN%5===0){try{window.paisaLab&&window.paisaLab(true)}catch(e){}renderLab()}}if(tickN%10===3){for(const it of S.inst.values()){if(it.def.n50&&S.filter!=='n50')continue;previewInst(it);markDirty(it)}}if(tickN%5===0){staleCheck();optWatchdog()}if(S.view==='chart')updTimer();if((S.view==='scan'||S.view==='chart')&&tickN%5===0)renderWorld();const p=istParts();const dd=new Date(Date.now()+IST*1000);
+  }if(tickN%10===3){for(const it of S.inst.values()){if(it.def.n50&&S.filter!=='n50')continue;previewInst(it);markDirty(it)}}if(tickN%5===0){staleCheck();optWatchdog()}if(S.view==='chart')updTimer();if((S.view==='scan'||S.view==='chart')&&tickN%5===0)renderWorld();const p=istParts();const dd=new Date(Date.now()+IST*1000);
   $('#clk').textContent=`${DAYS[dd.getUTCDay()]} ${dd.getUTCDate()} ${MONS[dd.getUTCMonth()]} · ${String(p.h).padStart(2,'0')}:${String(p.m).padStart(2,'0')}:${String(p.s).padStart(2,'0')} IST`;if(tickN%60===1)greet();
   $('#sess').innerHTML=`<b class="${nseOpen()?'on':''}">NSE</b><b class="${usOpen()?'on':''}">US</b><b class="on">CRYPTO</b>`;
   const t=nowSec();
@@ -2621,11 +2652,11 @@ function renderFilters(){const nf=(CFG.fav||[]).filter(id=>S.inst.has(id)).lengt
 function renderLegend(){$('#legend').innerHTML=LEGEND.map(k=>`<span class="pill" style="--sc:var(${STATES[k][1]})">${STATES[k][0]}</span>`).join('')}
 
 /* ---------- views ---------- */
-function show(v){if(v==='news')setTimeout(()=>{try{nwfSeenIds(nwfList().flatMap(g=>g.ids))}catch(e){}},200);if(!show._b&&!PANE&&S.view&&S.view!==v){NAVH.push(S.view);if(NAVH.length>30)NAVH.shift()}if(S.view==='chart'&&v!=='chart'&&CH){try{S.chart.range=CH.chart.timeScale().getVisibleLogicalRange()}catch(e){}}const back=v==='chart'&&S.view!=='chart';S.view=v;try{window.paisaLab&&window.paisaLab(v==='lab')}catch(e){}for(const s of document.querySelectorAll('.view'))s.hidden=s.id!=='v-'+v;
+function show(v){if(v==='lab')v='tw';if(v==='news')setTimeout(()=>{try{nwfSeenIds(nwfList().flatMap(g=>g.ids))}catch(e){}},200);if(!show._b&&!PANE&&S.view&&S.view!==v){NAVH.push(S.view);if(NAVH.length>30)NAVH.shift()}if(S.view==='chart'&&v!=='chart'&&CH){try{S.chart.range=CH.chart.timeScale().getVisibleLogicalRange()}catch(e){}}const back=v==='chart'&&S.view!=='chart';S.view=v;for(const s of document.querySelectorAll('.view'))s.hidden=s.id!=='v-'+v;
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   if(v==='scan'){S.unseen=0;$('#navDot').hidden=true;for(const it of S.inst.values())markDirty(it)}
   if(v!=='chart'&&$('#chTimer'))$('#chTimer').hidden=true;if(v==='chart'){if(MC.n>1)renderLayout();else{$('#chLay')&&$('#chLay').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.n===1));loadChart(back&&!!CH&&S.chart.loaded===(S.chart.id+'@'+S.chart.tf))}}
-  if(v!=='chart'&&MC.panes.length)mcDestroy();if(v==='opt')initOpt();if(v==='lab')openLab();if(v==='log')renderLog();if(v==='algo')renderAlgo();if(v==='set')renderSettings();if(v==='news')renderNews();window.scrollTo(0,0)}
+  if(v!=='chart'&&MC.panes.length)mcDestroy();if(v==='opt')initOpt();if(v==='lab')openLab();if(v==='log')renderLog();if(v==='algo')renderAlgo();if(v==='set')renderSettings();if(v==='news')renderNews();if(v==='tw')renderTw();window.scrollTo(0,0)}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 function openChart(id){S.chart.dsw=openChart._ds||null;openChart._ds=null;S.chart.id=id;setTimeout(()=>{chFlowRender();flowTick();try{exScan()}catch(e){}},50);if(MC.n>1){MC.n=1;mcSave();$('#v-chart').classList.remove('multi');$('#mGrid').hidden=true;mcDestroy()}show('chart')}
 
@@ -3976,7 +4007,7 @@ function gzPickStep(n){const day=ecToday(),sec=gzSec();let P=GZ.pick[n];if(P&&P.
   if(P&&!P.none&&!P.done){const s=gzAt(n,sec),c=s&&(s.rows.find(r=>r.k===P.k)||{})[P.t];if(c&&c.p>0){P.now=c.p;P.hi=Math.max(P.hi||P.px,c.p)}
     if(sec>=15*3600+10*60&&P.now){P.done=1;P.end=P.now;GZ.log.unshift({day,n,k:P.k,t:P.t,px:P.px,end:P.end,hi:P.hi,x:+(P.end/P.px).toFixed(2)});store.set('pt.gzLog',GZ.log.slice(0,100))}
     store.set('pt.gzPick',GZ.pick)}}
-async function gzTick(){if(GZ.busy)return;const run=gzWin()||(GZ.on&&istParts().dow>0&&istParts().dow<6&&gzSec()>=9*3600+15*60&&gzSec()<=15*3600+30*60);if(!run||!CFG.token||PANE)return;GZ.busy=true;
+async function gzTick(){if(GONE||GZ.busy)return;const run=gzWin()||(GZ.on&&istParts().dow>0&&istParts().dow<6&&gzSec()>=9*3600+15*60&&gzSec()<=15*3600+30*60);if(!run||!CFG.token||PANE)return;GZ.busy=true;
   try{for(const n of (GZ.on?[GZ.ix,...GZ_IX.filter(x=>x!==GZ.ix)]:GZ_IX)){if(Date.now()-(GZ.at[n]||0)<28000)continue;try{await gzPoll(n);GZ.err=null}catch(e){GZ.err=e.status===401?"Upstox token expired — paste today's token in Settings.":'Could not load the option chain.'}}
     if(GZ.on)gzRender()}finally{GZ.busy=false}}
 setInterval(()=>{if(!document.hidden)gzTick()},5000);
@@ -4253,7 +4284,8 @@ function gzRender(){const b=$('#gzBody');if(!b||b.hidden)return;
   else h+=`<div class="eccard"><div class="label">The server records every trading day from today (2:00–3:30 pm, after 3:35 pm). Results and the verdict appear here.</div></div>`;
   b.innerHTML=tabs+ogPressure()+ogWrap('gz',h.replace(tabs,''));b.querySelectorAll('[data-gzi]').forEach(x=>x.onclick=()=>{GZ.ix=x.dataset.gzi;gzRender();gzTick()})}
 /* ---------- 🎰 Jackpot: cheap OTM options (₹2–30) on NIFTY/SENSEX + backtested odds (2022–2026 study). Information + paper test only. ---------- */
-const JP={on:store.get('pt.jpOn',false),ix:[0,4],exp:{},expDay:'',an:{},at:0,busy:false,alerted:store.get('pt.jpAlert',{}),picks:store.get('pt.jackpot',[]),evalAt:0,lots:{}};
+const GONE=true;   // v21.56: Jackpot, Expiry close, Sessions, 2 PM pressure, Lab, Analysis and Pair planner removed (code kept idle)
+const JP={on:false,ix:[0,4],exp:{},expDay:'',an:{},at:0,busy:false,alerted:store.get('pt.jpAlert',{}),picks:store.get('pt.jackpot',[]),evalAt:0,lots:{}};
 const YR=365*864e5;
 function jpHm(){const p=istParts();return p.h*60+p.m}
 function jpDayStats(ix){const it=S.inst&&S.inst.get('u:'+ix.key);const today=ymdIST(Date.now());const b=((it&&it.b1)||[]).filter(x=>ymdIST(x.t*1000)===today);
@@ -4266,7 +4298,7 @@ function jpLight(st){const hm=jpHm();const best=st.rows.length?Math.max(...st.ro
   const on=c[0].ok&&c[1].ok&&c[2].ok;return {on,c,best}}
 function jpMoveFor(call,K,iv,ltp,mult,Tt,spot){const tgt=ltp*mult;if(bsPrice(spot*(call?1.1:0.9),K,Tt,iv,call)<tgt)return null;let lo=spot,hi=spot*(call?1.1:0.9);
   for(let i=0;i<50;i++){const m=(lo+hi)/2;if(bsPrice(m,K,Tt,iv,call)<tgt)lo=m;else hi=m}return ((lo+hi)/2/spot-1)*100}
-async function jpLoad(force){if(JP.busy||!CFG.token)return;JP.busy=true;try{const today=ymdIST(Date.now());
+async function jpLoad(force){if(GONE||JP.busy||!CFG.token)return;JP.busy=true;try{const today=ymdIST(Date.now());
     for(const i of JP.ix){const ix=OPT_IDX[i];
       if(JP.expDay!==today||!JP.exp[ix.n]){const j=await jget(`${UAPI}/v2/option/contract?instrument_key=${encodeURIComponent(ix.key)}`,upHeaders());const rows=j.data||[];const after=jpHm()>=930;
         JP.exp[ix.n]=[...new Set(rows.map(r=>r.expiry))].filter(e=>after?e>today:e>=today).sort();JP.lots[ix.n]=rows[0]&&rows[0].lot_size}
@@ -4283,20 +4315,20 @@ function jpState(n){const an=JP.an[n];if(!an)return null;const ix=optIx(n),today
     const r={k:s.k,call,o,d,iv,odds:jpOdds(d,hm,ds&&ds.mr,expDay,st.dte1),need:[5,10,27].map(m=>jpMoveFor(call,s.k,iv,o.ltp,m,T2,S0)),theta:bsPrice(S0,s.k,T15,iv,call)-o.ltp,chg:o.oi-o.poi,bu:an.bu(o)};
     st.rows.push(r)}
   st.rows.sort((a,b)=>a.d-b.d);st.light=jpLight(st);for(const r of st.rows)r.hot=st.light.on&&r.odds>=5;return st}
-function jpFab(){const today=ymdIST(Date.now()),dis=store.get('pt.jpDis',{});const live=JP.ix.map(i=>OPT_IDX[i].n).filter(n=>{const st=jpState(n);return st&&st.light.on&&dis[n]!==today});let el=$('#jpFab');
+function jpFab(){if(GONE){const f=document.getElementById('jpFab');if(f)f.remove();return}const today=ymdIST(Date.now()),dis=store.get('pt.jpDis',{});const live=JP.ix.map(i=>OPT_IDX[i].n).filter(n=>{const st=jpState(n);return st&&st.light.on&&dis[n]!==today});let el=$('#jpFab');
   if(!live.length){if(el)el.hidden=true;return}
   if(!el){el=document.createElement('div');el.id='jpFab';el.className='jpfab';el.setAttribute('role','button');el.tabIndex=0;el.innerHTML='<span class="t">🎰 Jackpot</span><span class="s"></span><button class="x" aria-label="Close Jackpot alert">×</button>';document.body.appendChild(el);
     el.addEventListener('click',e=>{if(e.target.closest('.x')){const d=store.get('pt.jpDis',{}),t=ymdIST(Date.now());for(const n of (el.dataset.n||'').split(','))if(n)d[n]=t;store.set('pt.jpDis',d);el.hidden=true;return}
       show('opt');initOpt(true);jpMode(true);setTimeout(()=>{const c=document.querySelector(`.jpcard[data-n="${(el.dataset.n||'').split(',')[0]}"]`);if(c)c.scrollIntoView({behavior:'smooth',block:'start'})},400)})}
   el.dataset.n=live.join(',');el.querySelector('.s').textContent=live.join(' · ')+' · tap to see';el.hidden=false}
-function jpNav(){const on=JP.ix.some(i=>{const st=jpState(OPT_IDX[i].n);return st&&st.light.on});const b=document.querySelector('[data-v="opt"]');if(b)b.classList.toggle('jpnav',on);jpFab();
+function jpNav(){if(GONE)return;const on=JP.ix.some(i=>{const st=jpState(OPT_IDX[i].n);return st&&st.light.on});const b=document.querySelector('[data-v="opt"]');if(b)b.classList.toggle('jpnav',on);jpFab();
   if(on){const today=ymdIST(Date.now());for(const i of JP.ix){const n=OPT_IDX[i].n,st=jpState(n);if(st&&st.light.on&&JP.alerted[n]!==today){JP.alerted[n]=today;store.set('pt.jpAlert',JP.alerted);if(false)toast('t1',`🎰 Jackpot window ON · ${n}`,`Some cheap options now have a ≥5% measured chance of 5x (best ${st.light.best.toFixed(1)}%). They are blinking in Options → Jackpot. High risk — about 9 in 10 tries still fail.`,'',null,9000);vibe('t1')}}}}
 function jpPicks(){const today=ymdIST(Date.now());for(const i of JP.ix){const n=OPT_IDX[i].n,st=jpState(n);if(!st||!st.light.on||JP.picks.some(p=>p.day===today&&p.n===n))continue;
     const tr=st.ds?st.ds.trend:0,m60=st.ds?st.ds.m60:0;const wantCall=Math.abs(tr)>=0.5?tr<0:m60>=0;   // counter-trend after a 0.5%+ day move (highest hit rate in the study), else with the last hour
     const c=st.rows.filter(r=>r.call===wantCall&&r.hot).sort((a,b)=>b.odds-a.odds)[0];if(!c)continue;
     JP.picks.unshift({day:today,n,key:c.o.key,k:c.k,type:c.call?'CE':'PE',p0:c.o.ltp,t0:Date.now(),lot:JP.lots[n]||0,odds:+c.odds.toFixed(1),why:Math.abs(tr)>=0.5?'counter-trend':'last-hour direction'});
     JP.picks=JP.picks.slice(0,120);store.set('pt.jackpot',JP.picks)}}
-async function jpEval(){const today=ymdIST(Date.now());for(const p of JP.picks){if(p.done||p.day!==today)continue;
+async function jpEval(){if(GONE)return;const today=ymdIST(Date.now());for(const p of JP.picks){if(p.done||p.day!==today)continue;
     try{const j=await fetch(`${UAPI}/v3/historical-candle/intraday/${encodeURIComponent(p.key)}/minutes/1`).then(r=>r.json());const c=((j.data||{}).candles||[]).map(x=>({t:Date.parse(x[0]),h:+x[2],l:+x[3],c:+x[4]})).filter(x=>x.t>=p.t0-30e3).sort((a,b)=>a.t-b.t);
       let qty=1,cash=0,peak=1,why='open',lastC=p.p0;for(const b of c){const hi=b.h/p.p0,lo=b.l/p.p0,cl=b.c/p.p0;lastC=b.c;
         if(lo<=0.5&&peak<3){cash+=qty*0.5;qty=0;why='Stop −50%';break}
@@ -4526,7 +4558,7 @@ function ecFab(){const live=EC_IX.filter(x=>ecIsExp(x.n)&&ecWin()).map(x=>x.n),t
   if(!el){el=document.createElement('div');el.id='ecFab';el.className='jpfab ecfab';el.setAttribute('role','button');el.tabIndex=0;el.innerHTML='<span class="t">⏱ EXPIRY CLOSE</span><span class="s"></span><button class="x" aria-label="Close expiry alert">×</button>';document.body.appendChild(el);
     el.addEventListener('click',e=>{if(e.target.closest('.x')){store.set('pt.ecDis',ecToday());el.hidden=true;return}show('opt');initOpt(true);jpMode(false);ecMode(true)})}
   el.querySelector('.s').textContent=live.map(n=>{const L=EC.live[n]||{};return `${n} · ${L.fin!=null?'settled ≈ '+ecFmt(L.fin):'projected '+ecFmt(L.F)}`}).join(' · ')+' · tap';el.hidden=false}
-async function ecTick(){if(!CFG.token||EC.busy)return;EC.busy=true;try{
+async function ecTick(){if(GONE||!CFG.token||EC.busy)return;EC.busy=true;try{
     const m=jpHm();if(EC.day!==ecToday()&&(m>=9*60||EC.on))await ecExpiries();
     if(ecWin())for(const x of ecList())if(!x.practice||(S.view==='opt'&&EC.on))try{await ecPoll(x.n,x.exp,x.practice);EC.err=null}catch(e){EC.err=e.status===401?'Upstox token expired — paste today\'s token in Settings.':'Could not load option prices ('+(e.message||e)+').'}
     ecFab();if(S.view==='opt'&&EC.on&&(ecWin()||Date.now()-EC.rT>20000)){EC.rT=Date.now();ecRender()}}
@@ -5210,7 +5242,7 @@ async function labHistory(it){const d=it.def,tf=LAB.tf,k=d.id+'@'+tf;const old=L
   let bars=[];try{if(d.src==='delta')bars=await deltaCandles(d.sym,tf,2000);else if(d.src==='upstox')bars=await enqueue(()=>upstoxCandles(d.key,tf,tf>=15?60:30))}catch(e){}
   if(!bars.length&&old)bars=old.bars;L.hist.set(k,{bars,at:Date.now()});return bars}
 function labBars(it,hist){const tf=LAB.tf,isN=isNse(it.def);const m=new Map();for(const x of hist)m.set(x.t,x);for(const x of aggBars(it.b1,tf,isN))m.set(x.t,x);return [...m.values()].sort((a,c)=>a.t-c.t)}
-async function labRun(alert){if(L.busy)return;L.busy=true;try{
+async function labRun(alert){if(GONE||L.busy)return;L.busy=true;try{
   for(const it of labMkts()){const d=it.def,hist=await labHistory(it);const bars=labBars(it,hist);if(bars.length<80)continue;
     const r=runReversal(bars,isNse(d),LAB.tf,nowSec(),labP(d));const main=runEngine(bars,isNse(d),LAB.tf,STRICT[strOf(it)],nowSec(),engOpts(d));
     L.res.set(d.id,{r,main:main.stats,mainNew:(()=>{const t0=bars[0].t,t1=bars[bars.length-1].t,sp=t0+(t1-t0)*.6;const a=main.trades.filter(x=>x.t>=sp&&x.r!=null);const n=a.length,net=a.reduce((s,x)=>s+x.r,0);return {n,avg:n?net/n:0}})()});
@@ -5633,7 +5665,7 @@ function anzMood(){const ids=[...MOOD_IDS];for(const it of S.inst.values())if(id
 /* ---------- shell ---------- */
 const ANZ_P=[['pl','LIVE PULSE','prices · market hours · open trades','full'],['fl','BUYERS vs SELLERS','orders waiting near the price · live','full'],['md','MARKET MOOD','rising or falling, in plain words',''],
   ['eq','EQUITY','every strategy · after charges',''],['wr','REAL WIN-RATE','is the edge real yet?',''],['mc','RUIN CONE','400 possible futures · next 100 trades','']];
-function anzOpen(){let el=$('#anz');if(!el){el=document.createElement('div');el.id='anz';el.className='anzS';el.setAttribute('role','dialog');el.setAttribute('aria-label','Analysis');document.body.appendChild(el);
+function anzOpen(){if(GONE)return;let el=$('#anz');if(!el){el=document.createElement('div');el.id='anz';el.className='anzS';el.setAttribute('role','dialog');el.setAttribute('aria-label','Analysis');document.body.appendChild(el);
     el.innerHTML=`<div class="anzTop"><div class="anzT"><b>ANALYSIS</b><span id="anzSub"></span></div><div class="anzLive2"><i></i><span id="anzClk"></span></div><div class="anzCtl"><div class="anzSeg" id="anzPer"></div><div class="anzSeg" id="anzUnit"></div><button class="btn" id="anzExp" type="button" title="Save every paper result to one file for a full review">📦 Export all results</button><button class="iconbtn" id="anzX" aria-label="Close analysis">✕</button></div></div>
       <div class="anzG">${ANZ_P.map(([k,t,s,w],i)=>`<section class="anzp ${w}" data-p="${k}"><header><i>${String(i+1).padStart(2,'0')}</i><h3>${t}</h3><span>${s}</span>${k==='pl'||k==='fl'?'<em class="anzLive">LIVE</em>':''}<button class="anzMax" data-max="${k}" aria-label="Full screen">⤢</button></header><div class="anzB" id="anz_${k}">${k==='pl'?anzPulseHTML():''}</div></section>`).join('')}</div>`;
     el.addEventListener('click',e=>{const b=e.target.closest('button,[data-anzf]');if(!b)return;
@@ -6590,7 +6622,7 @@ function fvSettings(){const alertsOn=(()=>{try{return window.paisaPush.info().st
     <div class="fvc"><div class="fvh"><span>✅ DAILY CHECKLIST</span></div>${fvModalBody('check')}</div>
     ${fvLiveCard()}
     <div class="fvc"><div class="fvh"><span>🔔 ALERTS</span><span>${alertsOn?'<b class="up">ON on this device</b>':'off on this device'}</span></div><p class="dim" style="font-size:13px">SELL NOW, EXIT NOW and warnings, even when the app is closed.</p><div class="fvb" style="grid-template-columns:1fr"><button class="fvbtn ${alertsOn?'':'pri'}" data-fvm="alerts">${alertsOn?'Alerts are on — tap to refresh':'Turn on alerts on this device'}</button></div></div>
-    <div class="fvc"><div class="fvh"><span>👤 ACCOUNT</span></div><p>Signed in as <b>${esc(window.__me||'')}</b></p><div class="fvb"><button class="fvbtn" id="fvPw">Change password</button><button class="fvbtn" id="fvOut">Sign out</button></div><p class="dim" style="font-size:12px;margin-top:8px">TradeBot · OI Flow v21.55 · access given by your admin.</p></div></div>`}
+    <div class="fvc"><div class="fvh"><span>👤 ACCOUNT</span></div><p>Signed in as <b>${esc(window.__me||'')}</b></p><div class="fvb"><button class="fvbtn" id="fvPw">Change password</button><button class="fvbtn" id="fvOut">Sign out</button></div><p class="dim" style="font-size:12px;margin-top:8px">TradeBot · OI Flow v21.56 · access given by your admin.</p></div></div>`}
 function fvLiveCard(){const t=lvTok(),live=Date.now()-LV.at<10000;
   return `<div class="fvc"><div class="fvh"><span>🔴 LIVE PRICES (optional)</span><span>${t?(live?'<b class="up">Live ✓</b>':LV.err?'<b class="dn">check token</b>':'saved'):'off'}</span></div>
     <p class="dim" style="font-size:13px">See the index and your option price update every 1–2 seconds, using <b>your own free Upstox Analytics token</b>. It is view-only (it cannot place orders), valid for 1 year, and kept <b>only on this device</b> — never sent to TradeBot. Without it, prices update every minute.</p>
@@ -6610,7 +6642,7 @@ function fvRender(soft){const r=$('#fvRoot');if(!r)return;const n=FV.ix,now=Date
   const sp=k=>{const y=st.spot&&st.spot[k],x=OF.F&&OF.F[k]&&OF.F[k].live,v=lvPx(LV_IX[k])||(y&&now/1000-y.t<600?y.px:x&&x.spot);return v?(+v).toLocaleString('en-IN',{maximumFractionDigits:0}):''};
   const TABS=[['home','🏠','Home'],['history','📒','History'],['guide','📘','Guide'],['settings','⚙','Settings']],tabBtns=TABS.map(([k,i,t])=>`<button data-fvt="${k}" class="${FV.tab===k?'on':''}"><span>${i}</span>${t}</button>`).join('');
   const body=FV.tab==='history'?fvHistory():FV.tab==='guide'?fvGuide():FV.tab==='settings'?fvSettings():fvHome(n);
-  r.innerHTML=`<div class="fvtop"><img class="fvlogo" src="apple-touch-icon.png" alt="TradeBot" onerror="this.outerHTML='<div class=fvlogo>₹</div>'"><div class="fvttl"><b>TradeBot · OI Flow</b><small>${esc((window.__me||'').split('@')[0])}</small></div><nav class="fvtabs">${tabBtns}</nav><span class="fvver">v21.55</span></div>
+  r.innerHTML=`<div class="fvtop"><img class="fvlogo" src="apple-touch-icon.png" alt="TradeBot" onerror="this.outerHTML='<div class=fvlogo>₹</div>'"><div class="fvttl"><b>TradeBot · OI Flow</b><small>${esc((window.__me||'').split('@')[0])}</small></div><nav class="fvtabs">${tabBtns}</nav><span class="fvver">v21.56</span></div>
     ${FV.tab==='home'?`<div class="fvmk"><span><span class="${open?'up':'dim'}">●</span> NSE ${open?'open':'closed'} · ${fvT(Math.floor(now/1000))}</span><span>${F&&F.live?'OI updated '+fvHm(F.live.m):'Loading…'}</span><span data-lvst>${fvLvTx(Date.now()-LV.at<10000)}</span></div>
     <div class="fvseg">${['NIFTY','SENSEX'].map(k=>`<button class="${k===n?'on':''}" data-fvi="${k}">${k} <span data-lvix="${k}">${sp(k)}</span></button>`).join('')}</div>`:''}
     ${body}
@@ -6863,7 +6895,7 @@ function mvHTML(x){const col=x.dir>0?'--sbuy':'--ssell';
   return `<div class="mv" style="--sc:var(${col})"><div class="hd"><b>${esc(x.name)}</b><b class="big">${x.pct>0?'+':''}${x.pct.toFixed(2)}%</b><span class="label">in ${esc(x.win)}</span><span class="spacer"></span><span class="label">${istT(x.t)} · ${agoTx(x.t)}</span></div>
     <p>${esc(x.why||'')}</p>${(x.heads||[]).slice(x.why&&x.why.startsWith('Possibly')?1:0).map(h=>`<p style="font-size:12px;color:var(--dim)">• <a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.title)}</a> · ${esc(h.src)}</p>`).join('')}</div>`}
 const NWREAD=new Set(store.get('pt.nwRead',[]));
-function headHTML(){const f=FD();const n=f.news;const mv=(f.moves&&f.moves.items||[]).filter(x=>Date.now()-x.t<6*3600000);
+function headHTMLOld(){const f=FD();const n=f.news;const mv=(f.moves&&f.moves.items||[]).filter(x=>Date.now()-x.t<6*3600000);
   const chips=[['all','All'],['india','India'],['us','US'],['crypto','Crypto'],['gold','Gold'],['oil','Oil']];
   let h=`<div class="nwbar">${chips.map(([k,t])=>`<button class="chip ${NW.mk===k?'on':''}" data-mk="${k}">${t}</button>`).join('')}<button class="chip ${NW.imp?'on':''}" data-imp="1">Important only</button><button class="chip blt ${CFG.nwBlink!==false?'on':''}" data-blink="1" title="Blink new high-impact headlines">⚡ Blink ${CFG.nwBlink!==false?'ON':'OFF'}</button></div>`;
   if(mv.length)h+=`<div class="nwh">Big moves · last 6 hours</div><div class="mvs">${mv.filter(x=>NW.mk==='all'||x.tag===NW.mk).map(mvHTML).join('')}</div>`;
@@ -6871,6 +6903,30 @@ function headHTML(){const f=FD();const n=f.news;const mv=(f.moves&&f.moves.items
   const items=(n.items||[]).filter(x=>(NW.mk==='all'||(x.mk||[]).includes(NW.mk))&&(!NW.imp||x.imp>=3)).slice(0,80);
   h+=`<div class="nwh">Headlines</div>`+(items.length?`<div class="nwl">${items.map(x=>`<a class="nwr ${x.imp>=3?'i3':''}${x.imp>=3&&CFG.nwBlink!==false&&Date.now()-x.t<30*60000&&!NWREAD.has(x.url)?' hiblink':''}" data-url="${esc(x.url)}" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="tm">${istT(x.t)}<small>${agoTx(x.t)}</small></span><span><span class="tt">${x.sent>0?'<b class="sup">▲</b> ':x.sent<0?'<b class="sdn">▼</b> ':''}${esc(x.title)}</span><span class="mt"><span>${esc(x.src)}</span>${x.imp>=3?'<span class="mtag imp3">High impact</span>':''}${(x.mk||[]).map(m=>`<span class="mtag">${MKN[m]||m}</span>`).join('')}</span></span></a>`).join('')}</div>`:`<div class="nwempty">No headlines for this filter in the last 24 hours.</div>`);
   return h}
+
+/* v21.56 · Headlines: one filter row · compact big moves · Important / Today / Earlier · same story merged · 2 columns on wide screens */
+const nwWords=t=>new Set(String(t).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2));
+function nwDedupe(items){const out=[];for(const x of items){const W=nwWords(x.title);const d=out.find(y=>Math.abs(y.t-x.t)<3*3600000&&(()=>{let n=0;for(const w of W)if(y._w.has(w))n++;return n/Math.max(1,Math.min(W.size,y._w.size))>=0.6})());
+  if(d){d._n=(d._n||1)+1;if((x.imp||0)>(d.imp||0)){d.imp=x.imp}continue}out.push({...x,_w:W})}return out}
+const nwTag=m=>`<span class="mtag t-${m}">${m==='crypto'?'₿ ':m==='gold'?'🥇 ':m==='oil'?'🛢 ':m==='india'?'🇮🇳 ':m==='us'?'🇺🇸 ':''}${MKN[m]||m}</span>`;
+function nwRow(x){return `<a class="nwr ${x.imp>=3?'i3':''}${x.imp>=3&&CFG.nwBlink!==false&&Date.now()-x.t<30*60000&&!NWREAD.has(x.url)?' hiblink':''}" data-url="${esc(x.url)}" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="tm">${istT(x.t)}<small>${agoTx(x.t)}</small></span><span><span class="tt">${x.sent>0?'<b class="sup">▲</b> ':x.sent<0?'<b class="sdn">▼</b> ':''}${esc(x.title)}</span><span class="mt"><span>${esc(x.src)}${x._n>1?` · +${x._n-1} more source${x._n>2?'s':''}`:''}</span>${x.imp>=3?'<span class="mtag imp3">High impact</span>':''}${(x.mk||[]).map(nwTag).join('')}</span></span></a>`}
+function mvCompact(x){return `<div class="mvc" style="--sc:var(${x.dir>0?'--sbuy':'--ssell'})"><b>${esc(x.name)}</b><span><b class="p">${x.pct>0?'+':''}${x.pct.toFixed(2)}%</b> <span class="w">in ${esc(x.win)}</span></span><span class="w">${istT(x.t)} · ${agoTx(x.t)}</span>${x.why?`<span class="y">${esc(x.why)}</span>`:''}</div>`}
+function twSideHTML(){const T=((window.FEED||{}).tweets||{}).items||[];const top=T.filter(x=>x.lvl>=3&&Date.now()-x.t<24*3600000).slice(0,3);if(!top.length)return '';
+  return `<div class="panel twside" style="padding:10px"><div class="nwgh" style="margin-top:0">🐦 Important tweets <i></i><button class="nwmore" data-gotw>All →</button></div><div class="nwl">${top.map(twRow).join('')}</div></div>`}
+function headHTML(){const f=FD();const n=f.news;const mv=(f.moves&&f.moves.items||[]).filter(x=>Date.now()-x.t<6*3600000&&(NW.mk==='all'||x.tag===NW.mk));
+  const chips=[['all','All'],['india','🇮🇳 India'],['us','🇺🇸 US'],['crypto','₿ Crypto'],['gold','🥇 Gold'],['oil','🛢 Oil']];
+  const bar=`<div class="nwbar one">${chips.map(([k,t])=>`<button class="chip ${NW.mk===k?'on':''}" data-mk="${k}">${t}</button>`).join('')}<button class="chip ${NW.imp?'on':''}" data-imp="1">⭐ Important only</button><button class="chip blt ${CFG.nwBlink!==false?'on':''}" data-blink="1" title="Blink new high-impact headlines">⚡ Blink ${CFG.nwBlink!==false?'ON':'OFF'}</button></div>`;
+  const mvH=mv.length?`<div class="panel" style="padding:10px"><div class="nwgh" style="margin-top:0">⚡ Big moves · last 6 h <i></i></div><div class="mvstrip">${(NW.mvAll?mv:mv.slice(0,3)).map(NW.mvAll?mvHTML:mvCompact).join('')}</div>${mv.length>3||NW.mvAll?`<button class="nwmore" data-mvall>${NW.mvAll?'Show less':`See all ${mv.length} with headlines`}</button>`:''}</div>`:'';
+  const side=`<div class="crside">${crHTML()}</div>`+mvH+twSideHTML();
+  const top=`<div class="crtop">${crHTML()}</div>`;
+  if(!n)return bar+top+`<div class="nwgrid"><div>${noServer()}</div><aside>${side}</aside></div>`;
+  const all=nwDedupe((n.items||[]).filter(x=>(NW.mk==='all'||(x.mk||[]).includes(NW.mk))&&(!NW.imp||x.imp>=3)));
+  const today=ymdIST(Date.now()),imp=all.filter(x=>x.imp>=3&&Date.now()-x.t<12*3600000).slice(0,8),rest=all.filter(x=>!imp.includes(x));
+  const tod=rest.filter(x=>ymdIST(x.t)===today).slice(0,60),old=rest.filter(x=>ymdIST(x.t)!==today).slice(0,40);
+  const grp=(t,a,c)=>a.length?`<div class="nwgh ${c||''}">${t} <span style="font-weight:600;letter-spacing:0">${a.length}</span><i></i></div><div class="nwl">${a.map(nwRow).join('')}</div>`:'';
+  const list=all.length?grp('🔥 Important',imp,'imp')+grp('Today',tod)+grp('Earlier',old):`<div class="nwempty">No headlines for this filter in the last 24 hours.</div>`;
+  return bar+top+`<div class="nwgrid"><div>${list}</div><aside>${side}</aside></div>`}
+
 /* usual market reaction to a US data surprise vs the previous release (rules of thumb, not guaranteed) */
 const REL_IMPACT={
   infl:{hot:[['USD',1],['Gold',-1],['Bitcoin',-1],['US stocks',-1],['NIFTY',-1]],cool:[['USD',-1],['Gold',1],['Bitcoin',1],['US stocks',1],['NIFTY',1]]},
@@ -6953,13 +7009,13 @@ function crHTML(){const c=crData();if(!c)return `<details class="panel cr"><summ
   const list=items.slice(0,10).map(x=>`<div class="tkItem">🚨 <b>${esc(CR_DET[x.det]||x.det)}</b> <span class="dim">${istT(x.at)} · ${tkAgo(x.at)}</span><div class="t">${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:esc(x.title)}</div>
     <div class="dim">${crLean(x.lean)}${x.live?` · Bitcoin since alert <b class="${x.live.pct>=0?'up':'dn'}">${x.live.pts>=0?'+':''}${x.live.pts.toLocaleString('en-US')} (${x.live.pct>=0?'+':''}${x.live.pct}%)</b>`:''}${x.m15!=null?` · after 15 min ${x.m15>=0?'+':''}${x.m15}%`:''}${x.m60!=null?` · after 60 min ${x.m60>=0?'+':''}${x.m60}%`:''}<br><small>${esc(x.note||'')} · source: ${esc(x.src||'')}</small></div></div>`).join('');
   const head=recent.length?`<b class="dn">🔴 ${recent.length} alert${recent.length>1?'s':''} in the last 2 h</b>`:sq&&sq.risk!=='normal'?`<b style="color:#ffc24d">🟡 squeeze risk ${sq.risk}</b>`:'<b class="up">🟢 quiet</b>';
-  return `<details class="panel cr" ${recent.length||CFG.crOpen?'open':''} data-cr><summary>₿ BTC Catalyst Radar · ${head}</summary>${rows}
+  return `<details class="panel cr" ${recent.length?'open':''} data-cr><summary>₿ BTC Catalyst Radar · ${head} <span class="dim" style="font-weight:500">· ${Object.values(st).filter(v=>v!==false).length}/${Object.keys(st).length||6} sources ✓</span></summary>${rows}
     ${list?`<div class="jrh">Alerts (last 7 days)</div>${list}`:'<p class="note">No catalyst alerts in the last 7 days.</p>'}
     <p class="note">Watches official sources every minute and alerts ~1 minute <b>after</b> an event — nothing can warn before it happens. These events are rare (a few a year). Direction is a guide from past cases, not a promise; check the live price before acting. Information only.</p></details>`}
 addEventListener('paisa-feed',e=>{if(e.detail==='breaking'&&S.view==='news')renderNews()});
 function renderNews(){if(S.view!=='news')return;nwTabs();const f=FD();const b=$('#nwBody');
-  b.innerHTML=crHTML()+(NW.tab==='head'?headHTML():NW.tab==='data'?dataHTML():NW.tab==='cal'?calHTML():NW.tab==='fii'?fiiHTML():NW.tab==='risk'?riskHTML2():nseHTML());
-  {const d=b.querySelector('[data-cr]');if(d)d.ontoggle=()=>{CFG.crOpen=d.open;saveCfg()}}
+  b.innerHTML=(NW.tab==='head'?headHTML():NW.tab==='data'?dataHTML():NW.tab==='cal'?calHTML():NW.tab==='fii'?fiiHTML():NW.tab==='risk'?riskHTML2():nseHTML());
+
   b.querySelectorAll('[data-fiip]').forEach(x=>x.onclick=()=>{NW.fiiP=x.dataset.fiip;renderNews()});
   b.querySelectorAll('[data-mk]').forEach(x=>x.onclick=()=>{NW.mk=x.dataset.mk;renderNews()});
   b.querySelectorAll('[data-imp]').forEach(x=>x.onclick=()=>{NW.imp=!NW.imp;renderNews()});
@@ -6967,6 +7023,7 @@ function renderNews(){if(S.view!=='news')return;nwTabs();const f=FD();const b=$(
   b.querySelectorAll('a.nwr[data-url]').forEach(x=>x.addEventListener('click',()=>{NWREAD.add(x.dataset.url);store.set('pt.nwRead',[...NWREAD].slice(-300));x.classList.remove('hiblink')}));
   b.querySelectorAll('[data-ik]').forEach(x=>x.onclick=()=>openIndicator(x.dataset.ik));
   b.querySelectorAll('[data-nse]').forEach(x=>x.onclick=()=>{NW.nse=x.dataset.nse;renderNews()});
+  b.querySelectorAll('[data-mvall]').forEach(x=>x.onclick=()=>{NW.mvAll=!NW.mvAll;renderNews()});b.querySelectorAll('[data-gotw]').forEach(x=>x.onclick=()=>show('tw'));
   const up=Math.max(...['news','releases','macro','calendar','moves'].map(k=>f[k]&&f[k].upd||0));
   $('#nwSub').textContent=up?`Updated ${agoTx(up)==='now'?'just now':agoTx(up)+' ago'}`:'Waiting for server';
   const st=f.status&&f.status.tasks;const bad=st?Object.entries(st).filter(([,v])=>!v.ok):[];
@@ -6984,14 +7041,14 @@ function renderEvStrip(){const el=$('#evStrip');if(!el)return;const f=FD();const
   el.hidden=true}
 let nwT=0;function onFeed(e){if(e&&/^(lab|condor|kronos|dswing)/.test(e.detail||'')){try{renderLab()}catch(x){}return}if(e&&e.detail==='signals')srvSyncAll();if(e&&e.detail==='expclose'&&EC.on)try{ecRender()}catch(x){}if(e&&(e.detail==='swing'||e.detail==='swingx')&&typeof booted!=='undefined'&&booted)try{swingCheck()}catch(x){}if(e&&e.detail==='futures'&&typeof booted!=='undefined'&&booted){syncInstruments();renderFilters()}clearTimeout(nwT);nwT=setTimeout(()=>{renderNews();newsBadge();renderEvStrip();if(S.view==='scan')for(const it of S.inst.values())markDirty(it)},250)}
 /* notifications settings */
-function npPrefs(){const p=CFG.push||{};const W=SWC();return {sig:p.sig!==false,news:p.news!==false,data:p.data!==false,move:p.move!==false,nse:!!p.nse,swing:W.on!==false,swq:W.quiet!==false,algo:true,mute:allDefs().filter(d=>sigOff(d)).map(d=>d.id),macd:MX_IDS.some(([id])=>mxOn(id)),macdOff:MX_IDS.filter(([id])=>!mxOn(id)).map(([id])=>id)}}
+function npPrefs(){const p=CFG.push||{};const W=SWC();return {sig:p.sig!==false,news:p.news!==false,tw:p.tw!==false,data:p.data!==false,move:p.move!==false,nse:!!p.nse,swing:W.on!==false,swq:W.quiet!==false,algo:true,mute:allDefs().filter(d=>sigOff(d)).map(d=>d.id),macd:MX_IDS.some(([id])=>mxOn(id)),macdOff:MX_IDS.filter(([id])=>!mxOn(id)).map(([id])=>id)}}
 function npMsg(t,ok){const m=$('#npMsg');m.className='msg'+(ok?' ok':'');m.textContent=t||''}
-function renderPush(){const P=window.paisaPush;const p=npPrefs();$('#npSig').checked=p.sig;$('#npNews').checked=p.news;$('#npData').checked=p.data;$('#npMove').checked=p.move;$('#npNse').checked=p.nse;$('#sEvPause').checked=CFG.evPause!==false;
+function renderPush(){const P=window.paisaPush;const p=npPrefs();$('#npSig').checked=p.sig;$('#npNews').checked=p.news;$('#npTw').checked=p.tw;$('#npData').checked=p.data;$('#npMove').checked=p.move;$('#npNse').checked=p.nse;$('#sEvPause').checked=CFG.evPause!==false;
   const i=P?P.info():{state:'unsupported'};const T={on:'On for this device.',off:'Off on this device.',blocked:'Blocked: allow notifications for this site in the browser settings, then tap Turn on.',unsupported:'This browser does not support push notifications.','ios-home':'On iPhone/iPad: tap Share → Add to Home Screen, open TradeBot from the Home Screen, then turn this on.'};
   $('#npState').textContent=T[i.state]||'';$('#npOn').textContent=i.state==='on'?'Re-register':'Turn on';$('#npOff').hidden=i.state!=='on';$('#npTest').hidden=i.state!=='on'}
-function wirePush(){const save=async()=>{CFG.push={sig:$('#npSig').checked,news:$('#npNews').checked,data:$('#npData').checked,move:$('#npMove').checked,nse:$('#npNse').checked};saveCfg();
+function wirePush(){const save=async()=>{CFG.push={sig:$('#npSig').checked,news:$('#npNews').checked,tw:$('#npTw').checked,data:$('#npData').checked,move:$('#npMove').checked,nse:$('#npNse').checked};saveCfg();
     try{if(window.paisaPush&&await window.paisaPush.prefs(npPrefs()))npMsg('Saved',true)}catch(e){npMsg('Could not save: '+(e.code||e.message))}};
-  ['#npSig','#npNews','#npData','#npMove','#npNse'].forEach(k=>$(k).onchange=save);
+  ['#npSig','#npNews','#npTw','#npData','#npMove','#npNse'].forEach(k=>$(k).onchange=save);
   const mx=$('#mxSet');if(mx){mx.innerHTML=MX_IDS.map(([id,nm])=>`<div class="tg"><span>${nm}</span><label class="switch"><input type="checkbox" data-mxid="${id}" ${mxOn(id)?'checked':''}><span></span></label></div>`).join('');
     mx.onchange=async e=>{const id=e.target.dataset.mxid;if(!id)return;CFG.mxOn={...(CFG.mxOn||{}),[id]:e.target.checked};saveCfg();try{if(window.paisaPush&&await window.paisaPush.prefs(npPrefs()))npMsg('Saved',true)}catch(err){}}}
   $('#sFut').onchange=e=>{CFG.futs=e.target.checked;saveCfg();syncInstruments();renderFilters()};
@@ -7002,10 +7059,36 @@ function wirePush(){const save=async()=>{CFG.push={sig:$('#npSig').checked,news:
   $('#npTest').onclick=async()=>{npMsg('Sending…');try{const r=await window.paisaPush.test();npMsg(r.msg||'Sent',!!r.sent)}catch(e){npMsg(e.code==='functions/not-found'?'Server not deployed yet':(e.message||String(e)))}}
   $('#nwRefresh').onclick=async()=>{const b=$('#nwRefresh');if(!window.paisaRefresh)return;b.disabled=true;b.textContent='Refreshing…';
     try{const r=await window.paisaRefresh();toast('info','Server refreshed',r.msg||'Done','',null,7000)}catch(e){toast('warm','Refresh failed',e.code==='functions/not-found'?'The server is not deployed yet.':(e.message||String(e)),'',null,6000)}b.disabled=false;b.textContent='Refresh'}}
-function newsInit(){window.addEventListener('paisa-feed',onFeed);window.addEventListener('paisa-open',e=>{const u=String(e.detail||'');if(u.includes('algo')){show('algo');return}if(u.includes('swing')){show('log');setTimeout(()=>{const b=$('#swingBox');b&&b.scrollIntoView({block:'start'})},300);return}if(u.includes('scan')){show('scan');return}NW.tab=u.includes('risk')?'risk':'head';show('news')});
+
+/* ---------- 🐦 TWEETS (v21.56) — server feed/tweets (tweets.js): official statements + leaders via news, free sources only ---------- */
+const TW={f:store.get('pt.twF','all'),who:'all',seen:store.get('pt.twSeen',0)};
+const twMv=m=>{if(!m)return '';const L={BTC:'₿ BTC',ETH:'ETH',GOLD:'Gold',NIFTY:'NIFTY'};return Object.entries(m).filter(([,v])=>v!=null&&isFinite(v)).map(([k,v])=>`<span>${L[k]||k} <b class="${v>0?'up':v<0?'dn':''}">${v>0?'+':''}${v}%</b></span>`).join('')};
+function twRow(x){const mv=x.m60?['after 60 min',x.m60]:x.m15?['after 15 min',x.m15]:x.live&&Date.now()-x.at<75*60000?['so far',x.live]:null;
+  return `<a class="twr l${x.lvl}" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="fl">${x.fl||'•'}</span><span><span class="who">${esc(x.who)} <span class="k ${x.kind==='off'?'off':'news'}">${x.kind==='off'?'Official':'via news'}</span>${x.lvl>=3?'<span class="k hot">Important</span>':''}<small>${istT(x.t)} · ${agoTx(x.t)}${x.kind==='news'&&x.src?' · '+esc(x.src):''}${x.n>1?` · ${x.n} reports`:''}</small></span>
+    <div class="tx">${x.sent>0?'<b class="sup">▲</b> ':x.sent<0?'<b class="sdn">▼</b> ':''}${esc(x.title)}</div><span class="mt" style="display:flex;flex-wrap:wrap;gap:5px">${(x.mk||[]).map(nwTag).join('')}</span>${mv?`<div class="twmv"><span>${mv[0]}:</span>${twMv(mv[1])}</div>`:''}</span></a>`}
+function twTabs(){const T=[['all','All'],['imp','⭐ Important'],['crypto','₿ Crypto'],['gold','🥇 Gold'],['oil','🛢 Oil'],['india','🇮🇳 India'],['us','🇺🇸 US']];
+  $('#twTabs').innerHTML=T.map(([k,n])=>`<button class="${TW.f===k?'on':''}" data-t="${k}">${n}</button>`).join('');
+  $('#twTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{TW.f=b.dataset.t;store.set('pt.twF',TW.f);renderTw()})}
+function renderTw(){if(S.view!=='tw')return;twTabs();const F=(window.FEED||{}).tweets,b=$('#twBody');
+  if(!F){b.innerHTML=`<div class="nwempty">Waiting for the server. Tweets appear a few minutes after the server update is deployed.</div>`;$('#twSub').textContent='Waiting for server';$('#twFoot').textContent='';return}
+  const src=F.src||[],st=F.status||{},people=[...new Map(src.map(x=>[x.who,x])).values()];
+  let it=(F.items||[]).filter(x=>TW.f==='all'||(TW.f==='imp'?x.lvl>=3:(x.mk||[]).includes(TW.f)));if(TW.who!=='all')it=it.filter(x=>x.who===TW.who);
+  const whoBar=`<div class="nwbar one"><button class="chip ${TW.who==='all'?'on':''}" data-who="all">Everyone</button>${people.filter(p=>(F.items||[]).some(x=>x.who===p.who)).map(p=>`<button class="chip ${TW.who===p.who?'on':''}" data-who="${esc(p.who)}">${p.fl||''} ${esc(p.who)}</button>`).join('')}</div>`;
+  const day=it.filter(x=>Date.now()-x.t<24*3600000),old=it.filter(x=>Date.now()-x.t>=24*3600000);
+  const grp=(t,a)=>a.length?`<div class="nwgh">${t} <span style="font-weight:600;letter-spacing:0">${a.length}</span><i></i></div><div class="nwl">${a.map(twRow).join('')}</div>`:'';
+  const ok=src.filter(x=>st[x.k]).length;
+  const srcBox=`<details class="panel twsrc"><summary>Sources: <b class="${ok>=src.length-3?'up':'dn'}">${ok} of ${src.length} working</b> · official feeds + Google News · free only</summary><div class="g">${src.map(x=>`<span>${st[x.k]?'<span class="up">✓</span>':'<span class="dn" title="not reachable right now">⚠</span>'} ${x.fl||''} ${esc(x.who)} <span class="dim">${x.kind==='off'?'official':'news'}</span></span>`).join('')}</div></details>`;
+  b.innerHTML=whoBar+(it.length?grp('Last 24 hours',day)+grp('Earlier',old):`<div class="nwempty">Nothing for this filter in the last 3 days.</div>`)+srcBox;
+  b.querySelectorAll('[data-who]').forEach(x=>x.onclick=()=>{TW.who=x.dataset.who;renderTw()});
+  $('#twSub').textContent=`Updated ${agoTx(F.upd)==='now'?'just now':agoTx(F.upd)+' ago'} · leaders, central banks and governments`;
+  $('#twFoot').innerHTML='Official = the institution\'s own feed. <b>via news</b> = what the leader said, as reported within minutes (Trump\'s Truth Social, X and other paid feeds are not used). <b>Important</b> items send a phone alert. The Bitcoin / Gold / NIFTY move after 15 and 60 minutes shows which statements really move markets. Information only.';
+  TW.seen=Date.now();store.set('pt.twSeen',TW.seen);twBadge()}
+function twBadge(){const d=$('#twDot');if(!d)return;if(S.view==='tw'){d.hidden=true;return}const n=(((window.FEED||{}).tweets||{}).items||[]).filter(x=>x.lvl>=3&&x.at>TW.seen&&Date.now()-x.t<12*3600000).length;d.hidden=!n;d.textContent=n}
+addEventListener('paisa-feed',e=>{if(e.detail==='tweets'){twBadge();if(S.view==='tw')renderTw();else if(S.view==='news'&&NW.tab==='head')renderNews()}});
+function newsInit(){window.addEventListener('paisa-feed',onFeed);window.addEventListener('paisa-open',e=>{const u=String(e.detail||'');if(u.includes('#tw')){show('tw');return}if(u.includes('algo')){show('algo');return}if(u.includes('swing')){show('log');setTimeout(()=>{const b=$('#swingBox');b&&b.scrollIntoView({block:'start'})},300);return}if(u.includes('scan')){show('scan');return}NW.tab=u.includes('risk')?'risk':'head';show('news')});
   wirePush();setInterval(()=>{renderEvStrip();if(S.view==='news'&&NW.tab==='cal')renderNews()},30000);
   try{if(sessionStorage.getItem('pt.openAlgo')){sessionStorage.removeItem('pt.openAlgo');setTimeout(()=>show('algo'),800)}}catch(e){}
-  const h=location.hash;if(h==='#algo'){setTimeout(()=>show('algo'),600);history.replaceState(null,'',location.pathname+location.search)}
+  const h=location.hash;if(h==='#algo'||h==='#tw'){setTimeout(()=>show(h.slice(1)),600);history.replaceState(null,'',location.pathname+location.search)}
   if(h==='#swing'){setTimeout(()=>{show('log');const b=$('#swingBox');b&&b.scrollIntoView({block:'start'})},600);history.replaceState(null,'',location.pathname+location.search)}
   if(h==='#news'||h==='#risk'){NW.tab=h==='#risk'?'risk':'head';setTimeout(()=>show('news'),300);history.replaceState(null,'',location.pathname+location.search)}onFeed()}
 
@@ -7022,9 +7105,9 @@ function boot(){weakOffOnce();mcxOnce();setTimeout(()=>{try{swingCheck()}catch(e
 /* ===================== MULTI WINDOW · BACK BUTTON · PANE MODE ===================== */
 /* Multi window: up to 4 live screens side by side. Each window is the app itself opened in "pane mode" (?pane=…):
    no header / nav / floating buttons, and no sounds, pop-ups or phone notifications (those stay with the main app only). */
-const MW_V=[['chart','Chart'],['scan','Scanner'],['log','Signals'],['opt','Options · Chain'],['jp','Options · Jackpot'],['ec','Options · Expiry close'],['lab','Lab'],['algo','AlgoBot'],['anz','Analysis'],['news','News']];
+const MW_V=[['chart','Chart'],['scan','Scanner'],['log','Signals'],['opt','Options · Chain'],['of','Options · OI Flow'],['algo','AlgoBot'],['news','News'],['tw','Tweets']];
 const mwName=v=>(MW_V.find(x=>x[0]===v)||[v,v])[1];
-const MW={list:store.get('pt.mw',['chart','ec']).filter(v=>MW_V.some(x=>x[0]===v)).slice(0,4),open:false,pick:false};
+const MW={list:store.get('pt.mw',['chart','of']).filter(v=>MW_V.some(x=>x[0]===v)).slice(0,4),open:false,pick:false};
 function mwSave(){store.set('pt.mw',MW.list)}
 function mwUrl(v){return location.pathname+'?pane='+encodeURIComponent(v)}
 function mwEl(){let el=$('#mw');if(el)return el;el=document.createElement('div');el.id='mw';el.hidden=true;el.setAttribute('role','dialog');el.setAttribute('aria-label','Multi window');
@@ -7037,7 +7120,7 @@ function mwEl(){let el=$('#mw');if(el)return el;el=document.createElement('div')
     if(a==='tog'){const v=b.dataset.v,k=MW.list.indexOf(v);if(k>=0)MW.list.splice(k,1);else if(MW.list.length<4)MW.list.push(v);else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);return}mwSave();mwPicker(true);mwGrid()}});
   el.addEventListener('change',e=>{const s=e.target.closest('select[data-i]');if(!s)return;MW.list[+s.dataset.i]=s.value;mwSave();mwGrid()});
   addEventListener('resize',()=>{if(MW.open)mwLayout()});return el}
-function mwGo(v){if(v==='anz'){anzOpen();return}if(v==='jp'||v==='ec'){show('opt');initOpt(true);if(v==='jp'){ecMode(false);jpMode(true)}else{jpMode(false);ecMode(true)}return}if(v==='opt'){show('opt');ecMode(false);jpMode(false);return}show(v)}
+function mwGo(v){if(v==='of'){show('opt');initOpt(true);ofMode(true);return}if(v==='opt'){show('opt');ofMode(false);ecMode(false);jpMode(false);return}show(v)}
 function mwPicker(on){MW.pick=on;const p=mwEl().querySelector('.mwpick');p.hidden=!on;mwEl().querySelector('.mwedit').textContent=on?'✓ Done':'＋ Choose screens';
   if(on)p.innerHTML=`<div class="label">Tap to add or remove (up to 4). ${MW.list.length}/4 chosen.</div><div class="mwchips">${MW_V.map(([v,t])=>`<button type="button" class="mwchip${MW.list.includes(v)?' on':''}" data-mwa="tog" data-v="${v}">${MW.list.includes(v)?'✓ ':''}${t}</button>`).join('')}</div>`}
 function mwLayout(){const g=mwEl().querySelector('.mwgrid'),n=MW.list.length,wide=innerWidth>innerHeight;g.dataset.n=n;g.classList.toggle('wide',wide)}
@@ -7123,7 +7206,7 @@ addEventListener('paisa-feed',e=>{if(e.detail==='news'||e.detail==='moves')nwfRe
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(nwfRender,800)});
 /* ---------- EXPORT ALL RESULTS: one JSON file with every paper result the app can see, for a full strategy review ---------- */
 async function exportAll(btn){const old=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent='Collecting…'}
-  try{try{window.paisaLab&&window.paisaLab(true)}catch(e){}try{krMineWatch()}catch(e){}
+  try{
     const need=['labhist','labhistx'],t0=Date.now();
     while(Date.now()-t0<9000&&need.some(k=>!(window.FEED||{})[k]))await new Promise(r=>setTimeout(r,300));
     const F=window.FEED||{},L=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -7145,21 +7228,10 @@ const admOff=d=>((ADM().sig||{})[sigGrp(d)])===false;
 function sigOff(d){return !!d&&(d.sig===false||admOff(d))}
 // [group, key, label, verdict, why] — verdicts from the 23 Nov review of 4–23 Nov paper results
 const ADM_ROWS=[
- ['Lab · NIFTY/SENSEX options','lab.opt.vwap','VWAP','keep','28 trades · 68% · +₹8,604 · both halves +'],
- ['Lab · NIFTY/SENSEX options','lab.opt.tb','TradeBot (comparison)','watch','101 trades · −₹3,424 · 2nd half +'],
- ['Lab · NIFTY/SENSEX options','lab.opt.vol','Volume divergence','off','55 trades · −₹13,449'],
- ['Lab · NIFTY/SENSEX options','lab.opt.st','Supertrend','off','44 trades · −₹9,881'],
- ['Lab · NIFTY/SENSEX options','lab.opt.rsi','RSI + MACD','off','20 trades · −₹3,508'],
- ['Lab · Bitcoin & Gold','lab.x.tb','TradeBot','off','193 trades · −₹61,681'],
- ['Lab · Bitcoin & Gold','lab.x.rsi','RSI + MACD','off','84 trades · −₹35,945'],
- ['Lab · Bitcoin & Gold','lab.x.st','Supertrend','off','284 trades · −₹98,231'],
- ['Lab · Bitcoin & Gold','lab.x.vwap','VWAP','off','128 trades · −₹40,161'],
- ['Lab · Bitcoin & Gold','lab.x.vol','Volume divergence','off','222 trades · −₹57,378'],
- ['Lab · Bitcoin & Gold','lab.x.ag','Anti-Gravity script','off','232 trades · −₹1,01,843'],
  ['Other server strategies','swing','Swing desk + BTC SWING','keep','slow (4-hour); BTC SELL 10 Nov +6.4R'],
- ['Other server strategies','expclose','Expiry close recorder','keep','builds the history for the Expiry close panel'],
  ['Other server strategies','fprec','Footprint recorder 24/7 (Bitcoin, Ethereum, Gold)','keep','new · feeds the order-flow tags · ≈ ₹900 a month server cost'],
  ['Other server strategies','oiflow','📈 OI Flow (NIFTY / SENSEX put−call OI line, signals, option premiums)','keep','new · own function every 5 min on market days'],
+ ['Other server strategies','tweets','🐦 Tweets (official statements + leaders via news: Fed, RBI, White House, Trump, Putin, Xi, Modi…)','keep','new · free sources · alerts on important statements'],
  ['Other server strategies','catalyst','₿ BTC Catalyst Radar (Fed, SEC filings, stablecoins, sovereign, bank panic, squeeze)','keep','new · alerts on rare big Bitcoin events · tiny server cost'],
  ['5-minute signals','sig.crypto','Bitcoin','off','159 trades · −0.62R a trade after fees'],
  ['5-minute signals','sig.gold','Gold · XAUT','off','132 trades · −0.32R'],
@@ -7178,7 +7250,7 @@ const ADMV={keep:['KEEP','ecup'],watch:['WATCH','ecy'],off:['SWITCH OFF','ecdn']
 function admHTML(){if(!(window.paisaAdmin&&window.paisaAdmin.is()))return '';const A=ADM();let last='',h='';
   for(const [g,p,lab,v,why] of ADM_ROWS){if(g!==last){h+=`<div class="admg">${esc(g)}</div>`;last=g}const on=admGet(A,p)!==false;
     h+=`<label class="admr"><span class="admt"><b>${esc(lab)}</b><small><i class="${ADMV[v][1]}">${ADMV[v][0]}</i> ${esc(why)}</small></span><span class="switch"><input type="checkbox" data-adm="${p}" ${on?'checked':''} aria-label="${esc(lab)}"><span></span></span></label>`}
-  const P=A.pause===true;const srv=`<div class="panel set adm srvbox ${P?'off':''}"><h3>🖥 Server · 24/7 jobs</h3><label class="admr"><span class="admt"><b>${P?'⏸ PAUSED':'▶ RUNNING'}</b><small>${P?`Paused ${A.pauseAt?new Date(A.pauseAt).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}):''}. Crypto / gold signals, news, BTC radar, footprint recorder, Lab and market signals are stopped. <b>Switch ON before you trade.</b>`:'Switch OFF to save server cost when you are not trading (e.g. at night). Pauses: crypto / gold & market signals, news, BTC radar, footprint recorder, Lab, Sessions.'} <b>OI Flow, AlgoBot paper trades and your friends' screen keep running</b> (they already sleep outside 9:15–3:45).</small></span><span class="switch"><input type="checkbox" id="srvOn" ${P?'':'checked'} aria-label="Server 24/7 jobs"><span></span></span></label></div>`;
+  const P=A.pause===true;const srv=`<div class="panel set adm srvbox ${P?'off':''}"><h3>🖥 Server · 24/7 jobs</h3><label class="admr"><span class="admt"><b>${P?'⏸ PAUSED':'▶ RUNNING'}</b><small>${P?`Paused ${A.pauseAt?new Date(A.pauseAt).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}):''}. Crypto / gold signals, news, BTC radar, footprint recorder, Tweets and market signals are stopped. <b>Switch ON before you trade.</b>`:'Switch OFF to save server cost when you are not trading (e.g. at night). Pauses: crypto / gold & market signals, news, BTC radar, footprint recorder, Lab, Sessions.'} <b>OI Flow, AlgoBot paper trades and your friends' screen keep running</b> (they already sleep outside 9:15–3:45).</small></span><span class="switch"><input type="checkbox" id="srvOn" ${P?'':'checked'} aria-label="Server 24/7 jobs"><span></span></span></label></div>`;
   return srv+`<div class="panel set adm"><h3>👑 Admin · Strategy switches</h3><p class="note">Only you see this. What you switch here applies to <b>all users</b>. A switched-off strategy opens no new trades and sends no signals or alerts; open trades finish normally and all history is kept. Tags show my verdict from the 23 Nov review.</p>
     <div class="admbar"><button class="btn" type="button" data-admall="rec">Apply my recommendations</button><button class="btn" type="button" data-admall="on">Everything on</button></div>${h}
     <p class="note" id="admMsg">${A.upd?`Last changed ${new Date(A.upd).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'})}.`:'Nothing switched yet (everything on).'}</p></div>`}
@@ -7314,7 +7386,7 @@ function dpShow(){if(PANE)return;const w=dpEls(),c=$('#dpChip');w.hidden=!(DP.ui
 function dpChip(){const c=$('#dpChip');if(!c||c.hidden)return;const L=dpTrackLive(),T=DP.track;c.innerHTML=T&&L?`🔀 ${T.a} pair <b class="${L.pl>=0?'ecup':'ecdn'}">${L.pl>=0?'+':''}${dpRs(L.pl)}</b>`:`🔀 ${DP.ui.asset} ${DP.rows[DP.ui.asset]?dpP(DP.rows[DP.ui.asset][0].spot):''}`}
 function dpRender(){const w=$('#dpWin');if(!w||w.hidden)return;if(document.activeElement&&document.activeElement.id==='dpRisk')return;const st=w.querySelector('.dpbody').scrollTop;w.querySelector('.dpbody').innerHTML=dpBody();w.querySelector('.dpbody').scrollTop=st;
   const at=DP.at[DP.ui.asset];w.querySelector('.dpupd').textContent=at?'updated '+Math.round((Date.now()-at)/1000)+'s ago':''}
-async function dpTick(force){if(DP.busy)return;const open=DP.ui.open&&!DP.ui.min,T=DP.track;if(!open&&!T)return;const want=new Set();if(open)want.add(DP.ui.asset);if(T)want.add(T.a);
+async function dpTick(force){if(GONE||DP.busy)return;const open=DP.ui.open&&!DP.ui.min,T=DP.track;if(!open&&!T)return;const want=new Set();if(open)want.add(DP.ui.asset);if(T)want.add(T.a);
   DP.busy=true;try{for(const a of want){if(force||Date.now()-(DP.at[a]||0)>(open?9000:19000)){try{await dpLoad(a);DP.err=null}catch(e){DP.err='Could not load options: '+(e.message||e)}}}
     if(T)await dpTrackCheck();dpRender();dpChip()}finally{DP.busy=false}}
 async function dpTrackCheck(){const T=DP.track;if(!T)return;const now=Date.now(),L=dpTrackLive();T.said=T.said||{};
@@ -7333,7 +7405,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#anzExp');if(b)e
 let booted=false;window.startApp=()=>{if(booted)return;booted=true;document.body.classList.remove('locked');if(window.PAISA_ROLE==='oif'){fvBoot();return}boot();paneStart();setTimeout(backInit,1500);setTimeout(memInit,2500)};
 window.appToast=(t,b,ms)=>{try{toast('info',t,b,'',null,ms||5000)}catch(e){}};
 </script>
-<script type="module" src="auth.js?v=21.54"></script>
+<script type="module" src="auth.js?v=21.56"></script>
 <script>
 // login background: drifting neural network with signal pulses, and a boot line. Stops as soon as you're signed in.
 (()=>{const cv=document.getElementById('lgNet');if(!cv)return;const g=cv.getContext('2d');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
