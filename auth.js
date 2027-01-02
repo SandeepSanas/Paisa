@@ -152,7 +152,7 @@ function wireAccount(u) {
 }
 
 /* ---------------- market feeds written by the Paisa server ---------------- */
-const FEEDS = ['swing', 'swingx', 'tweets', 'breaking',   // v21.56: expclose / gzone / oisess retired, tweets added
+const FEEDS = ['swing', 'swingx', 'tweets', 'nightstudy', 'breaking',   // v21.56: expclose / gzone / oisess retired, tweets added
   'fii', 'futures', 'signals', 'news', 'releases', 'calendar', 'macro', 'moves', 'nse', 'status', 'config'];
 window.FEED = window.FEED || {};
 let unsubs = [];

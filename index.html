@@ -1395,6 +1395,7 @@ body:not(.locked) .login{display:none}
 @media (max-width:520px){.px{font-size:23px}.top{position:static}.logo{font-size:16px}.coin{width:32px;height:32px}.chartbox{height:min(58vh,520px)}.h2 h2{font-size:18px}}
 
 /* v21.56 · News layout + Tweets */
+#nwTabs,#twTabs{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}#nwTabs::-webkit-scrollbar,#twTabs::-webkit-scrollbar{display:none}#nwTabs button,#twTabs button{flex:none}
 #nwTabs,#twTabs{position:sticky;top:0;z-index:6;background:var(--bg,#0b1020);padding:6px 0;margin:4px 0 6px;box-shadow:0 8px 12px -12px rgba(0,0,0,.6)}
 .nwbar.one{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.nwbar.one::-webkit-scrollbar{display:none}.nwbar.one .chip{flex:none}
 .nwgrid{display:grid;gap:12px}.nwgrid>aside{display:flex;flex-direction:column;gap:10px;min-width:0}.nwgrid>div{min-width:0}
@@ -1456,7 +1457,7 @@ details.cr>summary::-webkit-details-marker{display:none}details.cr>summary::afte
 <header class="top">
   <div class="brand">
     <span class="coin" id="botLogo" aria-hidden="true"><img src="logo-head.webp" alt="" width="40" height="40"></span>
-    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.56</span></div></div>
+    <div><div class="logo">TradeBot</div><div class="greet"><span id="greet">Hello</span> <span class="ver">v21.57</span></div></div>
   </div>
   <div class="hbtns">
     <button class="iconbtn anzBtn" id="anzBtn" hidden style="display:none" aria-label="Open Analysis" title="Analysis: equity, real win-rate, ruin cone, heat grid, order book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><circle cx="19" cy="6" r="1.6" fill="currentColor"/></svg><span>Analysis</span></button>
@@ -1605,7 +1606,7 @@ details.cr>summary::-webkit-details-marker{display:none}details.cr>summary::afte
     </section>
 
     <section class="view" id="v-set" hidden>
-      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.56 · synced to your account</span></div>
+      <div class="h2"><h2>Settings</h2><span class="sub">TradeBot v21.57 · synced to your account</span></div>
       <div class="sets">
         <div id="admBox"></div>
         <div id="memBox"></div>
@@ -6622,7 +6623,7 @@ function fvSettings(){const alertsOn=(()=>{try{return window.paisaPush.info().st
     <div class="fvc"><div class="fvh"><span>✅ DAILY CHECKLIST</span></div>${fvModalBody('check')}</div>
     ${fvLiveCard()}
     <div class="fvc"><div class="fvh"><span>🔔 ALERTS</span><span>${alertsOn?'<b class="up">ON on this device</b>':'off on this device'}</span></div><p class="dim" style="font-size:13px">SELL NOW, EXIT NOW and warnings, even when the app is closed.</p><div class="fvb" style="grid-template-columns:1fr"><button class="fvbtn ${alertsOn?'':'pri'}" data-fvm="alerts">${alertsOn?'Alerts are on — tap to refresh':'Turn on alerts on this device'}</button></div></div>
-    <div class="fvc"><div class="fvh"><span>👤 ACCOUNT</span></div><p>Signed in as <b>${esc(window.__me||'')}</b></p><div class="fvb"><button class="fvbtn" id="fvPw">Change password</button><button class="fvbtn" id="fvOut">Sign out</button></div><p class="dim" style="font-size:12px;margin-top:8px">TradeBot · OI Flow v21.56 · access given by your admin.</p></div></div>`}
+    <div class="fvc"><div class="fvh"><span>👤 ACCOUNT</span></div><p>Signed in as <b>${esc(window.__me||'')}</b></p><div class="fvb"><button class="fvbtn" id="fvPw">Change password</button><button class="fvbtn" id="fvOut">Sign out</button></div><p class="dim" style="font-size:12px;margin-top:8px">TradeBot · OI Flow v21.57 · access given by your admin.</p></div></div>`}
 function fvLiveCard(){const t=lvTok(),live=Date.now()-LV.at<10000;
   return `<div class="fvc"><div class="fvh"><span>🔴 LIVE PRICES (optional)</span><span>${t?(live?'<b class="up">Live ✓</b>':LV.err?'<b class="dn">check token</b>':'saved'):'off'}</span></div>
     <p class="dim" style="font-size:13px">See the index and your option price update every 1–2 seconds, using <b>your own free Upstox Analytics token</b>. It is view-only (it cannot place orders), valid for 1 year, and kept <b>only on this device</b> — never sent to TradeBot. Without it, prices update every minute.</p>
@@ -6642,7 +6643,7 @@ function fvRender(soft){const r=$('#fvRoot');if(!r)return;const n=FV.ix,now=Date
   const sp=k=>{const y=st.spot&&st.spot[k],x=OF.F&&OF.F[k]&&OF.F[k].live,v=lvPx(LV_IX[k])||(y&&now/1000-y.t<600?y.px:x&&x.spot);return v?(+v).toLocaleString('en-IN',{maximumFractionDigits:0}):''};
   const TABS=[['home','🏠','Home'],['history','📒','History'],['guide','📘','Guide'],['settings','⚙','Settings']],tabBtns=TABS.map(([k,i,t])=>`<button data-fvt="${k}" class="${FV.tab===k?'on':''}"><span>${i}</span>${t}</button>`).join('');
   const body=FV.tab==='history'?fvHistory():FV.tab==='guide'?fvGuide():FV.tab==='settings'?fvSettings():fvHome(n);
-  r.innerHTML=`<div class="fvtop"><img class="fvlogo" src="apple-touch-icon.png" alt="TradeBot" onerror="this.outerHTML='<div class=fvlogo>₹</div>'"><div class="fvttl"><b>TradeBot · OI Flow</b><small>${esc((window.__me||'').split('@')[0])}</small></div><nav class="fvtabs">${tabBtns}</nav><span class="fvver">v21.56</span></div>
+  r.innerHTML=`<div class="fvtop"><img class="fvlogo" src="apple-touch-icon.png" alt="TradeBot" onerror="this.outerHTML='<div class=fvlogo>₹</div>'"><div class="fvttl"><b>TradeBot · OI Flow</b><small>${esc((window.__me||'').split('@')[0])}</small></div><nav class="fvtabs">${tabBtns}</nav><span class="fvver">v21.57</span></div>
     ${FV.tab==='home'?`<div class="fvmk"><span><span class="${open?'up':'dim'}">●</span> NSE ${open?'open':'closed'} · ${fvT(Math.floor(now/1000))}</span><span>${F&&F.live?'OI updated '+fvHm(F.live.m):'Loading…'}</span><span data-lvst>${fvLvTx(Date.now()-LV.at<10000)}</span></div>
     <div class="fvseg">${['NIFTY','SENSEX'].map(k=>`<button class="${k===n?'on':''}" data-fvi="${k}">${k} <span data-lvix="${k}">${sp(k)}</span></button>`).join('')}</div>`:''}
     ${body}
@@ -6848,7 +6849,7 @@ function evSoon(d){const c=FD().calendar;if(!c||!c.items)return null;const mk=ev
 const evShort=e=>({CPI:'CPI',NFP:'JOBS',FOMC:'FED',RBI:'RBI',EIA:'EIA'}[e.key]||e.key);
 function evTagHTML(it){const b=evBlock(it.def);if(b)return `<span class="tag" style="color:#ffb84d" title="New signals paused around ${esc(b.name)} (${istT(b.t)})">PAUSED · ${evShort(b)}</span>`;
   const s=evSoon(it.def);return s?`<span class="tag" title="${esc(s.name)} at ${istT(s.t)}">${evShort(s)} ${inTx(s.t).replace('in ','IN ')}</span>`:''}
-function nwTabs(){const T=[['head','Headlines'],['data','Data'],['cal','Calendar'],['fii','FII/DII'],['risk','Risk'],['nse','NSE']];
+function nwTabs(){const T=[['head','Headlines'],['data','Data'],['cal','Calendar'],['fii','FII/DII'],['risk','Risk'],['nse','NSE'],['night','🌙 Night']];
   $('#nwTabs').innerHTML=T.map(([k,n])=>`<button class="${NW.tab===k?'on':''}" data-t="${k}">${n}</button>`).join('');
   $('#nwTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{NW.tab=b.dataset.t;renderNews()})}
 /* ---------- FII / DII: cash flows (₹ crore, NSE provisional) + FII index-futures positioning, with an honest "did it work?" check ---------- */
@@ -6903,6 +6904,24 @@ function headHTMLOld(){const f=FD();const n=f.news;const mv=(f.moves&&f.moves.it
   const items=(n.items||[]).filter(x=>(NW.mk==='all'||(x.mk||[]).includes(NW.mk))&&(!NW.imp||x.imp>=3)).slice(0,80);
   h+=`<div class="nwh">Headlines</div>`+(items.length?`<div class="nwl">${items.map(x=>`<a class="nwr ${x.imp>=3?'i3':''}${x.imp>=3&&CFG.nwBlink!==false&&Date.now()-x.t<30*60000&&!NWREAD.has(x.url)?' hiblink':''}" data-url="${esc(x.url)}" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="tm">${istT(x.t)}<small>${agoTx(x.t)}</small></span><span><span class="tt">${x.sent>0?'<b class="sup">▲</b> ':x.sent<0?'<b class="sdn">▼</b> ':''}${esc(x.title)}</span><span class="mt"><span>${esc(x.src)}</span>${x.imp>=3?'<span class="mtag imp3">High impact</span>':''}${(x.mk||[]).map(m=>`<span class="mtag">${MKN[m]||m}</span>`).join('')}</span></span></a>`).join('')}</div>`:`<div class="nwempty">No headlines for this filter in the last 24 hours.</div>`);
   return h}
+
+
+/* v21.57 · 🌙 Night-move study (server feed/nightstudy): which IST hours move Bitcoin / Ethereum / Gold the most — measurement only */
+function nightHTML(){const F=(window.FEED||{}).nightstudy;if(!F||!F.mk)return `<div class="nwempty">The server measures ${'90'} days of hourly candles once a day. The first result appears a few minutes after the server update.</div>`;
+  const K=NW.nsk||'BTC',W=NW.nsw||'all',M=F.mk[K]||{},D=M[W];const name={BTC:'₿ Bitcoin',ETH:'Ethereum',GOLD:'🥇 Gold (XAUT)'};
+  const seg=`<div class="nwbar one">${Object.keys(name).map(k=>`<button class="chip ${K===k?'on':''}" data-nsk="${k}">${name[k]}</button>`).join('')}<button class="chip ${W==='all'?'on':''}" data-nsw="all">All days</button><button class="chip ${W==='wk'?'on':''}" data-nsw="wk">Weekdays only</button></div>`;
+  if(!D)return seg+`<div class="nwempty">${M.err?'Could not read the data: '+esc(M.err):'No data yet.'}</div>`;
+  const H=D.hours,avg=H.reduce((a,x)=>a+x.rng,0)/24,mx=Math.max(...H.map(x=>x.rng)),top=[...H].sort((a,b)=>b.rng-a.rng).slice(0,3).map(x=>x.h);
+  const hl=h=>{const a=(h+0)%24;const t=x=>{const hh=x%12||12;return `${hh}:30 ${x<12?'am':'pm'}`};return `${t(a)} – ${t((a+1)%24)}`};
+  const your=[3,4,5].map(h=>H[h]),yr=your.reduce((a,x)=>a+x.rng,0)/3,yb=Math.round(your.reduce((a,x)=>a+x.big,0)/3);
+  const wins=[...D.win].sort((a,b)=>b.rng-a.rng).slice(0,3);
+  const sum=`<div class="panel" style="padding:12px 14px"><div class="nwgh" style="margin-top:0">${name[K]} · last ${F.days} days · ${W==='wk'?'weekdays':'all days'} <i></i></div>
+    <p style="margin:4px 0"><b>Your window 3:30 – 6:30 am:</b> each hour moves <b class="${yr>avg*1.15?'up':yr<avg*0.9?'dn':''}">${(yr/avg).toFixed(2)}×</b> the daily average (${yr.toFixed(2)}% vs ${avg.toFixed(2)}% range) · a "big-move hour" <b>${yb}%</b> of the time (normal = 10%).</p>
+    <p style="margin:4px 0"><b>Busiest hours:</b> ${top.map(h=>hl(h)).join(' · ')}</p>
+    <p style="margin:4px 0"><b>Busiest 3-hour windows:</b> ${wins.map(w=>`${hl(w.h).split(' – ')[0]} – ${hl((w.h+2)%24).split(' – ')[1]} (${(w.rng/3/avg).toFixed(2)}×)`).join(' · ')}</p>
+    <p class="note" style="margin:6px 0 0">Range = high − low of the hour in %. "Big-move hour" = one of the 10% biggest hours (above ${M.thr}%). Measured ${istT(F.upd)} · updates daily after 7 am · information only, no signals yet.</p></div>`;
+  const rows=H.map(x=>{const night=x.h>=3&&x.h<=5;return `<tr style="${night?'background:rgba(120,110,255,.12)':''}"><td style="white-space:nowrap">${night?'🌙 ':''}${top.includes(x.h)?'<b>':''}${hl(x.h)}${top.includes(x.h)?'</b>':''}</td><td style="width:42%"><div style="display:flex;align-items:center;gap:6px"><span style="flex:none;width:48px;text-align:right">${x.rng.toFixed(2)}%</span><span style="flex:1;height:8px;border-radius:4px;background:var(--line)"><span style="display:block;height:8px;border-radius:4px;width:${Math.round(x.rng/mx*100)}%;background:${top.includes(x.h)?'#ff9f43':night?'#8f86ff':'#5ad1ff'}"></span></span></div></td><td>${x.mv.toFixed(2)}%</td><td class="${x.big>=20?'up':''}">${x.big}%</td><td>${x.up}%</td></tr>`}).join('');
+  return seg+sum+`<div class="panel" style="padding:6px 8px;overflow-x:auto"><table class="tbl" style="width:100%;font-size:13px"><thead><tr><th>Hour (IST)</th><th>Average range</th><th>Avg move</th><th>Big-move</th><th>Up</th></tr></thead><tbody>${rows}</tbody></table></div>`}
 
 /* v21.56 · Headlines: one filter row · compact big moves · Important / Today / Earlier · same story merged · 2 columns on wide screens */
 const nwWords=t=>new Set(String(t).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2));
@@ -7014,7 +7033,7 @@ function crHTML(){const c=crData();if(!c)return `<details class="panel cr"><summ
     <p class="note">Watches official sources every minute and alerts ~1 minute <b>after</b> an event — nothing can warn before it happens. These events are rare (a few a year). Direction is a guide from past cases, not a promise; check the live price before acting. Information only.</p></details>`}
 addEventListener('paisa-feed',e=>{if(e.detail==='breaking'&&S.view==='news')renderNews()});
 function renderNews(){if(S.view!=='news')return;nwTabs();const f=FD();const b=$('#nwBody');
-  b.innerHTML=(NW.tab==='head'?headHTML():NW.tab==='data'?dataHTML():NW.tab==='cal'?calHTML():NW.tab==='fii'?fiiHTML():NW.tab==='risk'?riskHTML2():nseHTML());
+  b.innerHTML=(NW.tab==='head'?headHTML():NW.tab==='data'?dataHTML():NW.tab==='cal'?calHTML():NW.tab==='fii'?fiiHTML():NW.tab==='risk'?riskHTML2():NW.tab==='night'?nightHTML():nseHTML());
 
   b.querySelectorAll('[data-fiip]').forEach(x=>x.onclick=()=>{NW.fiiP=x.dataset.fiip;renderNews()});
   b.querySelectorAll('[data-mk]').forEach(x=>x.onclick=()=>{NW.mk=x.dataset.mk;renderNews()});
@@ -7023,6 +7042,7 @@ function renderNews(){if(S.view!=='news')return;nwTabs();const f=FD();const b=$(
   b.querySelectorAll('a.nwr[data-url]').forEach(x=>x.addEventListener('click',()=>{NWREAD.add(x.dataset.url);store.set('pt.nwRead',[...NWREAD].slice(-300));x.classList.remove('hiblink')}));
   b.querySelectorAll('[data-ik]').forEach(x=>x.onclick=()=>openIndicator(x.dataset.ik));
   b.querySelectorAll('[data-nse]').forEach(x=>x.onclick=()=>{NW.nse=x.dataset.nse;renderNews()});
+  b.querySelectorAll('[data-nsk]').forEach(x=>x.onclick=()=>{NW.nsk=x.dataset.nsk;renderNews()});b.querySelectorAll('[data-nsw]').forEach(x=>x.onclick=()=>{NW.nsw=x.dataset.nsw;renderNews()});
   b.querySelectorAll('[data-mvall]').forEach(x=>x.onclick=()=>{NW.mvAll=!NW.mvAll;renderNews()});b.querySelectorAll('[data-gotw]').forEach(x=>x.onclick=()=>show('tw'));
   const up=Math.max(...['news','releases','macro','calendar','moves'].map(k=>f[k]&&f[k].upd||0));
   $('#nwSub').textContent=up?`Updated ${agoTx(up)==='now'?'just now':agoTx(up)+' ago'}`:'Waiting for server';
@@ -7061,14 +7081,14 @@ function wirePush(){const save=async()=>{CFG.push={sig:$('#npSig').checked,news:
     try{const r=await window.paisaRefresh();toast('info','Server refreshed',r.msg||'Done','',null,7000)}catch(e){toast('warm','Refresh failed',e.code==='functions/not-found'?'The server is not deployed yet.':(e.message||String(e)),'',null,6000)}b.disabled=false;b.textContent='Refresh'}}
 
 /* ---------- 🐦 TWEETS (v21.56) — server feed/tweets (tweets.js): official statements + leaders via news, free sources only ---------- */
-const TW={f:store.get('pt.twF','all'),who:'all',seen:store.get('pt.twSeen',0)};
+const TW={f:store.get('pt.twF2','imp'),who:'all',seen:store.get('pt.twSeen',0)};
 const twMv=m=>{if(!m)return '';const L={BTC:'₿ BTC',ETH:'ETH',GOLD:'Gold',NIFTY:'NIFTY'};return Object.entries(m).filter(([,v])=>v!=null&&isFinite(v)).map(([k,v])=>`<span>${L[k]||k} <b class="${v>0?'up':v<0?'dn':''}">${v>0?'+':''}${v}%</b></span>`).join('')};
 function twRow(x){const mv=x.m60?['after 60 min',x.m60]:x.m15?['after 15 min',x.m15]:x.live&&Date.now()-x.at<75*60000?['so far',x.live]:null;
   return `<a class="twr l${x.lvl}" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="fl">${x.fl||'•'}</span><span><span class="who">${esc(x.who)} <span class="k ${x.kind==='off'?'off':'news'}">${x.kind==='off'?'Official':'via news'}</span>${x.lvl>=3?'<span class="k hot">Important</span>':''}<small>${istT(x.t)} · ${agoTx(x.t)}${x.kind==='news'&&x.src?' · '+esc(x.src):''}${x.n>1?` · ${x.n} reports`:''}</small></span>
     <div class="tx">${x.sent>0?'<b class="sup">▲</b> ':x.sent<0?'<b class="sdn">▼</b> ':''}${esc(x.title)}</div><span class="mt" style="display:flex;flex-wrap:wrap;gap:5px">${(x.mk||[]).map(nwTag).join('')}</span>${mv?`<div class="twmv"><span>${mv[0]}:</span>${twMv(mv[1])}</div>`:''}</span></a>`}
 function twTabs(){const T=[['all','All'],['imp','⭐ Important'],['crypto','₿ Crypto'],['gold','🥇 Gold'],['oil','🛢 Oil'],['india','🇮🇳 India'],['us','🇺🇸 US']];
   $('#twTabs').innerHTML=T.map(([k,n])=>`<button class="${TW.f===k?'on':''}" data-t="${k}">${n}</button>`).join('');
-  $('#twTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{TW.f=b.dataset.t;store.set('pt.twF',TW.f);renderTw()})}
+  $('#twTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{TW.f=b.dataset.t;store.set('pt.twF2',TW.f);renderTw()})}
 function renderTw(){if(S.view!=='tw')return;twTabs();const F=(window.FEED||{}).tweets,b=$('#twBody');
   if(!F){b.innerHTML=`<div class="nwempty">Waiting for the server. Tweets appear a few minutes after the server update is deployed.</div>`;$('#twSub').textContent='Waiting for server';$('#twFoot').textContent='';return}
   const src=F.src||[],st=F.status||{},people=[...new Map(src.map(x=>[x.who,x])).values()];
@@ -7084,7 +7104,7 @@ function renderTw(){if(S.view!=='tw')return;twTabs();const F=(window.FEED||{}).t
   $('#twFoot').innerHTML='Official = the institution\'s own feed. <b>via news</b> = what the leader said, as reported within minutes (Trump\'s Truth Social, X and other paid feeds are not used). <b>Important</b> items send a phone alert. The Bitcoin / Gold / NIFTY move after 15 and 60 minutes shows which statements really move markets. Information only.';
   TW.seen=Date.now();store.set('pt.twSeen',TW.seen);twBadge()}
 function twBadge(){const d=$('#twDot');if(!d)return;if(S.view==='tw'){d.hidden=true;return}const n=(((window.FEED||{}).tweets||{}).items||[]).filter(x=>x.lvl>=3&&x.at>TW.seen&&Date.now()-x.t<12*3600000).length;d.hidden=!n;d.textContent=n}
-addEventListener('paisa-feed',e=>{if(e.detail==='tweets'){twBadge();if(S.view==='tw')renderTw();else if(S.view==='news'&&NW.tab==='head')renderNews()}});
+addEventListener('paisa-feed',e=>{if(e.detail==='nightstudy'&&S.view==='news'&&NW.tab==='night')renderNews();if(e.detail==='tweets'){twBadge();if(S.view==='tw')renderTw();else if(S.view==='news'&&NW.tab==='head')renderNews()}});
 function newsInit(){window.addEventListener('paisa-feed',onFeed);window.addEventListener('paisa-open',e=>{const u=String(e.detail||'');if(u.includes('#tw')){show('tw');return}if(u.includes('algo')){show('algo');return}if(u.includes('swing')){show('log');setTimeout(()=>{const b=$('#swingBox');b&&b.scrollIntoView({block:'start'})},300);return}if(u.includes('scan')){show('scan');return}NW.tab=u.includes('risk')?'risk':'head';show('news')});
   wirePush();setInterval(()=>{renderEvStrip();if(S.view==='news'&&NW.tab==='cal')renderNews()},30000);
   try{if(sessionStorage.getItem('pt.openAlgo')){sessionStorage.removeItem('pt.openAlgo');setTimeout(()=>show('algo'),800)}}catch(e){}
@@ -7405,7 +7425,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#anzExp');if(b)e
 let booted=false;window.startApp=()=>{if(booted)return;booted=true;document.body.classList.remove('locked');if(window.PAISA_ROLE==='oif'){fvBoot();return}boot();paneStart();setTimeout(backInit,1500);setTimeout(memInit,2500)};
 window.appToast=(t,b,ms)=>{try{toast('info',t,b,'',null,ms||5000)}catch(e){}};
 </script>
-<script type="module" src="auth.js?v=21.56"></script>
+<script type="module" src="auth.js?v=21.57"></script>
 <script>
 // login background: drifting neural network with signal pulses, and a boot line. Stops as soon as you're signed in.
 (()=>{const cv=document.getElementById('lgNet');if(!cv)return;const g=cv.getContext('2d');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
